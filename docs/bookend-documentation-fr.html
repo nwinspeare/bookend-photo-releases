@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookend Photo — Documentation complète (v2026.12.28)</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f8f9fb;
+    --bg-sidebar: #f3f5f8;
+    --bg-code: #f1f4f8;
+    --bg-card: #ffffff;
+    --text: #161b22;
+    --text-muted: #57606a;
+    --text-subtle: #6e7781;
+    --border: #d8dee4;
+    --border-light: #eaeef2;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --accent-text: #1d4ed8;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --cyan: #0891b2;
+    --cyan-soft: #ecfeff;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
+    --radius: 10px;
+    --radius-sm: 6px;
+    --sidebar-w: 286px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0d1117;
+    --bg-alt: #131922;
+    --bg-sidebar: #11161f;
+    --bg-code: #161d27;
+    --bg-card: #131922;
+    --text: #e6edf3;
+    --text-muted: #9aa5b1;
+    --text-subtle: #7d8590;
+    --border: #2a3340;
+    --border-light: #1f2732;
+    --accent: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --accent-text: #93c5fd;
+    --green: #34d399;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --rose: #fb7185;
+    --rose-soft: rgba(244, 63, 94, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.15);
+    --cyan: #22d3ee;
+    --cyan-soft: rgba(6, 182, 212, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 15px; }
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  .layout { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--bg-sidebar); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; z-index: 40; transition: transform 0.2s ease;
+  }
+  .sidebar-header {
+    padding: 18px 16px 14px; border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; flex-shrink: 0;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+  .lang-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--accent-text);
+    border-radius: 6px; height: 30px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11.5px; font-weight: 700; text-decoration: none; flex-shrink: 0;
+  }
+  .lang-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  .sidebar-controls { padding: 10px 14px; display: flex; gap: 8px; border-bottom: 1px solid var(--border-light); }
+  .search-input {
+    flex: 1; min-width: 0; padding: 7px 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13px; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .theme-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: var(--radius-sm); width: 34px; cursor: pointer; display: grid; place-items: center; font-size: 14px; flex-shrink: 0;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  .nav { flex: 1; overflow-y: auto; padding: 8px 10px 28px; }
+  .nav-group { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-subtle); padding: 13px 10px 4px; }
+  .nav a { display: flex; align-items: center; gap: 8px; padding: 6px 10px; margin: 1px 0; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; }
+  .nav a:hover { background: var(--border-light); color: var(--text); }
+  .nav a.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  .nav-num { font-size: 11px; font-family: var(--font-mono); color: var(--text-subtle); width: 18px; flex-shrink: 0; }
+  .nav a.active .nav-num { color: var(--accent-text); }
+
+  .mobile-bar { display: none; position: sticky; top: 0; z-index: 30; background: var(--bg-sidebar); border-bottom: 1px solid var(--border); padding: 10px 16px; align-items: center; justify-content: space-between; }
+  .menu-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: var(--radius-sm); padding: 6px 10px; font-size: 13px; cursor: pointer; }
+
+  .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
+  .container { max-width: 980px; margin: 0 auto; padding: 36px 40px 96px; }
+
+  .hero { padding: 32px 34px; border-radius: 14px; background: linear-gradient(135deg, var(--accent-soft) 0%, var(--purple-soft) 100%); border: 1px solid var(--border); margin-bottom: 36px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid transparent; }
+  .badge-blue { background: var(--accent-soft); color: var(--accent-text); border-color: rgba(37, 99, 235, 0.25); }
+  .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(5, 150, 105, 0.25); }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(124, 58, 237, 0.25); }
+  .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(8, 145, 178, 0.25); }
+
+  .hero h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: -0.03em; line-height: 1.15; }
+  .hero p { margin: 0; font-size: 15.5px; color: var(--text-muted); max-width: 760px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin: 22px 0 0; }
+  .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; box-shadow: var(--shadow-sm); }
+  .stat-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  section { padding-top: 28px; margin-bottom: 42px; border-top: 1px solid var(--border-light); }
+  section:first-of-type { border-top: none; padding-top: 0; }
+  h2 { font-size: 23px; letter-spacing: -0.02em; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  h2 .sec-num { font-family: var(--font-mono); font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent-text); }
+  h3 { font-size: 16.5px; margin: 26px 0 10px; }
+  h4 { font-size: 14px; margin: 18px 0 6px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 4px 0; }
+
+  code { font-family: var(--font-mono); font-size: 0.87em; background: var(--bg-code); padding: 2px 5px; border-radius: 4px; border: 1px solid var(--border-light); word-break: break-word; }
+  kbd { font-family: var(--font-mono); font-size: 0.82em; background: var(--bg-card); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 2px 6px; color: var(--text); white-space: nowrap; }
+
+  .code-wrap { position: relative; margin: 12px 0 18px; }
+  pre { margin: 0; background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.6px; line-height: 1.55; }
+  pre code { background: none; border: none; padding: 0; font-size: inherit; word-break: normal; }
+  .copy-btn { position: absolute; top: 8px; right: 8px; padding: 4px 9px; font-size: 11.5px; background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); border-radius: 5px; cursor: pointer; opacity: 0.85; }
+  .copy-btn:hover { opacity: 1; color: var(--text); border-color: var(--accent); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+  .card h4 { margin-top: 0; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 14px 0 18px; font-size: 14px; }
+  .callout-warn { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout-green { border-left-color: var(--green); background: var(--green-soft); }
+  .callout strong:first-child { display: block; margin-bottom: 3px; }
+
+  .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+  th { background: var(--bg-alt); font-weight: 600; padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg-alt); }
+
+  details { border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 10px 0 14px; background: var(--bg-card); }
+  summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "▸"; color: var(--text-muted); transition: transform 0.15s; }
+  details[open] summary::after { transform: rotate(90deg); }
+  details[open] summary { border-bottom: 1px solid var(--border-light); }
+  .details-body { padding: 12px 14px; }
+
+  .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 18px; }
+  .pipe-step { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; box-shadow: var(--shadow-sm); }
+  .pipe-step b { display: block; font-size: 12.5px; color: var(--accent-text); }
+  .pipe-arrow { color: var(--text-subtle); font-weight: 700; }
+
+  .search-status { display: none; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent-text); padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 13.5px; align-items: center; justify-content: space-between; }
+  .search-status.visible { display: flex; }
+  .search-clear { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 3px 9px; cursor: pointer; font-size: 12px; }
+  .hidden-by-search { display: none !important; }
+
+  footer.doc-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 920px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-md); }
+    .mobile-bar { display: flex; }
+    .main { margin-left: 0; }
+    .container { padding: 24px 18px 64px; }
+  }
+  @media print {
+    .sidebar, .mobile-bar, .copy-btn, .theme-btn, .search-status { display: none !important; }
+    .main { margin-left: 0 !important; }
+    .container { max-width: 100%; padding: 0; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Sommaire</button>
+  <strong>Bookend Photo — Doc</strong>
+  <div style="display:flex;gap:6px;">
+    <a class="lang-btn" href="bookend-documentation.html" title="English version">EN</a>
+    <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="#overview" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">v2026.12.28 · Référence</div>
+        </div>
+      </a>
+      <a class="lang-btn" href="bookend-documentation.html" title="Switch to English">EN</a>
+    </div>
+    <div class="sidebar-controls">
+      <input type="search" id="searchInput" class="search-input" placeholder="Rechercher… (⌘K)" aria-label="Rechercher dans la documentation">
+      <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
+    </div>
+    <nav class="nav" id="tocNav">
+      <div class="nav-group">Introduction</div>
+      <a href="how-to/fr/index.html" style="color:var(--accent-text); font-weight:600;"><span class="nav-num">★</span>Guides pratiques illustrés ↗</a>
+      <a href="#overview"><span class="nav-num">01</span>Présentation &amp; Outils intégrés</a>
+      <a href="#architecture"><span class="nav-num">02</span>Architecture &amp; 10 fenêtres</a>
+
+      <div class="nav-group">Flux photographique</div>
+      <a href="#dam"><span class="nav-num">03</span>Planche-contact &amp; Organisation</a>
+      <a href="#cull"><span class="nav-num">04</span>Fenêtre Tri (2/4, Brut, Écrêtage)</a>
+      <a href="#ingest"><span class="nav-num">05</span>Importation &amp; Apple Photos</a>
+      <a href="#metadata"><span class="nav-num">06</span>Métadonnées, Sidecars &amp; Fichiers</a>
+      <a href="#export"><span class="nav-num">07</span>Moteur d’exportation &amp; Styles</a>
+      <a href="#publishing"><span class="nav-num">08</span>Publication &amp; Planification</a>
+
+      <div class="nav-group">Intelligence &amp; Automatisation</div>
+      <a href="#ai-search"><span class="nav-num">09</span>Recherche IA locale</a>
+      <a href="#species"><span class="nav-num">10</span>Identifier les espèces</a>
+      <a href="#faces"><span class="nav-num">11</span>Reconnaissance des visages</a>
+      <a href="#plugins"><span class="nav-num">12</span>Plugins &amp; Historique (⌘Y)</a>
+
+      <div class="nav-group">Référence technique</div>
+      <a href="#shortcuts"><span class="nav-num">13</span>Raccourcis &amp; 14 onglets Réglages</a>
+      <a href="#storage"><span class="nav-num">14</span>Base v5, Stockage &amp; Commandes</a>
+      <a href="#developer"><span class="nav-num">15</span>Guide développeur &amp; Limites</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <div class="search-status" id="searchStatus">
+        <span id="searchSummary">Sections correspondantes</span>
+        <button type="button" class="search-clear" id="searchClear">Effacer</button>
+      </div>
+
+      <header class="hero" id="overview">
+        <div class="hero-badges">
+          <span class="badge badge-blue">Version 2026.12.28</span>
+          <span class="badge badge-purple">Tauri 2 · Rust + TypeScript</span>
+          <span class="badge badge-green">Autonome · Aucune installation externe</span>
+          <span class="badge badge-cyan">Interface Anglais &amp; Français</span>
+        </div>
+        <h1>Bookend Photo</h1>
+        <p>
+          Application macOS locale et rapide pour photographes : importation vérifiée SHA-256 en arrière-plan (cartes, dossiers ou Apple Photos), gestionnaire de photos basé sur vos dossiers (DAM) avec rafales au centième de seconde et piles RAW + bitmap, fenêtre Tri 1/2/4 photos avec Vue brute et détection d’écrêtage LibRaw, exportation 16 bits gérée en couleurs, publication planifiée (Apple Photos, Discord, Google Photos, Flickr), Historique complet, recherche IA locale, identification de 62 871 espèces européennes, reconnaissance des visages et langage de plugins déclaratif.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-val">10</div><div class="stat-lbl">Fenêtres dédiées</div></div>
+          <div class="stat-card"><div class="stat-val">~76k lignes</div><div class="stat-lbl">85 Rust · 131 TS · CSS</div></div>
+          <div class="stat-card"><div class="stat-val">14 onglets</div><div class="stat-lbl">Réglages complets</div></div>
+          <div class="stat-card"><div class="stat-val">6 plugins</div><div class="stat-lbl">Inclus prêts à l’emploi</div></div>
+          <div class="stat-card"><div class="stat-val">180+</div><div class="stat-lbl">Commandes IPC Tauri</div></div>
+        </div>
+      </header>
+
+      <section data-section="overview">
+        <h2><span class="sec-num">01</span>Présentation &amp; Outils intégrés</h2>
+        <p>
+          <strong>Bookend Photo</strong> laisse vos fichiers exactement dans vos dossiers sur disque et ne modifie jamais les fichiers RAW (les métadonnées vont dans les sidecars XMP ; seule la fonction explicite et réversible de modification de date patch le RAW en place avec vérification SHA-256). Lorsque vous retouchez un RAW dans un éditeur externe, le bitmap qui revient (TIFF, JXL…) est détecté automatiquement, étiqueté, placé dans <strong>À exporter</strong>, puis exporté ou publié depuis Bookend.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Outils fournis — rien à installer (<code>tools.rs</code>)</h4>
+            <ul>
+              <li><strong><code>exiftool</code> 13.71 :</strong> embarqué dans l’app (exécuté via <code>/usr/bin/perl</code> ; utilise automatiquement un <code>exiftool</code> Homebrew plus récent s’il est installé).</li>
+              <li><strong><code>cjxl</code> (libjxl 0.13.0) :</strong> binaire statique Apple Silicon fourni avec l’app pour l’export JXL et la conversion TIFF → JXL.</li>
+              <li><strong><code>jxl-oxide</code> (compilé dans Rust) :</strong> décode et vérifie chaque JXL converti (avec <code>moxcms</code>) sans nécessiter <code>djxl</code>, et lit le profil ICC des JXL.</li>
+              <li><strong>LibRaw 0.22.3 (compilé dans Rust) :</strong> alimente la détection des canaux bruts écrêtés directement sur les photosites du capteur (<code>raw_clipping.rs</code>).</li>
+            </ul>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">Consultez les versions et vérifiez les mises à jour d’<code>exiftool</code> dans <strong>Réglages › Outils</strong>.</p>
+          </div>
+          <div class="card">
+            <h4>Plateforme, Sécurité &amp; Stack</h4>
+            <ul>
+              <li><strong>Système :</strong> macOS (binaires Apple Silicon ; s’appuie sur <code>diskutil</code>, <code>osascript</code>, <code>open</code>, <code>sips</code>, Apple Vision, Metal, Trousseau macOS et <code>/Volumes</code>).</li>
+              <li><strong>Backend :</strong> Rust (Edition 2024) + Tauri 2 (<code>rusqlite</code>, <code>candle</code> + Metal, <code>tract-onnx</code>, <code>objc2-vision</code>, <code>moxcms</code>, <code>jxl-oxide</code>, <code>rayon</code>, <code>kamadak-exif</code>, <code>notify</code>).</li>
+              <li><strong>Frontend :</strong> TypeScript pur + Vite 8 (aucun framework UI ; grilles virtualisées ultra-réactives).</li>
+              <li><strong>Clés dans le Trousseau :</strong> tous les jetons et clés API (Discord, Google Photos, Flickr, Pl@ntNet) sont stockés exclusivement dans le Trousseau macOS (service <code>« Bookend Photo »</code>), jamais dans des fichiers JSON ni dans <code>localStorage</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" data-section="architecture">
+        <h2><span class="sec-num">02</span>Architecture &amp; 10 fenêtres</h2>
+        <p>Un unique <code>index.html</code> sert toutes les fenêtres ; <code>src/main.ts</code> aiguille selon le hash d’URL. Toutes les fenêtres sont créées côté Rust dans <code>app_menu.rs</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Identifiant &amp; Hash</th><th>Point d’entrée</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td><code>dam</code> · <code>#dam</code></td><td><code>renderDamMode</code></td><td>Fenêtre principale : Navigateur, Favoris, Collections, Collections intelligentes, Publication, planches-contacts à onglets, Inspecteur, Recherche IA, Réglages.</td></tr>
+              <tr><td><code>ingest</code> · <code>#ingest</code></td><td><code>renderIngestMode</code></td><td>Importation vérifiée SHA-256 (cartes, dossiers, sélection ou <strong>Apple Photos</strong>). Se ferme au lancement et tourne en arrière-plan avec Arrêter.</td></tr>
+              <tr><td><code>cull</code> · <code>#cull</code></td><td><code>renderCullWindow</code></td><td>Tri plein écran et comparaison <strong>1, 2 ou 4 photos</strong>, zoom, AF, focus peaking, <strong>Vue brute</strong> (<code>R</code>), <strong>Canaux bruts écrêtés</strong> (<code>W</code>), rafales (<code>B</code>). Masquée à la fermeture.</td></tr>
+              <tr><td><code>export</code> · <code>#export</code></td><td><code>renderExportWindow</code></td><td>Exportation de bitmaps avec préréglages, recettes, redimensionnement, netteté, bordures/filigranes, profils ICC, Apple Photos et <strong>Publier vers…</strong></td></tr>
+              <tr><td><code>export-styles</code></td><td><code>renderStylesWindow</code></td><td>Éditeur visuel de bordures (filets + marges) et filigranes texte/logo avec aperçu en direct.</td></tr>
+              <tr><td><code>metadata-template</code></td><td><code>renderTemplateWindow</code></td><td>Création et application de modèles IPTC + mots-clés réutilisables (<kbd>⌘I</kbd>).</td></tr>
+              <tr><td><code>collection</code></td><td><code>renderCollectionWindow</code></td><td>Création/édition de collections, ensembles et règles de collections intelligentes.</td></tr>
+              <tr><td><code>faces</code> · <code>#faces</code></td><td><code>renderFacesWindow</code></td><td>Reconnaissance locale des visages, regroupements, filtres par mots-clés et « Ranger les mots-clés de personnes… ».</td></tr>
+              <tr><td><code>plugin-editor</code></td><td><code>renderPluginEditorWindow</code></td><td>Éditeur de plugins avec coloration syntaxique, validation en temps réel et aide cliquable bilingue.</td></tr>
+              <tr><td><code>history</code> · <code>#history</code></td><td><code>renderHistoryWindow</code></td><td><strong>Fichiers › Historique (<kbd>⌘Y</kbd>)</strong> : journal chronologique par jour de toutes les actions sur vos fichiers avec recherche et Afficher dans le Finder.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="dam" data-section="dam">
+        <h2><span class="sec-num">03</span>Planche-contact (DAM) &amp; Organisation</h2>
+        <ul>
+          <li><strong>Navigateur &amp; rafraîchissement continu :</strong> disques externes en tête, puis disque de démarrage (volumes système masqués exclus). Les disques se mettent à jour toutes les 4 s ; les dossiers ouverts toutes les 16 s, au focus et après indexation.</li>
+          <li><strong>Favoris, groupes virtuels &amp; exclusions :</strong> organisation virtuelle dans <code>favorites.json</code> sans rien déplacer sur disque, groupes virtuels, étiquettes de couleur sur les dossiers favoris, masquage/exclusion de sous-dossiers et « Remettre tous les dossiers comme sur le disque… ».</li>
+          <li><strong>Filtres rayés &amp; filtre d’extension (<kbd>⌘L</kbd>) :</strong> filtrage par onglet (drapeau, étoiles, couleur, RAW/Bitmap, nom de fichier, <strong>extension</strong> comme <code>dng</code> ou <code>tif jpg</code>, et Recherche IA). Quand un filtre masque des photos, la barre affiche un fond teinté à rayures jaune pâle.</li>
+          <li><strong>Barre d’état avec sidecars :</strong> affiche le nombre de photos et, sur une photo sélectionnée, son nom ainsi que ses fichiers annexes (<code>photo_sidecars</code>).</li>
+          <li><strong>Localiser dans les dossiers :</strong> depuis une collection, recherche ou file de publication, révèle le dossier réel de la photo dans Favoris/Navigateur et la sélectionne.</li>
+          <li><strong>Rafales (<kbd>B</kbd>) au centième de seconde &amp; même type de fichier :</strong> utilise la date EXIF précise (<code>SubSecTimeOriginal</code>) même dans les dossiers non indexés. L’option <strong>Même type de fichier pour les rafales</strong> (activée par défaut) empêche un DNG ou TIFF empilé de casser une rafale RAW.</li>
+          <li><strong>Piles d’images « RAW + bitmap » (<kbd>V</kbd>) :</strong> affichage visuel regroupant un RAW et ses retouches (extensions configurées comme <code>_DxO, -Edit</code>) sous un cadre jaune pâle avec pastilles de format. <kbd>Maj</kbd>-clic étend la sélection sans ouvrir les piles ; <kbd>⌥</kbd>-clic ouvre une pile/rafale avec tous ses fichiers sélectionnés.</li>
+          <li><strong>Éditeurs externes, « Ouvrir une copie dans » &amp; « Fichiers qui reviennent » :</strong>
+            <ul>
+              <li><strong>Modifier dans ▸ (<kbd>⌘E</kbd>) :</strong> envoie toute la sélection en un appel (en écartant les bitmaps dont le RAW part aussi) et surveille les retours jusqu’à la fermeture de l’onglet.</li>
+              <li><strong>Ouvrir une copie dans ▸ (bitmaps) :</strong> crée une copie vérifiée bit à bit à côté de l’original (suffixe <code>-edit</code> configurable dans <em>Réglages › Éditeurs externes</em>), lui donne aussitôt l’étiquette nouvelle retouche et l’ajoute à <strong>À exporter</strong>, puis l’ouvre.</li>
+              <li><strong>Fichiers qui reviennent (<code>returned_edits.rs</code>) :</strong> même si vous avez ouvert un RAW hors de Bookend, tout nouveau fichier (&lt;10 min) d’un format coché dans <strong>Réglages › Planche-contact › Fichiers qui reviennent</strong> (tous les bitmaps par défaut, DNG en option) qui apparaît à côté de son RAW dans un dossier ouvert reçoit l’étiquette et (hors RAW/DNG) rejoint <strong>À exporter</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="cull" data-section="cull">
+        <h2><span class="sec-num">04</span>Fenêtre Tri (<kbd>C</kbd>)</h2>
+        <p>Ouvrez-la depuis la planche-contact avec <kbd>C</kbd> ou le bouton dédié à gauche des options d’affichage.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Comparer 1, 2 ou 4 photos (<kbd>C</kbd>)</h4>
+            <ul>
+              <li>Vue simple, <strong>deux photos</strong> (côte à côte ou superposées) ou grille <strong>Quatre photos (2×2)</strong> synchronisées sur le même zoom/cadre.</li>
+              <li><kbd>Maj</kbd>-glisser déplace une seule photo en conservant son décalage lors des déplacements synchronisés.</li>
+              <li><kbd>Z</kbd> zoome directement sur le point AF ; en changeant de photo, le zoom saute sur le point AF suivant (sauf au sein d’une même rafale où le cadrage reste fixe pour comparer).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Vue brute (<kbd>R</kbd>), Écrêtage (<kbd>W</kbd>), Peaking (<kbd>F</kbd>) &amp; Rafales (<kbd>B</kbd>)</h4>
+            <ul>
+              <li><strong>Vue brute (<kbd>R</kbd>) :</strong> développe les RAW via macOS au lieu d’afficher le JPEG intégré du boîtier (sans compression JPEG, débruitage ni accentuation boîtier).</li>
+              <li><strong>Canaux bruts écrêtés (<kbd>W</kbd>) :</strong> lit les photosites réels du capteur via <strong>LibRaw 0.22.3</strong> et peint les zones saturées (R, V, B, mélanges, blanc) + affiche les pourcentages exacts par canal dans le panneau latéral.</li>
+              <li><strong>Focus peaking (<kbd>F</kbd>) &amp; Point AF (<kbd>⇧F</kbd>) :</strong> détection de netteté insensible au bruit hauts ISO + collimateur AF via <code>exiftool</code>.</li>
+              <li><strong>Rafales synchronisées (<kbd>B</kbd>) :</strong> case et curseur d’écart directement dans la barre supérieure, synchronisés avec la planche-contact.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="ingest" data-section="ingest">
+        <h2><span class="sec-num">05</span>Importation vérifiée &amp; Apple Photos</h2>
+        <div class="pipeline">
+          <div class="pipe-step"><b>1. Source</b>Carte <code>DCIM</code>, dossier, sélection ou <strong>Apple Photos</strong></div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>2. Arrière-plan</b>La fenêtre se ferme ; progression + <strong>Arrêter</strong> en barre d’état</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>3. Copie SHA-256</b>Relecture bit à bit (destination principale + sauvegarde)</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>4. Registre &amp; Planches</b>Conserve dates, applique modèle, ouvre les planches</div>
+        </div>
+        <ul>
+          <li><strong>Depuis Photos… (Apple Photos) :</strong> liste la sélection et les albums d’Apple Photos, exporte les originaux non modifiés dans un dossier tampon nettoyé automatiquement, puis les importe et les vérifie.</li>
+          <li><strong>Jetons :</strong> <code>{year4}</code>, <code>{year2}</code>, <code>{month0}</code>, <code>{day0}</code>, <code>{hour24}</code>/<code>{hour}</code>, <code>{minute}</code>, <code>{second}</code>, <code>{filenamebase}</code>, <code>{filenamebase:N}</code>, <code>{model}</code>, <code>{job}</code>, <code>{seqn}</code>, <code>{iseq}</code>.</li>
+        </ul>
+      </section>
+
+      <section id="metadata" data-section="metadata">
+        <h2><span class="sec-num">06</span>Métadonnées, Sidecars, Mots-clés &amp; Opérations</h2>
+        <ul>
+          <li><strong>Formats :</strong> 18 formats RAW (XMP sidecar uniquement ; DNG compte comme RAW) et 11 formats Bitmap (XMP intégré uniquement). Le panneau EXIF affiche aussi le nom du <strong>profil ICC</strong> de chaque bitmap.</li>
+          <li><strong>Protection des looks Lightroom (<code>crs:Look</code>) :</strong> ignore les champs fictifs <code>dc:</code> intégrés dans les blocs <code>crs:Look</code> tout en préservant le bloc intact lors des sauvegardes.</li>
+          <li><strong>Synchroniser la hiérarchie des mots-clés (<code>Fichiers › Synchroniser la hiérarchie des mots-clés…</code>) :</strong> aligne les photos indexées sur l’arborescence actuelle de votre liste de mots-clés sur chaque sidecar avec vérification.</li>
+          <li><strong>Préréglages de renommage par lot :</strong> enregistrés dans <code>rename-presets.json</code> (plus « Comme à l’importation »), réutilisables directement dans les plugins.</li>
+          <li><strong>TIFF en JPEG XL (<code>Réglages › Général</code>) :</strong> choix entre <strong>Sans perte</strong> (<code>-d 0</code>, vérification pixel par pixel via <code>jxl-oxide</code>) et <strong>Sans perte visible</strong> (distance <code>0,05–1</code>, préréglages <code>0,25</code> et <code>0,5</code>, ~10× plus léger en 16 bits, vérifié PSNR ≥ 40 dB dans le profil du TIFF), <strong>Effort</strong> <code>1–9</code> (défaut <code>7</code>) et option pour conserver ou mettre le TIFF à la corbeille.</li>
+          <li><strong>Rotation sans perte, Dates réversibles &amp; Corbeille :</strong> la mise à la corbeille déplace aussi les sidecars ; le décalage de date patch les RAW supportés en place avec restauration SHA-256 bit à bit ; le glisser-déposer copie (ou <kbd>Maj</kbd>-glisser déplace) avec vérification octet par octet.</li>
+        </ul>
+      </section>
+
+      <section id="export" data-section="export">
+        <h2><span class="sec-num">07</span>Moteur d’exportation, Recettes &amp; Styles</h2>
+        <div class="pipeline">
+          <div class="pipe-step"><b>1. Décodage</b>RGB 16 bits redressé</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>2. Couleur</b><code>moxcms</code> ICC</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>3. Taille</b>Bicubique/Lanczos</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>4. Netteté</b>Écran/Impression</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>5. Filigrane</b>PNG Texte/Logo</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>6. Bordure</b>Filets+Marges</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>7. Encodage</b>JPG/TIF/PNG/HEIC/JXL</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>8. Métadonnées</b>Tout/©/Rien + ajouts</div>
+        </div>
+        <p>Destinations : dossier choisi, dossier d’origine, <strong>Apple Photos</strong> (crée l’album si absent), ou <strong>Publier vers…</strong>. Panneau des préréglages redimensionnable, sections optionnelles (DPI et limite JPEG s’appliquent même à taille réelle), Recettes lançables en un clic depuis le menu photo.</p>
+      </section>
+
+      <section id="publishing" data-section="publishing">
+        <h2><span class="sec-num">08</span>Publication &amp; Planification</h2>
+        <p>Mettez vos bitmaps en file d’attente pour publication immédiate ou espacée tous les <em>N</em> jours depuis la section <strong>Publication</strong> de la barre latérale ou via un préréglage d’export « Publier vers… ».</p>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Services pris en charge</h4>
+            <ul>
+              <li><strong>Album Apple Photos :</strong> idéal pour Instagram (synchronisé sur iPhone avec la légende formatée écrite dans la description pour copier-coller).</li>
+              <li><strong>Discord :</strong> via votre bot personnel (jusqu’à 10 fichiers par message).</li>
+              <li><strong>Google Photos :</strong> OAuth Desktop (crée les albums annuels automatiquement).</li>
+              <li><strong>Flickr :</strong> OAuth 1.0a (envoi + ajout à l’album choisi).</li>
+              <li><strong>Mode manuel (sans clé API) :</strong> génère chaque photo le jour prévu dans <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code> avec notification macOS, Copier la légende, Afficher dans le Finder et Marquer publié.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Légendes, Planification &amp; Trousseau</h4>
+            <ul>
+              <li><strong>Modèles de légende :</strong> <code>{title}</code>, <code>{description}</code>, <code>{hashtags}</code>, <code>{keywords}</code> — supprime les lignes vides, limite à 30 hashtags uniques et 2 200 caractères (limites Instagram).</li>
+              <li><strong>Boucle automatique :</strong> vérifie 20 s après le lancement puis toutes les 10 min (ou envoi immédiat via <strong>Publier maintenant</strong>). En cas de jours manqués, propose une fois par jour d’espacer dès aujourd’hui, tout envoyer ou reporter.</li>
+              <li><strong>Sécurité :</strong> clés dans le Trousseau macOS uniquement ; alerte systématique avant de mettre à la corbeille une photo encore en file de publication.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="ai-search" data-section="ai-search">
+        <h2><span class="sec-num">09</span>Recherche IA locale</h2>
+        <p>Recherche sémantique en français ou en anglais via <code>google/siglip-base-patch16-256-multilingual</code> (1,5 Go) sur GPU Metal (<code>candle</code>). Vecteurs <code>f16</code> de 768 dimensions stockés dans <code>ai.sqlite</code> à partir des vignettes 600 px ; modèle déchargé après 5 min d’inactivité.</p>
+      </section>
+
+      <section id="species" data-section="species">
+        <h2><span class="sec-num">10</span>Identifier les espèces</h2>
+        <p>Modèle local <strong>BioCLIP 2</strong> (ViT-L/14, 1,7 Go sur Metal) comparé à <strong>62 871 espèces européennes</strong> (10 groupes taxonomiques, 40 masques pays GBIF avec pénalité logit <code>-3</code> hors pays). Clé <strong>Pl@ntNet</strong> optionnelle stockée dans le Trousseau macOS pour affiner les plantes. Modèles configurables avec <code>{species.fr/en}</code>, <code>{family}</code>, <code>{branch}</code>, <code>{common}</code> et <code>{suggestions}</code>.</p>
+      </section>
+
+      <section id="faces" data-section="faces">
+        <h2><span class="sec-num">11</span>Reconnaissance des visages</h2>
+        <p>100 % local : Apple Vision + <strong>SFace</strong> ONNX (39 Mo, vecteurs 128D + vignettes 160 px dans <code>faces.sqlite</code>). Quatre modes (<em>Trouver une personne</em>, <em>Photos sélectionnées</em>, <em>Groupes sans nom</em>, <em>Confirmés</em>), puces de filtre positives/rouges, écriture des mots-clés hiérarchiques et zones MWG (<code>mwg-rs:Regions</code>), file différée pour photos hors ligne et <strong>Ranger les mots-clés de personnes…</strong>.</p>
+      </section>
+
+      <section id="plugins" data-section="plugins">
+        <h2><span class="sec-num">12</span>Plugins (6 inclus) &amp; Historique (<kbd>⌘Y</kbd>)</h2>
+        <ul>
+          <li><strong>6 plugins inclus</strong> (à activer dans <em>Réglages › Plugins › Charger…</em>) : <strong>Helicon Focus</strong>, <strong>Macro Studio</strong>, <strong>Zerene Stacker</strong>, <strong>Photoshop Layers</strong>, <strong>Hugin Panorama</strong> et <strong>Affinity Panorama</strong>.</li>
+          <li><strong>Nouvelle commande :</strong> <code>rename results with preset "Nom"</code> renomme automatiquement chaque résultat avec un préréglage de <em>Renommer par lot…</em>. Rien ne passe par un shell ; les résultats héritent des étoiles/mots-clés/IPTC de la première photo et rejoignent <strong>À exporter</strong>.</li>
+          <li><strong>Fenêtre Historique (<code>Fichiers › Historique</code>, <kbd>⌘Y</kbd>) :</strong> journal stocké dans <code>history.sqlite</code> groupé par jour avec filtres par type, recherche, déploiement des fichiers (Afficher dans le Finder) et fusion des retouches revenues en moins de 10 minutes.</li>
+        </ul>
+      </section>
+
+      <section id="shortcuts" data-section="shortcuts">
+        <h2><span class="sec-num">13</span>Raccourcis clavier &amp; 14 onglets de Réglages</h2>
+        <div class="grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th colspan="2">Planche-contact &amp; Menus globaux</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>⌘,</kbd> / <kbd>⌘Y</kbd></td><td>Réglages / Historique</td></tr>
+                <tr><td><kbd>⌘G</kbd> / <kbd>⇧⌘G</kbd></td><td>Importer… / Importer la sélection…</td></tr>
+                <tr><td><kbd>⌘I</kbd> / <kbd>⌘X</kbd></td><td>Modèle de métadonnées / Exporter bitmaps</td></tr>
+                <tr><td><kbd>⌘E</kbd> / <kbd>⌘L</kbd></td><td>Modifier dans l’éditeur principal / Filtres</td></tr>
+                <tr><td><kbd>C</kbd> / <kbd>B</kbd> / <kbd>V</kbd></td><td>Ouvrir Tri / Rafales / Piles RAW + bitmap</td></tr>
+                <tr><td><kbd>0</kbd>–<kbd>5</kbd> / <kbd>⌃0</kbd>–<kbd>9</kbd></td><td>Étoiles / Étiquette couleur (ou dossier favori)</td></tr>
+                <tr><td><kbd>⌥↑</kbd> <kbd>⌥↓</kbd> <kbd>⌥←→</kbd></td><td>Retenir / Rejeter / Retirer le drapeau</td></tr>
+                <tr><td><kbd>⌥1</kbd>–<kbd>9</kbd> / <kbd>⌘1</kbd>–<kbd>9</kbd></td><td>Panneau mots-clés 1 / Panneau 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th colspan="2">Fenêtre Tri &amp; Fenêtre Visages</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>C</kbd> / <kbd>Z</kbd> / <kbd>Espace</kbd></td><td><em>Tri :</em> 1/2/4 photos / Zoom AF / Ouvrir rafale</td></tr>
+                <tr><td><kbd>R</kbd> / <kbd>W</kbd></td><td><em>Tri :</em> Vue brute / Canaux bruts écrêtés</td></tr>
+                <tr><td><kbd>F</kbd> / <kbd>⇧F</kbd> / <kbd>B</kbd></td><td><em>Tri :</em> Focus peaking / Point AF / Rafales</td></tr>
+                <tr><td><kbd>Maj</kbd> + Glisser</td><td><em>Tri :</em> Déplacer une seule vue en comparaison</td></tr>
+                <tr><td><kbd>Échap</kbd> / <kbd>⌘⌫</kbd></td><td><em>Tri :</em> Fermer / Mettre à la corbeille</td></tr>
+                <tr><td><kbd>↩</kbd> / <kbd>⌫</kbd> / <kbd>F</kbd></td><td><em>Visages :</em> Confirmer / Rejeter / Oublier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Les 14 onglets des Réglages (<kbd>⌘,</kbd>)</h3>
+        <p>
+          <strong>1. Général</strong> (langue, avertissements, options <strong>TIFF en JPEG XL</strong>) ·
+          <strong>2. Raccourcis rapides</strong> (modificateurs, classes de couleur) ·
+          <strong>3. Planche-contact</strong> (insertion carte, tri, apparence, rafales dont <em>même type</em>, piles d’images, étiquette nouvelle retouche, collection <em>À exporter</em>, <em>Fichiers qui reviennent</em>) ·
+          <strong>4. Éditeurs externes</strong> (applications, suffixe de <em>Ouvrir une copie dans</em>) ·
+          <strong>5. IPTC/XMP</strong> · <strong>6. Mots-clés</strong> · <strong>7. Cache</strong> · <strong>8. Base de données</strong> ·
+          <strong>9. Recherche IA</strong> · <strong>10. Identifier</strong> · <strong>11. Visages</strong> · <strong>12. Plugins</strong> ·
+          <strong>13. Publication</strong> (comptes Discord, Google Photos, Flickr) · <strong>14. Outils</strong> (versions embarquées d’<code>exiftool</code>, <code>cjxl</code>, <code>LibRaw</code>, <code>jxl-oxide</code>).
+        </p>
+      </section>
+
+      <section id="storage" data-section="storage">
+        <h2><span class="sec-num">14</span>Base de données v5, Stockage &amp; Commandes IPC</h2>
+        <div class="callout callout-green">
+          <strong>Identifiant &amp; Isolation Développement</strong>
+          Production : <code>com.bookend.photo</code> (<code>~/Library/Application Support/com.bookend.photo/</code>, base <code>~/Pictures/Bookend</code>, publication manuelle <code>~/Pictures/Bookend Publish/</code>). Développement (<code>tauri dev</code>) : <code>com.bookend.photo.dev</code> et <code>~/Pictures/Bookend Dev</code>.
+        </div>
+        <p>
+          La base principale <code>bookend.sqlite</code> est en <strong>schéma v5</strong> (ajout de <code>publish_items</code> + moteur de mise à jour des données <code>library/updates.rs</code> pour les dates au centième de seconde), accompagnée de <code>thumbnails.sqlite</code>, <code>ai.sqlite</code>, <code>faces.sqlite</code>, <code>previews/</code> et <code>backups/</code> (6 sauvegardes max). Dans Application Support : <code>bookend-ledger.sqlite</code>, <code>history.sqlite</code>, <code>rename-presets.json</code>, <code>publish-destinations.json</code>, <code>publish-accounts.json</code> (noms seuls ; clés dans le Trousseau). Plus de 180 commandes Tauri IPC enregistrées dans <code>src-tauri/src/lib.rs</code>.
+        </p>
+      </section>
+
+      <section id="developer" data-section="developer">
+        <h2><span class="sec-num">15</span>Guide développeur &amp; Limites connues</h2>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copier</button>
+          <pre><code>npm install
+npm run tauri dev                 # Vite port 1420 strict, données isolées com.bookend.photo.dev
+npx tsc                           # Vérification TypeScript
+cd src-tauri && cargo check       # Vérification Rust (compile LibRaw via cc)
+CI=true npm run tauri build       # Paquet .app/.dmg autonome (embarque exiftool, cjxl, LibRaw)</code></pre>
+        </div>
+        <div class="callout callout-warn">
+          <strong>Points connus (notes du dépôt)</strong>
+          <ul style="margin:6px 0 0;">
+            <li><code>src/metadata/metadata_writer.rs</code> est une ancienne copie non compilée (le fichier actif est <code>src-tauri/src/metadata_writer.rs</code>).</li>
+            <li>La purge automatique après reformatage de carte renvoie encore <code>previous_card_id: None</code>.</li>
+            <li>Le réglage <code>openFoldersMode</code> est enregistré mais un double-clic dans le Navigateur inclut toujours les sous-dossiers.</li>
+            <li>Les zones de visage MWG sur photos pivotées restent à valider face à Lightroom.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>Bookend Photo — Référence technique · v2026.12.28 (Français)</span>
+        <span><a href="bookend-documentation.html">English version</a> · <a href="how-to/fr/index.html">Guides pratiques illustrés</a></span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  const themeBtn = document.getElementById("themeBtn");
+  const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+  const searchInput = document.getElementById("searchInput");
+  const searchStatus = document.getElementById("searchStatus");
+  const searchSummary = document.getElementById("searchSummary");
+  const searchClear = document.getElementById("searchClear");
+  const navLinks = Array.from(document.querySelectorAll("#tocNav a[href^='#']"));
+  const sections = Array.from(document.querySelectorAll("main section, header.hero"));
+
+  const savedTheme = localStorage.getItem("bookend-docs-theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const applyTheme = (mode) => {
+    root.setAttribute("data-theme", mode);
+    const icon = mode === "dark" ? "☀" : "☾";
+    themeBtn.textContent = icon;
+    if (mobileThemeBtn) mobileThemeBtn.textContent = icon;
+  };
+  applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+  const toggleTheme = () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem("bookend-docs-theme", next);
+    applyTheme(next);
+  };
+  themeBtn.addEventListener("click", toggleTheme);
+  if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
+  if (menuToggle) menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+  navLinks.forEach((l) => l.addEventListener("click", () => sidebar.classList.remove("open")));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || !entry.target.id) return;
+      navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+    });
+  }, { rootMargin: "-15% 0px -75% 0px" });
+  sections.forEach((s) => { if (s.id) observer.observe(s); });
+
+  const runSearch = () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      sections.forEach((s) => s.classList.remove("hidden-by-search"));
+      navLinks.forEach((a) => a.classList.remove("hidden-by-search"));
+      searchStatus.classList.remove("visible");
+      return;
+    }
+    const terms = q.split(/\s+/).filter(Boolean);
+    let shown = 0;
+    const visibleIds = new Set();
+    sections.forEach((sec) => {
+      const match = terms.every((t) => sec.textContent.toLowerCase().includes(t));
+      sec.classList.toggle("hidden-by-search", !match);
+      if (match) {
+        shown++;
+        if (sec.id) visibleIds.add(sec.id);
+      }
+    });
+    navLinks.forEach((a) => a.classList.toggle("hidden-by-search", !visibleIds.has((a.getAttribute("href") || "").slice(1))));
+    searchSummary.textContent = shown === 0 ? `Aucune section trouvée pour « ${searchInput.value.trim()} »` : `${shown} section${shown > 1 ? "s" : ""} correspondante${shown > 1 ? "s" : ""}`;
+    searchStatus.classList.add("visible");
+  };
+  searchInput.addEventListener("input", runSearch);
+  searchClear.addEventListener("click", () => { searchInput.value = ""; runSearch(); searchInput.focus(); });
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+  });
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = btn.parentElement.querySelector("code");
+      if (!code) return;
+      try { await navigator.clipboard.writeText(code.textContent); btn.textContent = "Copié !"; setTimeout(() => (btn.textContent = "Copier"), 1400); } catch {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

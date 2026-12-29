@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02. Parcourir, Favoris, Rafales &amp; Piles d’images — Bookend Photo</title>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>02 · Parcourir &amp; Organiser</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 02 · Maîtriser la planche-contact</div>
+        <h1>Parcourir, Favoris, Rafales &amp; Piles d’images</h1>
+        <p>
+          Ouvrez n’importe quel dossier sans importation préalable. Organisez vos Favoris en groupes virtuels, regroupez vos rafales au centième de seconde (<kbd>B</kbd>), fusionnez visuellement RAW + bitmap (<kbd>V</kbd>), filtrez par extension (<kbd>⌘L</kbd>), vérifiez vos sidecars dans la barre d’état et retrouvez le dossier réel d’une photo via <strong>Localiser dans les dossiers</strong>.
+        </p>
+      </header>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Planche-contact</div>
+          </div>
+          <div class="be-dam" style="grid-template-columns:195px 1fr;">
+            <div class="be-side-left" style="position:relative;">
+              <span class="pin" style="top:10px; right:8px;">1</span>
+              <div>
+                <div class="be-sec-lbl"><span>Favoris</span></div>
+                <div class="be-tree-row">📂 <span style="opacity:0.75;">Voyages (Groupe)</span></div>
+                <div class="be-tree-row indent active">📁 <span class="be-dot dot-blue"></span> <span>2026-12 Alpes</span><span class="be-p-badge">P</span></div>
+                <div class="be-tree-row">📁 <span class="be-dot dot-amber"></span> <span>Archive_SSD</span><span class="be-p-badge">P</span></div>
+              </div>
+              <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:8px;">
+                <div class="be-sec-lbl"><span>Navigateur</span></div>
+                <div class="be-tree-row">💽 <span>Archive_SSD</span></div>
+                <div class="be-tree-row">💽 <span>Macintosh HD</span></div>
+              </div>
+            </div>
+
+            <div class="be-center">
+              <div class="be-filterbar filtering" style="position:relative;">
+                <span class="pin" style="top:-6px; right:12px;">3</span>
+                <span class="be-chip be-chip-blue">⚑ Retenue</span>
+                <span class="be-chip">★★★+</span>
+                <span class="be-input" style="padding:2px 6px; font-size:10.5px;">Nom…</span>
+                <span class="be-input" style="padding:2px 6px; font-size:10.5px; border-color:#fbbf24; color:#fde68a;">tif jxl</span>
+                <span class="be-input be-index" style="padding:2px 6px; font-size:10.5px; border-color:rgba(134,185,138,0.45);">Recherche IA…</span>
+                <span style="margin-left:auto; color:#fde68a; font-weight:600;">12 / 48 · Effacer</span>
+              </div>
+              <div class="be-toolbar" style="position:relative;">
+                <span class="pin" style="top:-6px; left:118px;">2</span>
+                <span class="be-btn be-btn-primary">Mode tri (C)</span>
+                <span class="be-btn">☑ Rafales (B)</span>
+                <span class="be-btn" style="border-color:#f3df7c; color:#fef08a;">☑ RAW + bitmap (V)</span>
+              </div>
+              <div class="be-grid">
+                <div class="be-card">
+                  <div class="be-thumb burst-edge">
+                    <img src="../images/robin-branch.jpg" alt="Rafale fermée">
+                    <span class="be-stack-cnt">7</span>
+                    <div class="be-fmt-pills"><span class="be-fmt shown">ARW</span></div>
+                  </div>
+                  <div class="be-card-meta"><span class="be-flag-pick">⚑</span><span class="be-fname">ROBIN_0881.ARW</span><span class="be-stars">★★★★</span></div>
+                </div>
+                <div class="be-card image-stack selected">
+                  <div class="be-thumb">
+                    <img src="../images/alpine-sunset.jpg" alt="Pile d'images">
+                    <span class="be-stack-cnt yellow">2</span>
+                    <div class="be-fmt-pills"><span class="be-fmt">ARW</span><span class="be-fmt shown">JXL</span></div>
+                  </div>
+                  <div class="be-card-meta"><span class="be-dot dot-purple"></span><span class="be-fname">ALPES_0412_DxO.jxl</span><span class="be-stars">★★★★★</span></div>
+                </div>
+                <div class="be-card">
+                  <div class="be-thumb">
+                    <img src="../images/macro-butterfly.jpg" alt="Macro">
+                    <div class="be-fmt-pills"><span class="be-fmt shown">TIF</span></div>
+                  </div>
+                  <div class="be-card-meta"><span class="be-flag-pick">⚑</span><span class="be-fname">PAON_Stack.tif</span><span class="be-stars">★★★★★</span></div>
+                </div>
+              </div>
+              <div style="padding:4px 10px; font-size:10.5px; color:#b3adb0; border-top:1px solid rgba(255,255,255,0.08);">
+                48 photos · <strong>ALPES_0412.ARW</strong> · Fichiers annexes : <code>ALPES_0412.xmp</code>, <code>ALPES_0412.ARW.dop</code>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">1</span>Favoris &amp; groupes virtuels (<code>P</code> vert = grands aperçus prêts) ·
+          <span class="pin-inline">2</span>Tri (<kbd>C</kbd>), Rafales (<kbd>B</kbd>) &amp; Piles (<kbd>V</kbd>) ·
+          <span class="pin-inline">3</span>Barre de filtres rayée (<kbd>⌘L</kbd>) avec champ d’extensions.
+        </figcaption>
+      </figure>
+
+      <h2>Rafales (<kbd>B</kbd>) vs Piles d’images (<kbd>V</kbd>)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Rafales — Touche <kbd>B</kbd></h4>
+          <p>Regroupe les prises rapprochées grâce à la <strong>date de prise de vue EXIF au centième de seconde</strong> (<code>SubSecTimeOriginal</code>), même dans les dossiers non indexés. L’option <strong>Même type de fichier</strong> (activée par défaut) empêche un DNG ou TIFF empilé de casser une rafale RAW.</p>
+        </div>
+        <div class="card">
+          <h4>Piles « RAW + bitmap » — Touche <kbd>V</kbd></h4>
+          <p>Regroupement purement visuel d’un RAW et de ses retouches (ex. <code>_DxO, -Edit</code>) sur une seule carte encadrée de jaune pâle. <kbd>Maj</kbd>-clic étend la sélection sans ouvrir les piles ; <kbd>⌥</kbd>-clic ouvre une pile ou rafale avec tous ses fichiers sélectionnés.</p>
+        </div>
+      </div>
+
+      <h2>Astuces du quotidien</h2>
+      <ul>
+        <li><strong>Filtre d’extension &amp; barre rayée :</strong> saisissez <code>dng</code> ou <code>tif jxl</code> à droite du filtre par nom. Tant qu’un filtre masque des photos, la barre s’affiche avec des rayures jaune pâle impossibles à manquer.</li>
+        <li><strong>Sidecars dans la barre d’état :</strong> sélectionnez une photo pour voir d’un coup d’œil ses fichiers annexes (<code>.xmp</code>, <code>.dop</code>…).</li>
+        <li><strong>Localiser dans les dossiers :</strong> depuis n’importe quelle collection, recherche ou file de publication, faites un clic droit → <strong>Localiser dans les dossiers</strong> pour ouvrir immédiatement son dossier réel sur le disque.</li>
+      </ul>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="../guide.js"></script>
+</body>
+</html>

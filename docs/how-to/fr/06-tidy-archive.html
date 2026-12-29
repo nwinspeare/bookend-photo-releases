@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06. Ranger, Renommer par lot, Dates, Archiver &amp; Historique — Bookend Photo</title>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>06 · Ranger &amp; Historique</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 06 · Étape 6 du flux principal</div>
+        <h1>Ranger, Renommer par lot, Corriger les dates, Archiver &amp; Historique</h1>
+        <p>
+          Allégez votre SSD de travail en déplaçant vos séances terminées vers votre disque d’<strong>Archive</strong> par <kbd>Maj</kbd>-glisser, uniformisez vos noms avec des <strong>préréglages de renommage par lot</strong>, corrigez l’heure du boîtier sans risque et retrouvez chaque opération dans la fenêtre <strong>Historique</strong> (<kbd>⌘Y</kbd>).
+        </p>
+      </header>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Historique (⌘Y) &amp; Préréglages de renommage</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 255px; min-height:285px;">
+            <div style="padding:12px 14px; display:flex; flex-direction:column; gap:9px; position:relative;">
+              <span class="pin" style="top:10px; right:12px;">4</span>
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                <span class="be-chip be-chip-blue">Tout</span>
+                <span class="be-chip">Import</span>
+                <span class="be-chip">Export</span>
+                <span class="be-chip">Publication</span>
+                <span class="be-chip">JXL</span>
+                <span class="be-chip">Déplacement</span>
+              </div>
+              <div class="be-sec-lbl"><span>Aujourd’hui — 29 décembre 2026</span></div>
+              <div class="be-panel" style="padding:8px 10px; display:flex; flex-direction:column; gap:6px; font-size:11.2px;">
+                <div><strong>11:42</strong> · 14 photos déplacées vers <code>02_Archive_2026/2026-12_Alpes</code> <span style="color:#60a5fa;">▸ 14 fichiers</span></div>
+                <div><strong>11:20</strong> · 6 fichiers exportés avec la recette <em>Social + Apple Photos</em> <span style="color:#60a5fa;">▸ 6 fichiers</span></div>
+                <div><strong>10:55</strong> · 3 TIFF convertis en JXL (Sans perte visible, d=0,25)</div>
+                <div><strong>10:40</strong> · 3 retouches revenues de DxO PhotoLab (regroupées sur 10 min)</div>
+              </div>
+              <div class="be-muted" style="font-size:10.5px;">Dépliez n’importe quelle ligne pour afficher chaque fichier dans le Finder.</div>
+            </div>
+            <div class="be-side-right" style="padding:10px; gap:10px; position:relative;">
+              <span class="pin" style="top:10px; right:10px;">2</span>
+              <div class="be-panel" style="padding:8px 9px;">
+                <div style="font-weight:700; margin-bottom:5px;">Préréglages de renommage</div>
+                <div class="be-input" style="margin-bottom:5px;">Comme à l’importation / Portfolio ▾</div>
+                <div class="be-muted" style="font-size:10px;">Enregistrés dans <code>rename-presets.json</code> et réutilisables dans les plugins !</div>
+              </div>
+              <div class="be-panel" style="padding:8px 9px; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.08);">
+                <div style="font-weight:700; color:#6ee7b7; margin-bottom:4px;">Maj-glisser vers l’Archive</div>
+                <div class="be-muted" style="font-size:10.5px;">Vérifié octet par octet entre disques ; les sidecars et collections suivent.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">2</span>Préréglages de renommage par lot ·
+          <span class="pin-inline">4</span><strong>Fichiers › Historique (<kbd>⌘Y</kbd>)</strong> retrace toutes vos opérations jour par jour.
+        </figcaption>
+      </figure>
+
+      <h2>Méthodes pas à pas</h2>
+      <ol class="method-steps">
+        <li class="method-step"><div class="step-num">1</div><div class="step-body"><h4>Archivez vos séances par <kbd>Maj</kbd>-glisser</h4><p>Sélectionnez vos photos (ou piles RAW + bitmap fermées), maintenez <kbd>Maj</kbd> et glissez-les sur votre dossier d’Archive dans Favoris ou le Navigateur (sans <kbd>Maj</kbd>, Bookend copie). Entre deux disques, chaque copie est vérifiée <strong>octet par octet</strong> avant suppression de l’original, les sidecars suivent et vos Collections restent intactes. Mettre une photo à la corbeille y déplace aussi ses sidecars.</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">2</div><div class="step-body"><h4>Renommez avec vos préréglages (<code>Image › Renommer par lot…</code>)</h4><p>Choisissez « Comme à l’importation » ou créez vos propres préréglages. Un RAW et son bitmap de même nom reçoivent le même numéro <code>{seqn}</code>, et chaque préréglage peut aussi renommer automatiquement les sorties de vos plugins.</p></div></li>
+        <li class="method-step"><div class="step-num">3</div><div class="step-body"><h4>Corrigez et rétablissez les dates (<code>Image › Modifier la date et l’heure…</code>)</h4><p>Décalez par années/secondes ou d’un fuseau horaire à l’autre (heure d’été calculée par photo). Sur les RAW pris en charge, seuls les octets de date sont réécrits sur place et l’empreinte SHA-256 d’origine est sauvée dans <code>bookend:OriginalDates</code> : <strong>Rétablir la date et l’heure d’origine</strong> rend le fichier bit pour bit identique.</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">4</div><div class="step-body"><h4>Vérifiez vos actions dans l’Historique (<code>Fichiers › Historique</code>, <kbd>⌘Y</kbd>)</h4><p>Filtrez par type (import, export, publication, JXL, déplacement, corbeille…), recherchez un nom ou chemin et cliquez sur une ligne pour révéler les fichiers dans le Finder.</p></div></li>
+      </ol>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="../guide.js"></script>
+</body>
+</html>

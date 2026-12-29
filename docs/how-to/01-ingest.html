@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01. How to Ingest from Cards &amp; Apple Photos — Bookend Photo</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>01 · Ingest</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 01 · Step 1 of the Core Loop</div>
+        <h1>How to Ingest from a Memory Card or Apple Photos</h1>
+        <p>
+          Copy RAWs, bitmaps, videos, and sidecars safely off your camera card—or pull original unedited files directly from <strong>Apple Photos</strong>—into dated folders on your working SSD and an optional backup drive. Ingest runs <strong>in the background</strong> with SHA-256 read-back verification and a live status-bar <strong>Stop</strong> button.
+        </p>
+      </header>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Ingest</div>
+          </div>
+          <div style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <div style="font-size:15px; font-weight:700;">Ingest Photos</div>
+                <div class="be-muted">SHA-256 verified background copy · preserves original file dates</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; position:relative;">
+                <span class="pin" style="top:-10px; left:-14px;">5</span>
+                <span class="be-muted">Presets</span>
+                <span class="be-input" style="min-width:140px;">Camera Card → SSD + Backup ▾</span>
+                <span class="be-btn">Update</span>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="be-panel" style="position:relative;">
+                  <span class="pin" style="top:8px; right:8px;">1</span>
+                  <div style="font-weight:600; margin-bottom:7px;">Source</div>
+                  <div style="border:1.5px solid rgba(125,168,255,0.75); background:rgba(47,124,246,0.12); border-radius:8px; padding:13px; text-align:center;">
+                    <div style="font-size:20px;">💾</div>
+                    <div style="font-weight:600; font-size:13px;">/Volumes/SD_CARD/DCIM</div>
+                    <div class="be-muted" style="margin-top:2px;">142 files · 7.84 GB · 0 previously imported</div>
+                    <div style="margin-top:8px; display:flex; justify-content:center; flex-wrap:wrap; gap:6px;">
+                      <span class="be-btn">Choose folder…</span>
+                      <span class="be-btn be-btn-primary">From Photos…</span>
+                      <span class="be-btn">Clear</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="be-panel" style="position:relative;">
+                  <span class="pin" style="top:8px; right:8px;">3</span>
+                  <div style="font-weight:600; margin-bottom:7px;">Folders</div>
+                  <div class="be-input">{year4}/{year4}-{month0}-{day0}_{job}</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:7px;">
+                    <span class="be-chip">{year4}</span><span class="be-chip">{month0}</span><span class="be-chip">{day0}</span><span class="be-chip">{job}</span><span class="be-chip">{model}</span>
+                  </div>
+                  <div style="margin-top:7px; color:#86b98a; font-family:ui-monospace,monospace; font-size:11px;">
+                    Preview → 2026/2026-12-28_Alps_Trip
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="be-panel" style="position:relative;">
+                  <span class="pin" style="top:8px; right:8px;">2</span>
+                  <div style="font-weight:600; margin-bottom:7px;">Destination Folder Roots</div>
+                  <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+                    <span class="be-chip be-chip-blue">Primary</span>
+                    <span class="be-input" style="flex:1;">~/Pictures/01_Inbox_Working</span>
+                    <span class="be-btn">Choose…</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="be-chip">Backup</span>
+                    <span class="be-input" style="flex:1;">/Volumes/Backup_4TB/RAW_Mirror</span>
+                    <span class="be-btn">Choose…</span>
+                  </div>
+                </div>
+
+                <div class="be-panel">
+                  <div style="font-weight:600; margin-bottom:6px;">Options</div>
+                  <div class="be-input">Do not reimport previously imported files ▾</div>
+                </div>
+
+                <div class="be-panel" style="position:relative;">
+                  <span class="pin" style="top:8px; right:8px;">4</span>
+                  <div style="font-weight:600; margin-bottom:6px;">Files and Metadata</div>
+                  <div class="be-input">{year4}{month0}{day0}_{job}_{seqn}</div>
+                  <div style="margin-top:5px; color:#86b98a; font-family:ui-monospace,monospace; font-size:11px;">
+                    Preview → 20261228_Alps_Trip_0001.ARW
+                  </div>
+                  <div class="be-muted" style="margin:7px 0 3px;">Metadata template (applied after verify)</div>
+                  <div class="be-input">Standard Copyright 2026 ▾</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1); position:relative;">
+              <span class="pin" style="top:-8px; right:110px;">6</span>
+              <span>☑ Open the photos in new contact sheets</span>
+              <div style="display:flex; gap:8px;">
+                <span class="be-btn">Save preset…</span>
+                <span class="be-btn be-btn-primary">Ingest 142 files</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          The Ingest window (<kbd>⌘G</kbd>): supports memory cards, folders, contact-sheet selections (<kbd>⇧⌘G</kbd>), and <strong>From Photos…</strong> (Apple Photos originals).
+        </figcaption>
+      </figure>
+
+      <h2>Step-by-Step Method</h2>
+      <ol class="method-steps">
+        <li class="method-step">
+          <div class="step-num pin-match">1</div>
+          <div class="step-body">
+            <h4>Pick your source — Card, Folder, Selection, or Apple Photos</h4>
+            <p>Insert a memory card with a <code>DCIM</code> folder and Bookend opens Ingest automatically (configurable in <strong>Settings › Contact Sheet › On card insert</strong>). To bring original unedited photos in from your iPhone/iCloud library, click <strong>From Photos…</strong> and pick Apple Photos' current selection or any album—Bookend exports the originals to a temporary staging folder and cleans it up automatically afterward.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">2</div>
+          <div class="step-body">
+            <h4>Choose Primary (and optional Backup) destinations</h4>
+            <p>Pick your working folder as <strong>Primary</strong> and optionally a second drive as <strong>Backup</strong>. Both destinations are hashed while streaming and re-read for SHA-256 verification before a file enters the ingest ledger. Original file modification dates are preserved.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">3</div>
+          <div class="step-body">
+            <h4>Compose your folder &amp; filename tokens</h4>
+            <p>Click token buttons (<code>{year4}</code>, <code>{month0}</code>, <code>{day0}</code>, <code>{job}</code>, <code>{model}</code>, <code>{filenamebase:4}</code>, <code>{seqn}</code>) and check the green live preview. Collisions automatically receive <code>_1</code>, <code>_2</code> suffixes—nothing is ever overwritten.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">4</div>
+          <div class="step-body">
+            <h4>Attach a Metadata Template &amp; save an Ingest Preset</h4>
+            <p>Select a Metadata Template (made via <kbd>⌘I</kbd>) to stamp Creator, Copyright, and keywords onto every copy after verification. Click <strong>Save preset…</strong> (<span class="pin-inline">5</span>) to reuse this exact setup in one click.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">6</div>
+          <div class="step-body">
+            <h4>Start — runs in the background while you keep working!</h4>
+            <p>Clicking <strong>Ingest</strong> closes the window right away and tracks progress in the Contact Sheet status bar with a <strong>Stop</strong> button. Stopping halts cleanly between files so everything already copied stays verified and recorded in <strong>History</strong> (<kbd>⌘Y</kbd>). When finished, Bookend opens the destination folder(s) in new contact sheets.</p>
+          </div>
+        </li>
+      </ol>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="guide.js"></script>
+</body>
+</html>

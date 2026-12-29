@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08. Recherche IA, Identifier les espèces &amp; Visages — Bookend Photo</title>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>08 · IA, Espèces &amp; Visages</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 08 · Intelligence locale 100 % sur votre Mac</div>
+        <h1>Utiliser la Recherche IA, Identifier les espèces &amp; Visages</h1>
+        <p>
+          Trois fonctions d’IA facultatives tournant entièrement sur votre Mac (GPU Metal et Apple Vision). Aucun modèle n’est téléchargé sans votre accord et aucune photo ne quitte votre Mac (sauf si vous activez volontairement Pl@ntNet pour les plantes, dont la clé API est protégée dans votre Trousseau macOS).
+        </p>
+      </header>
+
+      <h2 class="no-border">1. Recherche IA (décrivez simplement ce que vous cherchez)</h2>
+      <p>
+        Activez <strong>Réglages › Recherche IA</strong> pour télécharger le modèle multilingue SigLIP (~1,5 Go). Bookend calcule des vecteurs en arrière-plan depuis vos vignettes 600 px. Saisissez ensuite en français ou en anglais (ex. <code>rouge-gorge sur branche moussue</code> ou <code>coucher de soleil lac montagne</code>) dans le champ vert <strong>Recherche IA…</strong> et appuyez sur <kbd>Entrée</kbd> pour ouvrir une planche triée par pertinence.
+      </p>
+
+      <h2>2. Identifier les espèces (62 871 espèces européennes)</h2>
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Identifier les espèces — BioCLIP 2 (Metal local)</div>
+          </div>
+          <div style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px;">
+              <div><span class="be-muted">Texte :</span> <span class="be-chip be-chip-blue">Remplir si vide</span> <span class="be-muted">Mots-clés :</span> <span class="be-chip be-chip-blue">Remplacer sous « nature »</span></div>
+              <span class="be-muted">Région : <strong>Suisse (CH)</strong></span>
+            </div>
+            <div class="be-panel" style="display:grid; grid-template-columns:130px 1fr; gap:12px;">
+              <div>
+                <div class="be-thumb"><img src="../images/robin-branch.jpg" alt="Rouge-gorge familier"></div>
+                <div class="be-muted" style="margin-top:4px; font-size:10px;">ROBIN_0881.ARW</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span class="be-btn be-btn-primary">● Rouge-gorge familier (Erithacus rubecula) – 94 %</span>
+                  <span class="be-btn">○ Ignorer</span>
+                </div>
+                <div style="background:rgba(0,0,0,0.28); border-radius:6px; padding:7px 9px; font-size:11px;">
+                  <div><span class="be-muted">Titre :</span> <span style="color:#6ee7b7;">Muscicapidae (Old World Flycatchers – Gobemouches)</span></div>
+                  <div><span class="be-muted">Mots-clés :</span> <span class="be-chip be-chip-green">nature|Vertébrés|Aves|Muscicapidae</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">BioCLIP 2 local + prior régional sur 40 pays européens + aperçu exact avant écriture (enregistré dans l’Historique).</figcaption>
+      </figure>
+      <p>
+        Activez <strong>Réglages › Identifier</strong> (modèle 1,7 Go), choisissez votre pays européen et personnalisez les modèles de Titre, Description et Mots-clés (ex. <code>{species.fr/en}</code>, <code>{family}</code>, <code>{branch.fr}</code>, <code>{suggestions.fr}</code>). Lancez ensuite <strong>Image › Identifier les espèces…</strong> à la demande.
+      </p>
+
+      <h2>3. Visages (nommer vos proches en local)</h2>
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Visages</div>
+          </div>
+          <div class="be-toolbar" style="justify-content:space-between;">
+            <div style="display:flex; gap:5px;">
+              <span class="be-btn be-btn-primary">Trouver une personne</span>
+              <span class="be-btn">Photos sélectionnées</span>
+              <span class="be-btn">Groupes sans nom</span>
+              <span class="be-btn">Confirmés</span>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <span class="be-chip be-chip-red">⊘ Faune</span>
+              <span class="be-btn">Ranger les mots-clés…</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 195px; min-height:230px;">
+            <div style="padding:12px; display:flex; flex-direction:column; gap:10px;">
+              <div class="be-muted">Suggestions pour <strong>Claire Martin</strong> — <kbd style="background:#2c2829;border-color:#555;color:#eee;">↩</kbd> confirmer · <kbd style="background:#2c2829;border-color:#555;color:#eee;">⌫</kbd> rejeter · <kbd style="background:#2c2829;border-color:#555;color:#eee;">F</kbd> oublier</div>
+              <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;">
+                <div class="be-card selected" style="padding:5px; text-align:center;">
+                  <div style="aspect-ratio:1/1; overflow:hidden; border-radius:6px;"><img src="../images/portrait-friends.jpg" style="width:100%; height:100%; object-fit:cover; object-position:37% 40%; transform:scale(2.6);" alt="Claire"></div>
+                  <div style="font-size:10.5px; margin-top:4px; color:#93c5fd;">92 %</div>
+                </div>
+                <div class="be-card selected" style="padding:5px; text-align:center;">
+                  <div style="aspect-ratio:1/1; overflow:hidden; border-radius:6px;"><img src="../images/portrait-friends.jpg" style="width:100%; height:100%; object-fit:cover; object-position:37% 40%; transform:scale(2.4); filter:brightness(1.06);" alt="Claire 2"></div>
+                  <div style="font-size:10.5px; margin-top:4px; color:#93c5fd;">89 %</div>
+                </div>
+                <div class="be-card" style="padding:5px; text-align:center;">
+                  <div style="aspect-ratio:1/1; overflow:hidden; border-radius:6px;"><img src="../images/portrait-friends.jpg" style="width:100%; height:100%; object-fit:cover; object-position:60% 30%; transform:scale(2.6);" alt="Thomas"></div>
+                  <div style="font-size:10.5px; margin-top:4px;" class="be-muted">Thomas (84 %)</div>
+                </div>
+                <div class="be-card" style="padding:5px; text-align:center; opacity:0.48;">
+                  <div style="aspect-ratio:1/1; overflow:hidden; border-radius:6px;"><img src="../images/portrait-friends.jpg" style="width:100%; height:100%; object-fit:cover; object-position:60% 30%; transform:scale(2.2); filter:grayscale(0.7);" alt="Oublié"></div>
+                  <div style="font-size:10px; margin-top:4px;" class="be-muted">Oublié · Rétablir</div>
+                </div>
+              </div>
+            </div>
+            <div class="be-side-right">
+              <div class="be-sec-lbl"><span>Personnes</span><span style="color:#60a5fa;">+ Nouveau</span></div>
+              <div class="be-tree-row active"><span>👤</span> <span>Claire Martin</span> <span class="cnt">48</span></div>
+              <div class="be-tree-row"><span>👤</span> <span>Thomas Martin</span> <span class="cnt">37</span></div>
+              <div class="be-muted" style="margin-top:auto; font-size:10px;">Écrit mot-clé hiérarchique + zone de visage MWG.</div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">Apple Vision + SFace (39 Mo) en local : validation au clavier, puces rouges d’exclusion, file différée hors ligne et nettoyage des anciens mots-clés.</figcaption>
+      </figure>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="../guide.js"></script>
+</body>
+</html>

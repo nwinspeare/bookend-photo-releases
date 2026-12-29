@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09. Utiliser les 6 plugins inclus &amp; écrire les vôtres — Bookend Photo</title>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>09 · Plugins</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 09 · Empilement de mise au point, Panoramas &amp; Automatisation</div>
+        <h1>Utiliser les 6 plugins inclus et créer vos propres scripts</h1>
+        <p>
+          Envoyez vos rafales ou séries vers vos logiciels spécialisés (empilement de mise au point, panoramas, calques Photoshop). Les résultats reviennent automatiquement avec les étoiles, mots-clés et IPTC de la première photo, peuvent être renommés par un préréglage et rejoignent <strong>À exporter</strong> !
+        </p>
+      </header>
+
+      <h2 class="no-border">Les 6 plugins fournis (Réglages › Plugins › Charger…)</h2>
+      <div class="grid-3">
+        <div class="card"><h4>Helicon Focus</h4><p>Empilement de mise au point (RAW/DNG/TIF/JPG) via le mode Lightroom ; récupère automatiquement les sorties à la fermeture.</p></div>
+        <div class="card"><h4>Macro Studio</h4><p>Empilement de mise au point (RAW/DNG) par fichier job JSON ; importe les DNG au fil de l’eau dès que vous sauvegardez.</p></div>
+        <div class="card"><h4>Zerene Stacker</h4><p>Prépare des TIFF 16 bits et surveille le dossier source en direct (réglez Zerene sur <em>Save with source images</em>).</p></div>
+        <div class="card"><h4>Photoshop Layers</h4><p>Charge 2+ bitmaps en calques d’un même document Photoshop via le script intégré <em>Chargement des fichiers dans une pile</em>.</p></div>
+        <div class="card"><h4>Hugin Panorama</h4><p>Assemble vos TIFF/JPG/PNG dans Hugin et reprend le panorama final dès que vous quittez Hugin.</p></div>
+        <div class="card"><h4>Affinity Panorama</h4><p>Prépare des TIFF 16 bits, copie le chemin du dossier dans le presse-papiers, ouvre Affinity et récupère vos exports pendant 2 heures.</p></div>
+      </div>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Éditeur de plugin (helicon-focus.bookend-plugin)</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 270px; min-height:310px;">
+            <div style="padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
+              <div style="font-family:ui-monospace,monospace; font-size:11.6px; line-height:1.65; background:rgba(0,0,0,0.32); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px; flex:1;">
+                <div><span style="color:#c084fc; font-weight:700;">plugin</span> <span style="color:#86efac;">"Helicon Focus"</span></div>
+                <div><span style="color:#c084fc; font-weight:700;">accepts</span> raw dng tif jpg</div>
+                <div><span style="color:#c084fc; font-weight:700;">needs</span> 2 photos or more</div>
+                <div><span style="color:#c084fc; font-weight:700;">app</span> <span style="color:#86efac;">"/Applications/HeliconFocus.app"</span></div>
+                <div style="height:6px;"></div>
+                <div><span style="color:#60a5fa; font-weight:700;">write list of photos to</span> <span style="color:#fbbf24;">{work}</span>/input.txt</div>
+                <div><span style="color:#60a5fa; font-weight:700;">open</span> <span style="color:#fbbf24;">{app}</span> <span style="color:#60a5fa; font-weight:700;">and wait</span></div>
+                <div style="padding-left:16px;"><span style="color:#60a5fa; font-weight:700;">with</span> --lightroom-integration-mode -i <span style="color:#fbbf24;">{work}</span>/input.txt -o <span style="color:#fbbf24;">{work}</span>/output.txt --preferred-output-path <span style="color:#fbbf24;">{folder}</span></div>
+                <div><span style="color:#60a5fa; font-weight:700;">rename results with preset</span> <span style="color:#86efac;">"Empilement"</span></div>
+                <div><span style="color:#60a5fa; font-weight:700;">import files named in</span> <span style="color:#fbbf24;">{work}</span>/output.txt</div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="be-chip be-chip-green">✓ Aucune erreur · App trouvée</span>
+                <span class="be-btn be-btn-primary">Enregistrer</span>
+              </div>
+            </div>
+            <div class="be-side-right" style="padding:10px;">
+              <div class="be-sec-lbl"><span>Commandes (cliquer pour insérer)</span></div>
+              <div class="be-panel" style="padding:7px 8px; font-size:10.5px; display:flex; flex-direction:column; gap:5px;">
+                <div><code style="color:#93c5fd; background:none; border:none; padding:0;">send tiff 16</code><br><span class="be-muted">Prépare d’abord des copies TIFF 16 bits</span></div>
+                <div><code style="color:#93c5fd; background:none; border:none; padding:0;">rename results with preset "Nom"</code><br><span class="be-muted">Renomme chaque résultat via un préréglage de renommage par lot</span></div>
+                <div><code style="color:#93c5fd; background:none; border:none; padding:0;">import new files in {folder} as they come</code><br><span class="be-muted">Reprend les fichiers en continu jusqu’à Arrêter</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">L’éditeur de plugins vérifie chaque ligne en direct et propose toute l’aide bilingue en un clic.</figcaption>
+      </figure>
+
+      <h2>Méthode pas à pas</h2>
+      <ol class="method-steps">
+        <li class="method-step"><div class="step-num">1</div><div class="step-body"><h4>Activez les plugins souhaités</h4><p>Ouvrez <strong>Réglages › Plugins</strong>, cliquez sur <strong>Charger…</strong> et choisissez parmi les 6 fichiers <code>.bookend-plugin</code> inclus. Retirer un plugin le masque du menu photo sans jamais supprimer son fichier.</p></div></li>
+        <li class="method-step"><div class="step-num">2</div><div class="step-body"><h4>Lancez depuis le clic droit → Plugins ▸</h4><p>Sélectionnez 2+ photos (ou une rafale fermée). Rien ne passe par un shell (les espaces dans les noms ne posent jamais problème) ; chaque résultat stabilisé (3 s sans modification) hérite des métadonnées de la première photo, reçoit l’étiquette nouvelle retouche et rejoint <strong>À exporter</strong>.</p></div></li>
+        <li class="method-step"><div class="step-num">3</div><div class="step-body"><h4>Renommez automatiquement les sorties ou créez votre plugin</h4><p>Ajoutez <code>rename results with preset "Panorama"</code> pour renommer automatiquement chaque fichier produit via un préréglage de <em>Renommer par lot…</em>. Cliquez sur <strong>Nouveau…</strong> dans <em>Réglages › Plugins</em> pour piloter n’importe quelle application macOS.</p></div></li>
+      </ol>
+
+      <div class="callout callout-core">
+        <strong>Vous avez fait le tour complet de Bookend Photo !</strong>
+        Consultez la <a href="../../bookend-documentation-fr.html">Référence technique complète</a> ou passez en <a href="../index.html">version anglaise (English)</a> à tout moment.
+      </div>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="../guide.js"></script>
+</body>
+</html>

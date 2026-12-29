@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04. The Core Loop: Edit RAWs → Returned Bitmaps, JXL &amp; "To export" — Bookend Photo</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>04 · Edit RAWs → Bitmaps</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 04 · ★ The Heart of Bookend Photo</div>
+        <h1>The Core Loop: Edit RAWs, Returned Bitmaps, JXL &amp; "To export"</h1>
+        <p>
+          Every RAW you edit comes back into Bookend as a finished bitmap (TIFF, JXL, etc.). Bookend catches it automatically—even if you opened the RAW outside Bookend—stamps your <strong>New Edit</strong> colour label, places it in <strong>To export</strong>, and lets you convert bulky 16-bit TIFFs into <strong>Lossless</strong> or ultra-compact <strong>Visually Lossless JXL</strong>.
+        </p>
+      </header>
+
+      <div class="lifecycle">
+        <div class="life-node">
+          <div class="life-icon">📷</div>
+          <div class="life-title">Edit RAW (<kbd>⌘E</kbd>)</div>
+          <div class="life-sub">Sends whole selection to DxO, PS, Luminar…</div>
+        </div>
+        <div class="life-node highlight">
+          <div class="life-icon">🖼️</div>
+          <div class="life-title">Bitmap Returns</div>
+          <div class="life-sub">Auto-detected in open folders (&lt;10 min old)</div>
+        </div>
+        <div class="life-node highlight">
+          <div class="life-icon">📤</div>
+          <div class="life-title">Joins "To export"</div>
+          <div class="life-sub">Gets New Edit label + waits for export/publish</div>
+        </div>
+        <div class="life-node">
+          <div class="life-icon">📋</div>
+          <div class="life-title">Open a Copy in</div>
+          <div class="life-sub">Safe <code>-edit</code> copy for bitmap retouching</div>
+        </div>
+        <div class="life-node">
+          <div class="life-icon">💎</div>
+          <div class="life-title">TIFF → JXL</div>
+          <div class="life-sub">Lossless or Visually Lossless (verified!)</div>
+        </div>
+      </div>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Round-Trip Edit, Copy &amp; JXL</div>
+          </div>
+
+          <div class="be-dam" style="grid-template-columns:195px 1fr;">
+            <div class="be-side-left" style="position:relative;">
+              <span class="pin" style="top:92px; right:8px;">3</span>
+              <div>
+                <div class="be-sec-lbl"><span>Favorites</span></div>
+                <div class="be-tree-row active">📁 <span>2026-12 Alps</span></div>
+                <div class="be-tree-row">📁 <span>02_Archive_2026</span></div>
+              </div>
+              <div>
+                <div class="be-sec-lbl"><span>Collections</span></div>
+                <div class="be-tree-row" style="background:rgba(234,179,8,0.2); border:1.5px solid #eab308; padding:5px 7px;">
+                  <span>📤</span> <strong style="color:#fef08a;">To export</strong> <span class="cnt" style="color:#fef08a; font-weight:700;">2</span>
+                </div>
+                <div class="be-tree-row"><span>▤</span> <span>Portfolio 2026</span> <span class="cnt">42</span></div>
+              </div>
+            </div>
+
+            <div class="be-center" style="position:relative;">
+              <div class="be-tabs">
+                <div class="be-tab active">2026-12 Alps ×</div>
+                <div class="be-tab" style="color:#fef08a;">To export (2) ×</div>
+              </div>
+
+              <div class="be-grid" style="grid-template-columns:repeat(2, 1fr); gap:14px; padding:14px; min-height:310px; position:relative;">
+                <div class="be-card selected" style="position:relative;">
+                  <span class="pin" style="top:-8px; left:-8px;">1</span>
+                  <div class="be-thumb">
+                    <img src="images/alpine-sunset.jpg" alt="Original RAW">
+                    <div class="be-fmt-pills"><span class="be-fmt shown">ARW</span></div>
+                  </div>
+                  <div class="be-card-meta">
+                    <span class="be-flag-pick">⚑</span>
+                    <span class="be-fname">ALPS_0412.ARW</span>
+                    <span class="be-stars">★★★★★</span>
+                  </div>
+                </div>
+
+                <div class="be-card" style="border-color:#c084fc; box-shadow:0 0 0 2px rgba(192,132,252,0.3); position:relative;">
+                  <span class="pin" style="top:-8px; right:-8px;">2</span>
+                  <div class="be-thumb">
+                    <img src="images/alpine-sunset.jpg" style="filter:contrast(1.12) saturate(1.18);" alt="Returned edited TIFF">
+                    <div class="be-fmt-pills"><span class="be-fmt shown" style="border-color:#c084fc; color:#e9d5ff;">TIF · 16-bit</span></div>
+                  </div>
+                  <div class="be-card-meta">
+                    <span class="be-dot dot-purple"></span>
+                    <span class="be-fname">ALPS_0412_DxO.tif</span>
+                    <span class="be-stars">★★★★★</span>
+                  </div>
+                  <div class="be-muted" style="font-size:10px; margin-top:3px; color:#d8b4fe;">✦ Returned edit · Added to "To export"</div>
+                </div>
+
+                <div class="be-ctx-menu" style="top:124px; left:210px;">
+                  <span class="pin" style="top:106px; right:-12px;">4</span>
+                  <div class="be-ctx-item"><span>Edit in ▸</span><span class="be-muted">⌘E</span></div>
+                  <div class="be-ctx-item"><span>Open a Copy in ▸</span></div>
+                  <div class="be-ctx-item"><span>Plugins ▸</span></div>
+                  <div class="be-ctx-sep"></div>
+                  <div class="be-ctx-item hi"><span>Convert TIFF to JXL</span></div>
+                  <div class="be-ctx-item"><span>Export ▸</span></div>
+                  <div class="be-ctx-item"><span>Rotate ▸</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">1</span>Send selection via <strong>Edit in ▸</strong> (<kbd>⌘E</kbd>) ·
+          <span class="pin-inline">2</span>Returned bitmap is auto-detected &amp; tagged ·
+          <span class="pin-inline">3</span>Waits in <strong>To export</strong> ·
+          <span class="pin-inline">4</span><strong>Open a Copy in ▸</strong> for non-destructive bitmap retouching, or <strong>Convert TIFF to JXL</strong>.
+        </figcaption>
+      </figure>
+
+      <h2>Step-by-Step Method</h2>
+      <ol class="method-steps">
+        <li class="method-step">
+          <div class="step-num pin-match">1</div>
+          <div class="step-body">
+            <h4>Send one or many RAWs to your editor (<kbd>⌘E</kbd>)</h4>
+            <p>Press <kbd>⌘E</kbd> (or right-click → <strong>Edit in ▸</strong>). Bookend sends the entire selection in one launch (automatically skipping bitmaps whose RAW is also selected) and watches every sent file until you close the sheet. Returned bitmaps automatically inherit your RAW's stars and keywords.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">2</div>
+          <div class="step-body">
+            <h4>Even edits opened outside Bookend are caught automatically!</h4>
+            <p>Open <strong>Settings › Contact Sheet › Files that come back</strong> to tick which formats count as returned edits (all bitmap formats by default; you can also tick <code>DNG</code> if you want returned DxO DNGs tagged with your New Edit colour—DNGs stay out of <strong>To export</strong> because they are RAWs). Whenever a newly saved file (&lt;10 min old) appears beside its RAW in an open contact sheet, Bookend labels it and adds non-RAW bitmaps to <strong>To export</strong>.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">3</div>
+          <div class="step-body">
+            <h4>Retouch a bitmap safely with "Open a Copy in ▸"</h4>
+            <p>Want to clone out a distraction in Photoshop or Affinity without touching your clean DxO master? Right-click a bitmap → <strong>Open a Copy in ▸</strong>. Bookend creates a verified copy beside it (e.g. <code>photo-edit.tif</code>, suffix configurable in <strong>Settings › External Editors</strong>), stamps the New Edit label, adds the copy to <strong>To export</strong> right away, and opens it.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">4</div>
+          <div class="step-body">
+            <h4>Shrink bulky 16-bit TIFFs to JXL (Lossless or Visually Lossless)</h4>
+            <p>Right-click one or more TIFFs → <strong>Convert TIFF to JXL</strong>. Configure your preferred mode in <strong>Settings › General › TIFF to JPEG XL</strong>:</p>
+            <ul>
+              <li><strong>Lossless (<code>-d 0</code>):</strong> Mathematically bit-for-bit identical; decoded and verified pixel-for-pixel via compiled-in <code>jxl-oxide</code>.</li>
+              <li><strong>Visually Lossless (<code>-d 0.25</code> fine or <code>0.5</code> smaller, range <code>0.05–1</code>):</strong> Roughly <strong>10× smaller</strong> than lossless on noisy 16-bit TIFFs while imperceptible to the eye; verified for exact dimensions, channels, and PSNR ≥ 40 dB in the TIFF's own ICC profile.</li>
+              <li><strong>Effort (1–9, default 7) &amp; Keep TIFF option:</strong> Turn off <em>Move TIFF to Trash</em> if you want to keep both files side-by-side to compare before deleting.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="guide.js"></script>
+</body>
+</html>

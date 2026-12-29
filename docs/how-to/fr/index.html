@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookend Photo — Guides pratiques pour bien débuter (v2026.12.28)</title>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>Guides Bookend Photo</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">★ Commencer ici · La philosophie Bookend</div>
+        <h1>Bienvenue dans Bookend Photo</h1>
+        <p>
+          Bookend Photo (« BE ») encadre votre flux photographique comme des serre-livres : il importe vos RAW en sécurité depuis votre carte mémoire (ou Apple Photos), vous aide à trier et comparer au pixel près, confie vos meilleures photos à votre développeur RAW favori, rattrape automatiquement le <strong>bitmap retouché (TIFF ou JXL)</strong> qui revient, l’exporte ou le publie de façon planifiée, puis vous aide à archiver proprement vos séances.
+        </p>
+      </header>
+
+      <h2 class="no-border">L’idée centrale : RAW → Retouche → Bitmap → Export &amp; Publication → Archive</h2>
+      <p>
+        Bookend travaille directement sur vos dossiers réels et est <strong>100 % autonome</strong> : aucun outil externe à installer — <code>exiftool</code>, <code>cjxl</code>, <code>jxl-oxide</code> et <code>LibRaw</code> sont intégrés dans l’application.
+      </p>
+
+      <div class="lifecycle">
+        <div class="life-node"><div class="life-icon">📥</div><div class="life-title">1. Importer</div><div class="life-sub">Copie vérifiée SHA-256 en arrière-plan (carte ou Apple Photos)</div></div>
+        <div class="life-node"><div class="life-icon">🔍</div><div class="life-title">2. Trier (<kbd>C</kbd>)</div><div class="life-sub">Comparer 1/2/4 photos, Vue brute, écrêtage &amp; peaking</div></div>
+        <div class="life-node highlight"><div class="life-icon">🎨</div><div class="life-title">3. RAW → Bitmap</div><div class="life-sub">Retouche externe ; revient en <strong>TIF / JXL</strong> à côté du RAW</div></div>
+        <div class="life-node highlight"><div class="life-icon">📋</div><div class="life-title">4. « À exporter »</div><div class="life-sub">BE repère les retouches et les regroupe automatiquement</div></div>
+        <div class="life-node"><div class="life-icon">🚀</div><div class="life-title">5. Exporter / Publier</div><div class="life-sub">Préréglages, Recettes &amp; Publication planifiée</div></div>
+        <div class="life-node"><div class="life-icon">🗄️</div><div class="life-title">6. Ranger &amp; Archiver</div><div class="life-sub">Déplacer vers l’archive, suivre dans l’Historique (<kbd>⌘Y</kbd>)</div></div>
+      </div>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Planche-contact</div>
+          </div>
+          <div class="be-dam">
+            <div class="be-side-left" style="position:relative;">
+              <span class="pin" style="top:116px; right:8px;">1</span>
+              <span class="pin" style="bottom:48px; right:8px;">5</span>
+              <div>
+                <div class="be-sec-lbl"><span>Favoris</span></div>
+                <div class="be-tree-row">📁 <span class="be-dot dot-blue"></span> <span>01_Travail</span><span class="be-p-badge">P</span></div>
+                <div class="be-tree-row indent active">📂 <span>2026-12 Alpes</span></div>
+                <div class="be-tree-row">📁 <span class="be-dot dot-green"></span> <span>02_Archive_2026</span><span class="be-p-badge">P</span></div>
+              </div>
+              <div>
+                <div class="be-sec-lbl"><span>Collections</span></div>
+                <div class="be-tree-row" style="background:rgba(234,179,8,0.16); border:1px solid rgba(234,179,8,0.4);">
+                  <span>📤</span> <strong style="color:#fde68a;">À exporter</strong> <span class="cnt" style="color:#fde68a;">3</span>
+                </div>
+                <div class="be-tree-row"><span>▤</span> <span>Portfolio 2026</span> <span class="cnt">42</span></div>
+              </div>
+              <div>
+                <div class="be-sec-lbl"><span class="be-index">Collections intelligentes</span></div>
+                <div class="be-tree-row"><span class="be-index">⚙</span> <span>Sélection 5★</span> <span class="cnt">18</span></div>
+              </div>
+              <div>
+                <div class="be-sec-lbl"><span>Publication</span><span>+</span></div>
+                <div class="be-tree-row"><span>↗</span> <span>Instagram (Photos)</span> <span class="cnt">4</span></div>
+                <div class="be-tree-row"><span>↗</span> <span>Discord Faune</span> <span class="cnt">2</span></div>
+              </div>
+            </div>
+
+            <div class="be-center">
+              <div class="be-tabs">
+                <div class="be-tab active">2026-12 Alpes ×</div>
+                <div class="be-tab">À exporter (3) ×</div>
+              </div>
+              <div class="be-toolbar">
+                <span class="be-btn be-btn-primary">Mode tri (C)</span>
+                <span class="be-btn">☑ Rafales (B)</span>
+                <span class="be-btn" style="border-color:#f3df7c; color:#fef08a;">☑ RAW + bitmap (V)</span>
+                <span style="margin-left:auto;" class="be-btn">Exporter… ⌘X</span>
+              </div>
+              <div class="be-grid" style="position:relative;">
+                <span class="pin" style="top:18px; left:18px;">2</span>
+                <span class="pin" style="top:18px; left:36%;">3</span>
+                <span class="pin" style="top:18px; right:18px;">4</span>
+
+                <div class="be-card image-stack selected">
+                  <div class="be-thumb">
+                    <img src="../images/alpine-sunset.jpg" alt="Pile RAW et JXL">
+                    <span class="be-stack-cnt yellow">2</span>
+                    <div class="be-fmt-pills"><span class="be-fmt">ARW</span><span class="be-fmt shown">JXL</span></div>
+                  </div>
+                  <div class="be-card-meta">
+                    <span class="be-dot dot-purple"></span>
+                    <span class="be-fname">ALPES_0412_DxO.jxl</span>
+                    <span class="be-stars">★★★★★</span>
+                  </div>
+                </div>
+                <div class="be-card">
+                  <div class="be-thumb burst-edge">
+                    <img src="../images/robin-branch.jpg" alt="Rafale rouge-gorge">
+                    <span class="be-stack-cnt">6</span>
+                    <div class="be-fmt-pills"><span class="be-fmt shown">ARW</span></div>
+                  </div>
+                  <div class="be-card-meta">
+                    <span class="be-flag-pick">⚑</span>
+                    <span class="be-fname">ROBIN_0881.ARW</span>
+                    <span class="be-stars">★★★★</span>
+                  </div>
+                </div>
+                <div class="be-card image-stack">
+                  <div class="be-thumb">
+                    <img src="../images/coastal-cliffs.jpg" alt="Falaises TIFF">
+                    <span class="be-stack-cnt yellow">2</span>
+                    <div class="be-fmt-pills"><span class="be-fmt">RAF</span><span class="be-fmt shown">TIF</span></div>
+                  </div>
+                  <div class="be-card-meta">
+                    <span class="be-dot dot-purple"></span>
+                    <span class="be-fname">COTE_109_Edit.tif</span>
+                    <span class="be-stars">★★★★★</span>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:4px 10px; font-size:10.5px; color:#b3adb0; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between;">
+                <span>48 photos · ALPES_0412.ARW (annexes : .xmp)</span>
+                <span>Historique : ⌘Y</span>
+              </div>
+            </div>
+
+            <div class="be-side-right">
+              <div class="be-sec-lbl"><span>Inspecteur · Infos</span></div>
+              <div class="be-panel" style="padding:7px 9px; font-size:10.5px;">
+                <div><strong>ALPES_0412_DxO.jxl</strong></div>
+                <div class="be-muted">35 mm · f/8 · 1/125 s · ISO 100</div>
+                <div class="be-muted" style="color:#93c5fd;">Profil : Display P3</div>
+              </div>
+              <div class="be-sec-lbl" style="margin-top:4px;"><span>Mots-clés</span></div>
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                <span class="be-chip">Lieux|Suisse</span>
+                <span class="be-chip">Paysage|Alpes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">1</span><strong>À exporter</strong> rassemble vos retouches récentes ·
+          <span class="pin-inline">2</span><strong>Pile d’images</strong> jaune (RAW + JXL/TIFF) ·
+          <span class="pin-inline">3</span><strong>Rafale</strong> (double filet blanc) ·
+          <span class="pin-inline">4</span>Étiquette nouvelle retouche ·
+          <span class="pin-inline">5</span>Files de <strong>Publication</strong> (Apple Photos, Discord, Google Photos, Flickr).
+        </figcaption>
+      </figure>
+
+      <h2>Mise en route en 3 minutes</h2>
+      <ol class="method-steps">
+        <li class="method-step"><div class="step-num">1</div><div class="step-body"><h4>Rien à installer en plus</h4><p><code>exiftool</code>, <code>cjxl</code>, <code>jxl-oxide</code> et <code>LibRaw</code> sont déjà inclus dans Bookend. Consultez leurs versions à tout moment dans <strong>Réglages › Outils</strong>.</p></div></li>
+        <li class="method-step"><div class="step-num">2</div><div class="step-body"><h4>Épinglez et indexez vos dossiers Travail &amp; Archive</h4><p>Glissez vos dossiers principaux dans <strong>Favoris</strong>, faites un clic droit → <strong>Indexer le dossier</strong> pour activer les Collections intelligentes, les aperçus hors ligne, la Recherche IA et les Visages.</p></div></li>
+        <li class="method-step"><div class="step-num">3</div><div class="step-body"><h4>Ajoutez votre éditeur externe et réglez les retours</h4><p>Dans <kbd>⌘,</kbd> › <strong>Éditeurs externes</strong>, ajoutez votre développeur RAW (le premier devient <kbd>⌘E</kbd>). Puis dans <strong>Réglages › Planche-contact</strong>, choisissez votre étiquette de nouvelle retouche, les <strong>Fichiers qui reviennent</strong>, et gardez la collection <strong>À exporter</strong> activée.</p></div></li>
+      </ol>
+
+      <h2>Tous les guides pratiques</h2>
+      <div class="grid-2">
+        <a class="card card-link" href="01-ingest.html"><div class="card-tag">Guide 01 · Importation</div><h3>Importer (cartes &amp; Apple Photos)</h3><p>Copie SHA-256 en arrière-plan avec Arrêter, double destination, import depuis Apple Photos et renommage par jetons.</p></a>
+        <a class="card card-link" href="02-browse-organize.html"><div class="card-tag">Guide 02 · Planche-contact</div><h3>Parcourir, Favoris, Rafales &amp; Piles</h3><p>Rafales au centième, même type de fichier, Piles RAW + bitmap (V), filtre d’extension, sidecars et Localiser dans les dossiers.</p></a>
+        <a class="card card-link" href="03-cull-rate.html"><div class="card-tag">Guide 03 · Tri</div><h3>Trier, comparer (2/4) &amp; Vue brute</h3><p>Lancez avec C : comparaison 1/2/4 photos, Vue brute (R), écrêtage capteur LibRaw (W), focus peaking (F) et rafales (B).</p></a>
+        <a class="card card-link" href="04-edit-roundtrip.html"><div class="card-tag">Guide 04 · Le cœur de Bookend ★</div><h3>RAW → Bitmaps, JXL &amp; « À exporter »</h3><p>Modifier dans, Ouvrir une copie dans, retouches détectées automatiquement, TIFF → JXL sans perte ou sans perte visible.</p></a>
+        <a class="card card-link" href="05-export-share.html"><div class="card-tag">Guide 05 · Diffusion</div><h3>Exporter &amp; Publier (Social, Print)</h3><p>Préréglages 16 bits, Recettes, Bordures &amp; Filigranes, et Publication planifiée vers Apple Photos, Discord, Google et Flickr.</p></a>
+        <a class="card card-link" href="06-tidy-archive.html"><div class="card-tag">Guide 06 · Après export</div><h3>Ranger, Renommer, Dates &amp; Historique</h3><p>Archivage Maj-glisser, préréglages de renommage par lot, décalage de dates réversible et fenêtre Historique (⌘Y).</p></a>
+        <a class="card card-link" href="07-metadata-keywords.html"><div class="card-tag">Guide 07 · Métadonnées</div><h3>Mots-clés, IPTC &amp; Collections intell.</h3><p>Hiérarchie de mots-clés, Synchroniser la hiérarchie, Panneaux rapides, Modèles IPTC et Collections intelligentes.</p></a>
+        <a class="card card-link" href="08-ai-species-faces.html"><div class="card-tag">Guide 08 · IA locale</div><h3>Recherche IA, Espèces &amp; Visages</h3><p>Recherche SigLIP en français/anglais, BioCLIP 2 (62 871 espèces européennes + Pl@ntNet dans le Trousseau) et Visages.</p></a>
+        <a class="card card-link" href="09-plugins.html"><div class="card-tag">Guide 09 · Automatisation</div><h3>Plugins (Empilement, Panoramas, PS)</h3><p>Les 6 plugins fournis (Helicon, Zerene, Macro Studio, Photoshop Layers, Hugin, Affinity) et l’éditeur de plugins.</p></a>
+        <a class="card card-link" href="../../bookend-documentation-fr.html"><div class="card-tag">Référence technique</div><h3>Documentation technique complète</h3><p>Architecture v2026.12.28 : 10 fenêtres, 14 onglets Réglages, base SQLite v5, Trousseau macOS et 180+ commandes.</p></a>
+      </div>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="../guide.js"></script>
+</body>
+</html>

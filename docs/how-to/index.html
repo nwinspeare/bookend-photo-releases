@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookend Photo — First-Time User How-To Guides (v2026.12.28)</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>Bookend How-To Guides</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">★ Start Here · The Mental Model</div>
+        <h1>Welcome to Bookend Photo</h1>
+        <p>
+          Bookend Photo ("BE") sits at both ends of your photography workflow—just like bookends on a shelf. It gets RAWs safely off your camera card (or Apple Photos), helps you cull and inspect them at full size, hands winners to your RAW editor, catches the edited <strong>TIFF or JXL bitmap</strong> that comes back, exports or schedules publishing for sharing and print, and helps you tidy everything into your archive.
+        </p>
+      </header>
+
+      <h2 class="no-border">The Central Idea: RAW → Edit → Bitmap → Export &amp; Publish → Archive</h2>
+      <p>
+        Bookend works directly with your plain folders on disk and ships <strong>100% self-contained</strong> (no Homebrew tools to install—<code>exiftool</code>, <code>cjxl</code>, <code>jxl-oxide</code>, and <code>LibRaw</code> are all bundled inside the app).
+      </p>
+
+      <div class="lifecycle">
+        <div class="life-node">
+          <div class="life-icon">📥</div>
+          <div class="life-title">1. Ingest RAWs</div>
+          <div class="life-sub">Background SHA-256 copy from card or Apple Photos</div>
+        </div>
+        <div class="life-node">
+          <div class="life-icon">🔍</div>
+          <div class="life-title">2. Cull (<kbd>C</kbd>)</div>
+          <div class="life-sub">1/2/4-up compare, Raw view, clipping &amp; peaking</div>
+        </div>
+        <div class="life-node highlight">
+          <div class="life-icon">🎨</div>
+          <div class="life-title">3. Edit → Bitmap</div>
+          <div class="life-sub">Edit externally; returns as <strong>TIF / JXL</strong> beside RAW</div>
+        </div>
+        <div class="life-node highlight">
+          <div class="life-icon">📋</div>
+          <div class="life-title">4. "To export"</div>
+          <div class="life-sub">BE catches returned bitmaps &amp; collects them automatically</div>
+        </div>
+        <div class="life-node">
+          <div class="life-icon">🚀</div>
+          <div class="life-title">5. Export &amp; Publish</div>
+          <div class="life-sub">Presets, Recipes &amp; scheduled Publishing (Social/Print)</div>
+        </div>
+        <div class="life-node">
+          <div class="life-icon">🗄️</div>
+          <div class="life-title">6. Tidy &amp; Archive</div>
+          <div class="life-sub">Move to Archive drive, audit in History (<kbd>⌘Y</kbd>)</div>
+        </div>
+      </div>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Asset Management</div>
+          </div>
+
+          <div class="be-dam">
+            <div class="be-side-left" style="position:relative;">
+              <span class="pin" style="top:116px; right:8px;">1</span>
+              <span class="pin" style="bottom:48px; right:8px;">5</span>
+              <div>
+                <div class="be-sec-lbl"><span>Favorites</span></div>
+                <div class="be-tree-row">📁 <span class="be-dot dot-blue"></span> <span>01_Inbox_Working</span><span class="be-p-badge">P</span></div>
+                <div class="be-tree-row indent active">📂 <span>2026-12 Alps</span></div>
+                <div class="be-tree-row">📁 <span class="be-dot dot-green"></span> <span>02_Archive_2026</span><span class="be-p-badge">P</span></div>
+              </div>
+              <div>
+                <div class="be-sec-lbl"><span>Collections</span></div>
+                <div class="be-tree-row" style="background:rgba(234,179,8,0.16); border:1px solid rgba(234,179,8,0.4);">
+                  <span>📤</span> <strong style="color:#fde68a;">To export</strong> <span class="cnt" style="color:#fde68a;">3</span>
+                </div>
+                <div class="be-tree-row"><span>▤</span> <span>Portfolio 2026</span> <span class="cnt">42</span></div>
+              </div>
+              <div>
+                <div class="be-sec-lbl"><span class="be-index">Smart Collections</span></div>
+                <div class="be-tree-row"><span class="be-index">⚙</span> <span>5-Star Keepers</span> <span class="cnt">18</span></div>
+              </div>
+              <div>
+                <div class="be-sec-lbl"><span>Publishing</span><span>+</span></div>
+                <div class="be-tree-row"><span>↗</span> <span>Instagram (Photos)</span> <span class="cnt">4</span></div>
+                <div class="be-tree-row"><span>↗</span> <span>Wildlife Discord</span> <span class="cnt">2</span></div>
+              </div>
+            </div>
+
+            <div class="be-center">
+              <div class="be-tabs">
+                <div class="be-tab active">2026-12 Alps ×</div>
+                <div class="be-tab">To export (3) ×</div>
+              </div>
+              <div class="be-toolbar">
+                <span class="be-btn be-btn-primary">Cull (C)</span>
+                <span class="be-btn">☑ Bursts (B)</span>
+                <span class="be-btn" style="border-color:#f3df7c; color:#fef08a;">☑ RAW + bitmap (V)</span>
+                <span style="margin-left:auto;" class="be-btn">Export… ⌘X</span>
+              </div>
+              <div class="be-grid" style="position:relative;">
+                <span class="pin" style="top:18px; left:18px;">2</span>
+                <span class="pin" style="top:18px; left:36%;">3</span>
+                <span class="pin" style="top:18px; right:18px;">4</span>
+
+                <div class="be-card image-stack selected">
+                  <div class="be-thumb">
+                    <img src="images/alpine-sunset.jpg" alt="Alpine sunset stacked RAW and JXL">
+                    <span class="be-stack-cnt yellow">2</span>
+                    <div class="be-fmt-pills"><span class="be-fmt">ARW</span><span class="be-fmt shown">JXL</span></div>
+                  </div>
+                  <div class="be-card-meta">
+                    <span class="be-dot dot-purple"></span>
+                    <span class="be-fname">ALPS_0412_DxO.jxl</span>
+                    <span class="be-stars">★★★★★</span>
+                  </div>
+                </div>
+
+                <div class="be-card">
+                  <div class="be-thumb burst-edge">
+                    <img src="images/robin-branch.jpg" alt="European Robin burst stack">
+                    <span class="be-stack-cnt">6</span>
+                    <div class="be-fmt-pills"><span class="be-fmt shown">ARW</span></div>
+                  </div>
+                  <div class="be-card-meta">
+                    <span class="be-flag-pick">⚑</span>
+                    <span class="be-fname">ROBIN_0881.ARW</span>
+                    <span class="be-stars">★★★★</span>
+                  </div>
+                </div>
+
+                <div class="be-card image-stack">
+                  <div class="be-thumb">
+                    <img src="images/coastal-cliffs.jpg" alt="Coastal cliffs edited TIFF">
+                    <span class="be-stack-cnt yellow">2</span>
+                    <div class="be-fmt-pills"><span class="be-fmt">RAF</span><span class="be-fmt shown">TIF</span></div>
+                  </div>
+                  <div class="be-card-meta">
+                    <span class="be-dot dot-purple"></span>
+                    <span class="be-fname">COAST_109_Edit.tif</span>
+                    <span class="be-stars">★★★★★</span>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:4px 10px; font-size:10.5px; color:#b3adb0; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between;">
+                <span>48 photos · ALPS_0412.ARW (sidecars: .xmp)</span>
+                <span>History: ⌘Y</span>
+              </div>
+            </div>
+
+            <div class="be-side-right">
+              <div class="be-sec-lbl"><span>Inspector · Info</span></div>
+              <div class="be-panel" style="padding:7px 9px; font-size:10.5px;">
+                <div><strong>ALPS_0412_DxO.jxl</strong></div>
+                <div class="be-muted">Sony ILCE-7RM5 · 24–70mm</div>
+                <div class="be-muted">35 mm · f/8 · 1/125 s · ISO 100</div>
+                <div class="be-muted" style="color:#93c5fd;">Profile: Display P3</div>
+              </div>
+              <div class="be-sec-lbl" style="margin-top:4px;"><span>Keywords</span></div>
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                <span class="be-chip">Places|Switzerland</span>
+                <span class="be-chip">Landscape|Alps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">1</span><strong>To export</strong> collects recently returned edits ·
+          <span class="pin-inline">2</span>Yellow <strong>Image Stack</strong> (RAW + edited JXL/TIFF) ·
+          <span class="pin-inline">3</span>White double-line <strong>Burst Stack</strong> ·
+          <span class="pin-inline">4</span>New Edit colour label ·
+          <span class="pin-inline">5</span><strong>Publishing</strong> queues for Apple Photos, Discord, Google Photos &amp; Flickr.
+        </figcaption>
+      </figure>
+
+      <h2>3-Minute First-Time Setup Checklist</h2>
+      <ol class="method-steps">
+        <li class="method-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Zero extra software to install</h4>
+            <p>Bookend ships with <code>exiftool</code>, <code>cjxl</code>, <code>jxl-oxide</code>, and <code>LibRaw</code> built right in. Open <strong>Settings › Tools</strong> anytime to see versions or check for a newer <code>exiftool</code>.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Pin &amp; Index your Working and Archive folders</h4>
+            <p>Drag your working folder (e.g. <code>01_Inbox_Working</code>) and your archive drive into <strong>Favorites</strong>, right-click each, and choose <strong>Index Folder</strong> to unlock Smart Collections, offline previews, AI Search, and Faces.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Add your External Editor &amp; configure Returned Edits</h4>
+            <p>Press <kbd>⌘,</kbd> → <strong>External Editors</strong> to add your RAW editor (first in the list becomes <kbd>⌘E</kbd>). Then in <strong>Settings › Contact Sheet</strong>, pick your <strong>New edit colour label</strong>, choose which <strong>Files that come back</strong> count as edits, and keep <strong>"To export" collection</strong> enabled.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h2>Browse Every How-To Guide</h2>
+      <div class="grid-2">
+        <a class="card card-link" href="01-ingest.html"><div class="card-tag">Guide 01 · Ingest</div><h3>Ingest (Cards &amp; Apple Photos)</h3><p>Background SHA-256 verified ingest with Stop, dual destinations, Apple Photos import, and token renaming.</p></a>
+        <a class="card card-link" href="02-browse-organize.html"><div class="card-tag">Guide 02 · Contact Sheet</div><h3>Browse, Favorites, Bursts &amp; Stacks</h3><p>Sub-second bursts, same-type grouping, Image Stacks (V), extension filter, sidecars in status bar &amp; Locate in Folders.</p></a>
+        <a class="card card-link" href="03-cull-rate.html"><div class="card-tag">Guide 03 · Culling</div><h3>Cull, Compare (2/4) &amp; Raw View</h3><p>Launch with C: 1/2/4-photo compare, Raw view (R), LibRaw sensor clipping (W), focus peaking (F), and bursts (B).</p></a>
+        <a class="card card-link" href="04-edit-roundtrip.html"><div class="card-tag">Guide 04 · The Core Loop ★</div><h3>Edit RAWs → Bitmaps, JXL &amp; To Export</h3><p>Edit in, Open a Copy in, auto-detected returned edits, Lossless / Visually Lossless JXL, and "To export".</p></a>
+        <a class="card card-link" href="05-export-share.html"><div class="card-tag">Guide 05 · Delivery</div><h3>Export &amp; Publish (Social, Print)</h3><p>16-bit presets, Recipes, Borders &amp; Watermarks, plus scheduled Publishing to Apple Photos, Discord, Google &amp; Flickr.</p></a>
+        <a class="card card-link" href="06-tidy-archive.html"><div class="card-tag">Guide 06 · Post-Export</div><h3>Tidy, Rename, Dates &amp; History</h3><p>Shift-drag archiving, Batch Rename presets, reversible capture-date shifts, and the History window (⌘Y).</p></a>
+        <a class="card card-link" href="07-metadata-keywords.html"><div class="card-tag">Guide 07 · Metadata</div><h3>Keywords, IPTC &amp; Smart Collections</h3><p>Hierarchical keywords, Synchronise Keyword Hierarchy, Quick Panels, Metadata Templates &amp; Smart Collections.</p></a>
+        <a class="card card-link" href="08-ai-species-faces.html"><div class="card-tag">Guide 08 · On-Device AI</div><h3>AI Search, Identify Species &amp; Faces</h3><p>Local SigLIP search, BioCLIP 2 (62,871 European species + Keychain Pl@ntNet), and local Face Recognition.</p></a>
+        <a class="card card-link" href="09-plugins.html"><div class="card-tag">Guide 09 · Automation</div><h3>Plugins (Stacking, Panoramas, PS)</h3><p>6 shipped plugins (Helicon, Zerene, Macro Studio, Photoshop Layers, Hugin, Affinity) + custom plugin editor.</p></a>
+        <a class="card card-link" href="../bookend-documentation.html"><div class="card-tag">Technical Reference</div><h3>Full Architecture &amp; Command Reference</h3><p>Complete reference for v2026.12.28: 10 windows, 14 Settings tabs, SQLite v5, Keychain, and 180+ IPC commands.</p></a>
+      </div>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="guide.js"></script>
+</body>
+</html>

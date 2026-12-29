@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookend Photo — Comprehensive Documentation (v2026.12.28)</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f8f9fb;
+    --bg-sidebar: #f3f5f8;
+    --bg-code: #f1f4f8;
+    --bg-card: #ffffff;
+    --text: #161b22;
+    --text-muted: #57606a;
+    --text-subtle: #6e7781;
+    --border: #d8dee4;
+    --border-light: #eaeef2;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --accent-text: #1d4ed8;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --cyan: #0891b2;
+    --cyan-soft: #ecfeff;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
+    --radius: 10px;
+    --radius-sm: 6px;
+    --sidebar-w: 282px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0d1117;
+    --bg-alt: #131922;
+    --bg-sidebar: #11161f;
+    --bg-code: #161d27;
+    --bg-card: #131922;
+    --text: #e6edf3;
+    --text-muted: #9aa5b1;
+    --text-subtle: #7d8590;
+    --border: #2a3340;
+    --border-light: #1f2732;
+    --accent: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --accent-text: #93c5fd;
+    --green: #34d399;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --rose: #fb7185;
+    --rose-soft: rgba(244, 63, 94, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.15);
+    --cyan: #22d3ee;
+    --cyan-soft: rgba(6, 182, 212, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 15px; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    z-index: 40; transition: transform 0.2s ease;
+  }
+  .sidebar-header {
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; flex-shrink: 0;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+  .lang-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--accent-text);
+    border-radius: 6px; height: 30px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11.5px; font-weight: 700; text-decoration: none; flex-shrink: 0;
+  }
+  .lang-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  .sidebar-controls {
+    padding: 10px 14px; display: flex; gap: 8px; border-bottom: 1px solid var(--border-light);
+  }
+  .search-input {
+    flex: 1; min-width: 0; padding: 7px 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13px; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .theme-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: var(--radius-sm); width: 34px; cursor: pointer;
+    display: grid; place-items: center; font-size: 14px; flex-shrink: 0;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  .nav { flex: 1; overflow-y: auto; padding: 8px 10px 28px; }
+  .nav-group {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-subtle); padding: 13px 10px 4px;
+  }
+  .nav a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px; margin: 1px 0; border-radius: var(--radius-sm);
+    color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500;
+  }
+  .nav a:hover { background: var(--border-light); color: var(--text); }
+  .nav a.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  .nav-num { font-size: 11px; font-family: var(--font-mono); color: var(--text-subtle); width: 18px; flex-shrink: 0; }
+  .nav a.active .nav-num { color: var(--accent-text); }
+
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 30;
+    background: var(--bg-sidebar); border-bottom: 1px solid var(--border);
+    padding: 10px 16px; align-items: center; justify-content: space-between;
+  }
+  .menu-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    border-radius: var(--radius-sm); padding: 6px 10px; font-size: 13px; cursor: pointer;
+  }
+
+  .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
+  .container { max-width: 980px; margin: 0 auto; padding: 36px 40px 96px; }
+
+  .hero {
+    padding: 32px 34px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--purple-soft) 100%);
+    border: 1px solid var(--border); margin-bottom: 36px;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid transparent;
+  }
+  .badge-blue { background: var(--accent-soft); color: var(--accent-text); border-color: rgba(37, 99, 235, 0.25); }
+  .badge-green { background: var(--green-soft); color: var(--green); border-color: rgba(5, 150, 105, 0.25); }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(124, 58, 237, 0.25); }
+  .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(8, 145, 178, 0.25); }
+
+  .hero h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: -0.03em; line-height: 1.15; }
+  .hero p { margin: 0; font-size: 15.5px; color: var(--text-muted); max-width: 760px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin: 22px 0 0; }
+  .stat-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px; box-shadow: var(--shadow-sm);
+  }
+  .stat-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  section { padding-top: 28px; margin-bottom: 42px; border-top: 1px solid var(--border-light); }
+  section:first-of-type { border-top: none; padding-top: 0; }
+  h2 { font-size: 23px; letter-spacing: -0.02em; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  h2 .sec-num {
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    padding: 3px 8px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent-text);
+  }
+  h3 { font-size: 16.5px; margin: 26px 0 10px; letter-spacing: -0.01em; }
+  h4 { font-size: 14px; margin: 18px 0 6px; color: var(--text); }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 4px 0; }
+
+  code {
+    font-family: var(--font-mono); font-size: 0.87em;
+    background: var(--bg-code); padding: 2px 5px; border-radius: 4px;
+    border: 1px solid var(--border-light); word-break: break-word;
+  }
+  kbd {
+    font-family: var(--font-mono); font-size: 0.82em;
+    background: var(--bg-card); border: 1px solid var(--border); border-bottom-width: 2px;
+    border-radius: 5px; padding: 2px 6px; color: var(--text); white-space: nowrap;
+  }
+
+  .code-wrap { position: relative; margin: 12px 0 18px; }
+  pre {
+    margin: 0; background: var(--bg-code); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px 16px; overflow-x: auto;
+    font-family: var(--font-mono); font-size: 12.6px; line-height: 1.55;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: inherit; word-break: normal; }
+  .copy-btn {
+    position: absolute; top: 8px; right: 8px; padding: 4px 9px; font-size: 11.5px;
+    background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+    border-radius: 5px; cursor: pointer; opacity: 0.85;
+  }
+  .copy-btn:hover { opacity: 1; color: var(--text); border-color: var(--accent); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm);
+  }
+  .card h4 { margin-top: 0; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+  .callout {
+    border-left: 4px solid var(--accent); background: var(--accent-soft);
+    padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 14px 0 18px; font-size: 14px;
+  }
+  .callout-warn { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout-green { border-left-color: var(--green); background: var(--green-soft); }
+  .callout strong:first-child { display: block; margin-bottom: 3px; }
+
+  .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+  th { background: var(--bg-alt); font-weight: 600; padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg-alt); }
+
+  .diagram-box {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; margin: 16px 0 22px; overflow-x: auto;
+  }
+  .diagram-caption { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 10px; }
+  svg text { font-family: var(--font-sans); }
+  svg .mono { font-family: var(--font-mono); }
+
+  details { border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 10px 0 14px; background: var(--bg-card); }
+  summary {
+    padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 14px;
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "▸"; color: var(--text-muted); transition: transform 0.15s; }
+  details[open] summary::after { transform: rotate(90deg); }
+  details[open] summary { border-bottom: 1px solid var(--border-light); }
+  .details-body { padding: 12px 14px; }
+
+  .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 18px; }
+  .pipe-step {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; box-shadow: var(--shadow-sm);
+  }
+  .pipe-step b { display: block; font-size: 12.5px; color: var(--accent-text); }
+  .pipe-arrow { color: var(--text-subtle); font-weight: 700; }
+
+  .search-status {
+    display: none; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent-text);
+    padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 13.5px;
+    align-items: center; justify-content: space-between;
+  }
+  .search-status.visible { display: flex; }
+  .search-clear { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 3px 9px; cursor: pointer; font-size: 12px; }
+  .hidden-by-search { display: none !important; }
+
+  footer.doc-footer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  @media (max-width: 920px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-md); }
+    .mobile-bar { display: flex; }
+    .main { margin-left: 0; }
+    .container { padding: 24px 18px 64px; }
+  }
+  @media print {
+    .sidebar, .mobile-bar, .copy-btn, .theme-btn, .search-status { display: none !important; }
+    .main { margin-left: 0 !important; }
+    .container { max-width: 100%; padding: 0; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Contents</button>
+  <strong>Bookend Photo Docs</strong>
+  <div style="display:flex;gap:6px;">
+    <a class="lang-btn" href="bookend-documentation-fr.html" title="Version française">FR</a>
+    <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="#overview" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">v2026.12.28 · Reference</div>
+        </div>
+      </a>
+      <a class="lang-btn" href="bookend-documentation-fr.html" title="Passer en français">FR</a>
+    </div>
+    <div class="sidebar-controls">
+      <input type="search" id="searchInput" class="search-input" placeholder="Search docs… (⌘K)" aria-label="Search documentation">
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle light/dark theme">◐</button>
+    </div>
+    <nav class="nav" id="tocNav">
+      <div class="nav-group">Introduction</div>
+      <a href="how-to/index.html" style="color:var(--accent-text); font-weight:600;"><span class="nav-num">★</span>Visual How-To Guides ↗</a>
+      <a href="#overview"><span class="nav-num">01</span>Overview &amp; Bundled Tools</a>
+      <a href="#architecture"><span class="nav-num">02</span>Architecture &amp; 10 Windows</a>
+
+      <div class="nav-group">Photography Workflows</div>
+      <a href="#dam"><span class="nav-num">03</span>Contact Sheet &amp; Organization</a>
+      <a href="#cull"><span class="nav-num">04</span>Cull &amp; Compare (2/4, Raw, Clip)</a>
+      <a href="#ingest"><span class="nav-num">05</span>Verified Ingest &amp; Apple Photos</a>
+      <a href="#metadata"><span class="nav-num">06</span>Metadata, Sidecars &amp; Tools</a>
+      <a href="#export"><span class="nav-num">07</span>Export Engine &amp; Styles</a>
+      <a href="#publishing"><span class="nav-num">08</span>Publishing &amp; Scheduling</a>
+
+      <div class="nav-group">Intelligence &amp; Extensibility</div>
+      <a href="#ai-search"><span class="nav-num">09</span>On-Device AI Search</a>
+      <a href="#species"><span class="nav-num">10</span>Identify Species</a>
+      <a href="#faces"><span class="nav-num">11</span>Face Recognition</a>
+      <a href="#plugins"><span class="nav-num">12</span>Plugins &amp; History (⌘Y)</a>
+
+      <div class="nav-group">Reference &amp; Internals</div>
+      <a href="#shortcuts"><span class="nav-num">13</span>Shortcuts &amp; 14 Settings Tabs</a>
+      <a href="#storage"><span class="nav-num">14</span>Database v5, Storage &amp; IPC</a>
+      <a href="#developer"><span class="nav-num">15</span>Developer Guide &amp; Caveats</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <div class="search-status" id="searchStatus">
+        <span id="searchSummary">Showing matching sections</span>
+        <button type="button" class="search-clear" id="searchClear">Clear search</button>
+      </div>
+
+      <!-- HERO -->
+      <header class="hero" id="overview">
+        <div class="hero-badges">
+          <span class="badge badge-blue">Version 2026.12.28</span>
+          <span class="badge badge-purple">Tauri 2 · Rust + Vanilla TS</span>
+          <span class="badge badge-green">Zero External Installs · Self-Contained</span>
+          <span class="badge badge-cyan">English &amp; French UI</span>
+        </div>
+        <h1>Bookend Photo</h1>
+        <p>
+          A fast, local-first macOS desktop application for photographers: background SHA-256 verified ingest (from cards, folders, or Apple Photos), folder-based DAM with sub-second burst grouping and Image Stacks, 1/2/4-photo culling with Raw view and LibRaw sensor-clipping inspection, 16-bit colour-managed export, scheduled publishing (Apple Photos, Discord, Google Photos, Flickr), full file History, on-device AI search, European species identification, local face recognition, and a declarative plugin language.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-val">10</div><div class="stat-lbl">Dedicated App Windows</div></div>
+          <div class="stat-card"><div class="stat-val">~76k LOC</div><div class="stat-lbl">85 Rust · 131 TS · CSS</div></div>
+          <div class="stat-card"><div class="stat-val">14 Tabs</div><div class="stat-lbl">Settings Configuration</div></div>
+          <div class="stat-card"><div class="stat-val">6 Plugins</div><div class="stat-lbl">Shipped Ready to Load</div></div>
+          <div class="stat-card"><div class="stat-val">180+</div><div class="stat-lbl">Tauri IPC Commands</div></div>
+        </div>
+      </header>
+
+      <!-- 01 OVERVIEW -->
+      <section data-section="overview">
+        <h2><span class="sec-num">01</span>Overview &amp; Bundled Tools</h2>
+        <p>
+          <strong>Bookend Photo</strong> keeps your files in plain folders on disk and treats RAW files as read-only originals (metadata lives in XMP sidecars; only explicit, SHA-256-verified Capture Date shifts patch RAWs in place). When you edit a RAW externally, the returned bitmap (TIFF, JXL, etc.) lands back beside the RAW, gets tagged and placed in <strong>To export</strong>, and is exported or published from Bookend.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Bundled Tools — Nothing to Install (<code>tools.rs</code>)</h4>
+            <ul>
+              <li><strong><code>exiftool</code> 13.71:</strong> Shipped in <code>src-tauri/tools/exiftool/</code> and executed via <code>/usr/bin/perl</code> (automatically prefers a newer Homebrew <code>exiftool</code> if present). Used for bitmap XMP writes, EXIF fallbacks, rotation, dates, and export metadata.</li>
+              <li><strong><code>cjxl</code> (libjxl 0.13.0):</strong> Static Apple Silicon binary shipped beside the app executable (<code>bundle.externalBin</code>). Powers JXL export and TIFF → JXL conversion.</li>
+              <li><strong><code>jxl-oxide</code> (compiled in):</strong> Pure-Rust JXL decoder with <code>moxcms</code> colour management — verifies every TIFF → JXL conversion without needing <code>djxl</code> and reads JXL ICC profiles.</li>
+              <li><strong>LibRaw 0.22.3 (compiled in):</strong> Compiled via <code>build.rs</code>; powers raw sensor clipping overlays (<code>raw_clipping.rs</code>).</li>
+            </ul>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">View all tool versions, paths, and check for a newer <code>exiftool</code> in <strong>Settings › Tools</strong>.</p>
+          </div>
+          <div class="card">
+            <h4>Platform, Security &amp; Stack</h4>
+            <ul>
+              <li><strong>Target OS:</strong> macOS (Apple Silicon bundled binaries; relies on <code>diskutil</code>, <code>osascript</code>, <code>open</code>, <code>sips</code>, Apple Vision, Metal GPU, macOS Keychain, and <code>/Volumes</code>).</li>
+              <li><strong>Backend:</strong> Rust (Edition 2024) on Tauri 2 (<code>rusqlite</code>, <code>candle</code> + Metal, <code>tract-onnx</code>, <code>objc2-vision</code>, <code>moxcms</code>, <code>jxl-oxide</code>, <code>rayon</code>, <code>kamadak-exif</code>, <code>notify</code>, <code>hmac</code>/<code>sha1</code>).</li>
+              <li><strong>Frontend:</strong> Vanilla TypeScript + Vite 8 — zero UI framework; direct DOM + virtualized grids.</li>
+              <li><strong>Secrets in Keychain:</strong> All API keys and tokens (Discord, Google Photos, Flickr, Pl@ntNet) live strictly in the macOS Keychain (service <code>"Bookend Photo"</code>), never in JSON files or <code>localStorage</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 ARCHITECTURE -->
+      <section id="architecture" data-section="architecture">
+        <h2><span class="sec-num">02</span>Architecture &amp; 10 Application Windows</h2>
+        <p>
+          One <code>index.html</code> serves every window; <code>src/main.ts</code> routes by <code>window.location.hash</code>. All windows are created in Rust (<code>open_window</code> in <code>app_menu.rs</code>) so the macOS menu bar can open or focus any window at any time.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Label &amp; Hash</th><th>Entry Point</th><th>Default / Min Size</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>dam</code> · <code>#dam</code></td><td><code>renderDamMode</code></td><td>1240×820 (900×600)</td><td>Main window opened at launch: Navigator, Favorites, Collections, Smart Collections, Publishing sidebar, contact-sheet tabs, Inspector, AI search, Settings modal.</td></tr>
+              <tr><td><code>ingest</code> · <code>#ingest</code></td><td><code>renderIngestMode</code></td><td>1060×760 (780×520)</td><td>SHA-256 verified ingest from cards, folders, selections, or <strong>Apple Photos</strong>. Closes on Start and runs in the background with status-bar Stop.</td></tr>
+              <tr><td><code>cull</code> · <code>#cull</code></td><td><code>renderCullWindow</code></td><td>1400×900 (900×560)</td><td>Full-size review &amp; 1/2/4-photo comparison, zoom, AF point, focus peaking, <strong>Raw view</strong> (<code>R</code>), <strong>Clipped raw channels</strong> (<code>W</code>), bursts (<code>B</code>). Hidden on close.</td></tr>
+              <tr><td><code>export</code> · <code>#export</code></td><td><code>renderExportWindow</code></td><td>1000×820 (820×520)</td><td>Bitmap export with presets, recipes, resizable preset list, resizing, sharpening, borders/watermarks, ICC profiles, Apple Photos, and <strong>Publish to…</strong></td></tr>
+              <tr><td><code>export-styles</code> · <code>#export-styles</code></td><td><code>renderStylesWindow</code></td><td>1180×760 (980×520)</td><td>Interactive editor for borders (multi-stroke + margins) and text/logo watermarks with live scaled preview.</td></tr>
+              <tr><td><code>metadata-template</code></td><td><code>renderTemplateWindow</code></td><td>820×800 (640×480)</td><td>Create, update, and apply reusable IPTC + keyword templates.</td></tr>
+              <tr><td><code>collection</code> · <code>#collection</code></td><td><code>renderCollectionWindow</code></td><td>460×250 (760×480 smart)</td><td>Create/edit manual collections, smart collections (SQL rule builder), and collection sets.</td></tr>
+              <tr><td><code>faces</code> · <code>#faces</code></td><td><code>renderFacesWindow</code></td><td>1300×860 (900×560)</td><td>People management, face matching, unnamed clusters, keyword-chip filters, keyword-list sync, and Tidy people keywords.</td></tr>
+              <tr><td><code>plugin-editor</code></td><td><code>renderPluginEditorWindow</code></td><td>1120×760 (780×480)</td><td>Syntax-highlighted editor with real-time validation and bilingual clickable command/variable reference.</td></tr>
+              <tr><td><code>history</code> · <code>#history</code></td><td><code>renderHistoryWindow</code></td><td>Files › History (<kbd>⌘Y</kbd>)</td><td>Chronological audit log of every file action Bookend performed, grouped by day with category chips, search, and Show in Finder per file.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 03 DAM -->
+      <section id="dam" data-section="dam">
+        <h2><span class="sec-num">03</span>Contact Sheet (DAM) &amp; Organization</h2>
+        <ul>
+          <li><strong>Navigator &amp; Live Refresh:</strong> External drives first (by name), then startup disk (excluding <code>MNT_DONTBROWSE</code>). Drives refresh every 4s and on focus; open folder trees refresh every 16s, on focus, and after indexing so Finder additions/deletions appear automatically.</li>
+          <li><strong>Favorites, Virtual Groups &amp; Exclusions:</strong> Purely virtual organization in <code>favorites.json</code> with virtual Groups, folder colour tags (<code>folder-tags.json</code>), subfolder hiding/exclusions (<code>excluded</code> table), and "Put All Folders Back as on Disk…".</li>
+          <li><strong>Contact Sheet Filters &amp; Extension Filter (<kbd>⌘L</kbd>):</strong> Per-tab filtering by pick flag, star rating, colour label, RAW/Bitmap, filename, <strong>extension</strong> (e.g. <code>dng</code> or <code>tif jpg</code> matching extension prefixes), and <strong>AI search</strong>. Active filters display a tinted <strong>pale-yellow striped bar</strong> (<code>is-filtering</code>) while leaving view options below unstriped.</li>
+          <li><strong>Status Bar with Sidecars:</strong> Shows total photo count (plus offline count in collections) and, when a single photo is selected, its filename and attached sidecars (<code>photo_sidecars</code>).</li>
+          <li><strong>Locate in Folders:</strong> In any collection, search, or publish sheet, right-click a photo → <strong>Locate in Folders</strong> to expand Favorites (or Navigator), select the folder, open its sheet, and highlight the photo.</li>
+          <li><strong>Bursts (<kbd>B</kbd>) — Sub-Second Capture Times &amp; Same File Type:</strong> Uses EXIF capture time to the hundredth/thousandth of a second (<code>SubSecTimeOriginal</code>) even in non-indexed folders (fast header read ~0.3 ms/photo), falling back to file mtime only when within 2s of EXIF capture time so later edits/exports never form false bursts. <strong>Same file type for bursts</strong> (<code>burstStacking.sameType</code>, on by default) keeps stacked DNGs/TIFFs from joining or splitting RAW bursts.</li>
+          <li><strong>Image Stacks (<kbd>V</kbd>):</strong> Visual-only pairing of a RAW + bitmaps sharing its stem (stripping configured endings like <code>_DxO, -Edit</code>). Shows the newest bitmap with format pills and a pale-yellow ring. <kbd>Shift</kbd>-click extends ranges over closed stacks; <kbd>⌥</kbd>-click opens a closed stack/burst with all its files selected.</li>
+          <li><strong>External Editors, "Open a Copy in" &amp; Automatic Returned Edits:</strong>
+            <ul>
+              <li><strong>Edit in ▸ (<kbd>⌘E</kbd> for first editor):</strong> Sends the entire selection in one <code>open -a</code> (leaving out bitmaps whose RAW is also selected) and watches for returned edits until the sheet closes.</li>
+              <li><strong>Open a Copy in ▸ (bitmaps):</strong> Copies each bitmap beside itself using <code>editCopySuffix</code> (Settings › External Editors, default <code>-edit</code>, verified byte-for-byte), immediately applies the New Edit label &amp; adds to <strong>To export</strong>, then opens the copy.</li>
+              <li><strong>Files that come back (<code>returned_edits.rs</code>):</strong> Even if a RAW was opened outside Bookend, any newly created file (&lt;10 min old) matching your ticked formats in <strong>Settings › Contact Sheet › Files that come back</strong> (all bitmaps by default; <code>dng</code> optional) appearing beside its RAW in an open sheet automatically receives the New Edit label and (for non-RAW bitmaps) joins <strong>To export</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>"To export" Collection &amp; Smart Collections:</strong> Settings for <code>toExportCollection</code> and <code>newEditColorSlot</code> now live in <strong>Settings › Contact Sheet</strong>. Returned non-RAW bitmaps and plugin results enter <strong>To export</strong> automatically and leave once exported. Smart Collections query indexed folders via a dedicated read-only SQLite connection with <code>bk_lower</code> / <code>bk_fold</code> accent-insensitive matching.</li>
+        </ul>
+      </section>
+
+      <!-- 04 CULL -->
+      <section id="cull" data-section="cull">
+        <h2><span class="sec-num">04</span>Cull &amp; Compare Window</h2>
+        <p>Launch from the Contact Sheet with <kbd>C</kbd> or the toolbar button at the left of the view options. Receives a fixed photo snapshot unaffected by later DAM filters.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h4>1, 2, or 4 Photos Side-by-Side (<kbd>C</kbd>)</h4>
+            <ul>
+              <li>Compare <strong>Single</strong>, <strong>2-up</strong> (side-by-side or stacked), or a <strong>2×2 Quad Grid</strong> (4 photos) all sharing one synced zoom &amp; pan view.</li>
+              <li><kbd>Shift</kbd>-drag moves any single pane independently and keeps its offset as you pan all panes together.</li>
+              <li>Zooming (<kbd>Z</kbd>) jumps straight to the camera's autofocus point (when recorded); clicking zooms to the clicked point. Switching photos in single view jumps to each photo's own AF point while frames inside a burst keep the same crop for comparison.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Raw View (<kbd>R</kbd>), Sensor Clipping (<kbd>W</kbd>), Peaking (<kbd>F</kbd>) &amp; Bursts (<kbd>B</kbd>)</h4>
+            <ul>
+              <li><strong>Raw View (<kbd>R</kbd>):</strong> Develops RAW files via macOS instead of displaying the embedded camera JPEG—eliminating JPEG compression, in-camera noise reduction, and sharpening.</li>
+              <li><strong>Clipped Raw Channels (<kbd>W</kbd>):</strong> Uses compiled-in <strong>LibRaw 0.22.3</strong> to inspect actual sensor photosites (2×2 Bayer / 3×3 X-Trans) inside the camera crop and paint R/G/B/mixed/white clipping overlays + exact clipped percentages in the side panel.</li>
+              <li><strong>Focus Peaking (<kbd>F</kbd>) &amp; AF Point (<kbd>⇧F</kbd>):</strong> Noise-aware Web Worker focus peaking + camera AF rectangles via <code>exiftool</code>.</li>
+              <li><strong>Live Burst Controls (<kbd>B</kbd>):</strong> Shared burst toggle &amp; gap slider synced back to the DAM via <code>cull://bursts</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 INGEST -->
+      <section id="ingest" data-section="ingest">
+        <h2><span class="sec-num">05</span>Verified Ingest &amp; Apple Photos Source</h2>
+        <div class="pipeline">
+          <div class="pipe-step"><b>1. Source</b>Card <code>DCIM</code>, folder, selection, or <strong>Apple Photos</strong></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>2. Background Run</b>Window closes; status bar shows progress + <strong>Stop</strong></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>3. Stream &amp; Verify</b>1 MB SHA-256 copy + read-back check (Primary &amp; Backup)</div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>4. Ledger &amp; Open</b>Preserves file dates, records SHA-256, applies template, opens sheets</div>
+        </div>
+        <ul>
+          <li><strong>Ingest from Apple Photos (<code>From Photos…</code>):</strong> Lists your current Apple Photos selection and albums (<code>Folder › Album</code>) via AppleScript, exports originals (unedited) into a temporary staging folder, ingests &amp; verifies them cleanly, and cleans up the staging folder automatically.</li>
+          <li><strong>Background Execution with Safe Stop:</strong> One ingest runs at a time in the background while you keep browsing; clicking <strong>Stop</strong> halts cleanly between files so everything already copied stays verified and recorded in <code>bookend-ledger.sqlite</code>.</li>
+          <li><strong>Tokens:</strong> <code>{year4}</code>, <code>{year2}</code>, <code>{month0}</code>, <code>{day0}</code>, <code>{hour24}</code>/<code>{hour}</code>, <code>{minute}</code>, <code>{second}</code>, <code>{filenamebase}</code>, <code>{filenamebase:N}</code>, <code>{model}</code>, <code>{job}</code>, <code>{seqn}</code>, <code>{iseq}</code>.</li>
+        </ul>
+      </section>
+
+      <!-- 06 METADATA & TOOLS -->
+      <section id="metadata" data-section="metadata">
+        <h2><span class="sec-num">06</span>Metadata, Sidecars, Keywords &amp; File Operations</h2>
+        <ul>
+          <li><strong>Formats:</strong> 18 RAW formats (<code>arw, cr2, cr3, nef, nrw, raf, dng, orf, rw2, pef, srw, sr2, srf, 3fr, fff, iiq, rwl, gpr</code> — XMP sidecar only; DNG counts as RAW) and 11 Bitmap formats (<code>jpg, jpeg, tif, tiff, png, webp, gif, jxl, heic, heif, avif</code> — embedded XMP only).</li>
+          <li><strong>14 IPTC Fields &amp; Colour Profile Display:</strong> <code>creator</code>, <code>jobTitle</code>, <code>email</code>, <code>website</code>, <code>title</code>, <code>headline</code>, <code>description</code>, <code>category</code>, <code>sublocation</code>, <code>city</code>, <code>state</code>, <code>country</code>, <code>copyright</code>, <code>usageTerms</code>. The EXIF box also displays each bitmap's real ICC colour profile name (<code>color_profile.rs</code>).</li>
+          <li><strong>Lightroom <code>crs:Look</code> Protection:</strong> Ignores placeholder <code>dc:</code> fields inside <code>crs:Look</code> blocks (also copied into DxO TIFFs) while preserving the block intact on save.</li>
+          <li><strong>Synchronise Keyword Hierarchy (<code>Files › Synchronise Keyword Hierarchy…</code>):</strong> Aligns indexed photos' keywords to your current Keyword List tree across every sidecar (<code>photo.xmp</code> and <code>photo.EXT.xmp</code>), verifying every file with <code>read_keyword_places</code> and preserving ambiguous/unlisted names.</li>
+          <li><strong>Batch Rename Presets:</strong> Save, update, and delete named rename presets in <code>rename-presets.json</code> (plus "As in ingest"), also reusable directly inside plugins via <code>rename results with preset "Name"</code>.</li>
+          <li><strong>Flexible TIFF → JXL Conversion (<code>Settings › General</code>):</strong>
+            <ul>
+              <li><strong>Mode:</strong> <strong>Lossless</strong> (<code>cjxl -d 0</code>, verified pixel-for-pixel) OR <strong>Visually Lossless</strong> (<code>jxlDistance</code> 0.05–1.0, presets <code>0.25</code> &amp; <code>0.5</code>, ~10× smaller on 16-bit TIFFs, verified via <code>jxl-oxide</code> for exact dimensions/channels and PSNR ≥ 40 dB in the TIFF's own profile).</li>
+              <li><strong>Effort:</strong> Configurable <code>jxlEffort</code> (1–9, default <code>7</code>).</li>
+              <li><strong>Keep or Trash TIFF:</strong> Toggle <code>jxlTrashTiff</code> (on by default; off leaves both files side-by-side for comparison).</li>
+            </ul>
+          </li>
+          <li><strong>Lossless Rotation, Reversible Capture Dates &amp; Verified Copy/Move:</strong> Rotation updates orientation tags without re-encoding pixels (trashing a photo moves its sidecars too); Change Date &amp; Time patches supported RAWs in place with SHA-256-verified Restore; drag onto folders copies (or <kbd>Shift</kbd>-drag moves) byte-for-byte while preserving collections.</li>
+        </ul>
+      </section>
+
+      <!-- 07 EXPORT -->
+      <section id="export" data-section="export">
+        <h2><span class="sec-num">07</span>Export Engine, Recipes &amp; Styles</h2>
+        <div class="pipeline">
+          <div class="pipe-step"><b>1. Decode</b>16-bit RGB upright</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>2. Colour</b><code>moxcms</code> ICC</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>3. Resize</b>Bicubic/Lanczos</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>4. Sharpen</b>Screen/Print</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>5. Watermark</b>Text/Logo PNG</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>6. Border</b>Strokes+Margin</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>7. Encode</b>JPG/TIF/PNG/HEIC/JXL</div><span class="pipe-arrow">→</span>
+          <div class="pipe-step"><b>8. Metadata</b>All/©/None + extras</div>
+        </div>
+        <ul>
+          <li><strong>Destinations:</strong> Chosen folder (with token subfolders), Photo's source folder, <strong>Apple Photos</strong> (creates album if missing), or <strong>Publish to…</strong> (queues rendered exports into a configured Publishing service).</li>
+          <li><strong>Export Presets &amp; Recipes:</strong> Resizable preset sidebar (<code>sideResizer.ts</code>), inline creation card, optional toggleable Resize/Border/Watermark sections (DPI &amp; JPEG MB limit apply even at full size), export-only <em>Add to description</em> &amp; <em>Add to keywords</em>, and one-click Recipes in the photo menu.</li>
+        </ul>
+      </section>
+
+      <!-- 08 PUBLISHING -->
+      <section id="publishing" data-section="publishing">
+        <h2><span class="sec-num">08</span>Publishing &amp; Scheduling</h2>
+        <p>
+          Queue edited bitmaps to publish immediately or on a spaced schedule (e.g. one photo every 2 days) directly from the sidebar's <strong>Publishing</strong> section or via an Export preset set to <em>Save in › Publish to…</em>.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Supported Services &amp; Accounts</h4>
+            <ul>
+              <li><strong>Apple Photos Album:</strong> Syncs straight to an iPhone/iPad album (ideal for Instagram, which has no personal posting API); writes the formatted caption into the photo's description for easy copy-paste.</li>
+              <li><strong>Discord Channel:</strong> Connects via your own Discord bot (posts up to 10 images per message with caption).</li>
+              <li><strong>Google Photos:</strong> Connects via Desktop OAuth client (auto-creates yearly albums).</li>
+              <li><strong>Flickr:</strong> Connects via OAuth 1.0a (uploads and adds to chosen album).</li>
+              <li><strong>Manual Mode (No API key needed):</strong> Renders each photo on its scheduled day into <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code> with a macOS notification, Copy Caption, Show in Finder, and Mark Posted (which cleans up the prepared file).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Captions, Queue Loop &amp; Safety</h4>
+            <ul>
+              <li><strong>Caption Templates:</strong> Supports <code>{title}</code>, <code>{description}</code>, <code>{hashtags}</code>, and <code>{keywords}</code>. Drops empty lines and enforces Instagram limits (max 30 unique hashtags, 2,200 chars).</li>
+              <li><strong>Background Loop:</strong> Runs 20s after launch and every 10 minutes (or immediately via <strong>Publish Now</strong>). Offline photos wait patiently; missed days prompt once daily (space from today / all today / later).</li>
+              <li><strong>Keychain &amp; Trash Safety:</strong> Every token/secret is stored only in macOS Keychain (passed to <code>curl</code> on stdin). Trashing a photo still queued for publishing warns every time and names the services.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 AI SEARCH -->
+      <section id="ai-search" data-section="ai-search">
+        <h2><span class="sec-num">09</span>On-Device AI Search</h2>
+        <p>Local semantic search in English or French using <code>google/siglip-base-patch16-256-multilingual</code> (Apache 2.0, ~1.5 GB) on Metal GPU via <code>candle</code>. Generates 768-dim <code>f16</code> vectors in <code>ai.sqlite</code> from stored 600 px thumbnails (~1.6 KB/photo), scores via <code>sigmoid(cosine × exp(logit_scale) + logit_bias)</code> (≥0.001, top 500), and unloads after 5 minutes idle.</p>
+      </section>
+
+      <!-- 10 IDENTIFY SPECIES -->
+      <section id="species" data-section="species">
+        <h2><span class="sec-num">10</span>Identify Species</h2>
+        <p>On-demand wildlife, fungus, and plant identification using local <strong>BioCLIP 2</strong> (ViT-L/14, 1.7 GB on Metal) against <strong>62,871 bundled European species</strong> across 10 groups and 40 GBIF country presence masks (<code>-3</code> logit penalty for unrecorded countries). Optional <strong>Pl@ntNet</strong> key (stored strictly in macOS Keychain) refines plant identifications (1280 px, metadata stripped). Supports templates with <code>{kingdom}</code>–<code>{species}</code>, <code>.en</code>/<code>.fr</code>/<code>.la</code> chains like <code>{species.fr/en}</code>, <code>{common}</code>, <code>{branch}</code>, <code>{group}</code>, and <code>{suggestions}</code>.</p>
+      </section>
+
+      <!-- 11 FACES -->
+      <section id="faces" data-section="faces">
+        <h2><span class="sec-num">11</span>Face Recognition</h2>
+        <p>100% local pipeline: Apple Vision (600 px filter → 1600 px landmark alignment) + <strong>SFace</strong> ONNX (39 MB via <code>tract-onnx</code>, 128-dim <code>f16</code> vectors + 160 px crops in <code>faces.sqlite</code>). Four window modes (<em>Find a person</em>, <em>Selected photos</em>, <em>Unnamed groups</em>, <em>Confirmed</em>), include/exclude keyword chips, skip-keyword list, hierarchical keyword &amp; MWG face region writes (<code>mwg-rs:Regions</code>), automatic offline <code>unwritten</code> flush, keyword-list sync, and <strong>Tidy people keywords…</strong>.</p>
+      </section>
+
+      <!-- 12 PLUGINS & HISTORY -->
+      <section id="plugins" data-section="plugins">
+        <h2><span class="sec-num">12</span>Plugins (6 Shipped) &amp; History Window (<kbd>⌘Y</kbd>)</h2>
+        <h3>Plugin System &amp; Language</h3>
+        <p>Line-based declarative <code>.bookend-plugin</code> files (never executed via a shell). Results inherit the first photo's keywords, IPTC, and stars, receive the New Edit label, and enter <strong>To export</strong>.</p>
+        <ul>
+          <li><strong>6 Shipped Plugins</strong> (copied to plugins folder on first launch; add to menu in Settings › Plugins): <strong>Helicon Focus</strong>, <strong>Macro Studio</strong>, <strong>Zerene Stacker</strong>, <strong>Photoshop Layers</strong> (Load Files into Stack via AppleScript), <strong>Hugin Panorama</strong>, and <strong>Affinity Panorama</strong>.</li>
+          <li><strong>New Step Command:</strong> <code>rename results with preset "Name"</code> renames every returned file using a saved <em>Image › Batch Rename…</em> preset (with <code>{seqn}</code> counting results).</li>
+          <li><strong>Other Commands:</strong> <code>plugin</code>, <code>accepts</code>, <code>needs</code>, <code>app</code>, <code>send originals|tiff 16|tiff 8|jpeg 95</code>, <code>write list of photos to</code>, <code>write "…" to</code>, <code>open {app} [and wait] with</code>, <code>open files … in {app}</code>, <code>run … with</code>, <code>wait for file</code>, <code>import files named in</code>, <code>import new files in … [starting with …] [as they come [for …]]</code>, <code>move results to</code>, <code>message</code>.</li>
+        </ul>
+
+        <h3>History Window (<code>Files › History</code>, <kbd>⌘Y</kbd>)</h3>
+        <p>Stored in <code>history.sqlite</code> via a non-blocking background writer. Lists every major file operation newest-first by day with category chips, name/path search, expandable file lists (up to 5,000 files per entry) with <strong>Show in Finder</strong>, and smart 10-minute merging for consecutive returned edits. Never cluttered with trivial single-star/flag clicks.</p>
+      </section>
+
+      <!-- 13 SHORTCUTS & SETTINGS -->
+      <section id="shortcuts" data-section="shortcuts">
+        <h2><span class="sec-num">13</span>Keyboard Shortcuts &amp; 14 Settings Tabs</h2>
+        <div class="grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th colspan="2">Contact Sheet (DAM) &amp; Global Menus</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>⌘,</kbd> / <kbd>⌘Y</kbd></td><td>Open Settings / Open History window</td></tr>
+                <tr><td><kbd>⌘G</kbd> / <kbd>⇧⌘G</kbd></td><td>Ingest… / Ingest from Selection…</td></tr>
+                <tr><td><kbd>⌘I</kbd> / <kbd>⌘X</kbd></td><td>Metadata Template… / Export selected bitmaps</td></tr>
+                <tr><td><kbd>⌘E</kbd> / <kbd>⌘L</kbd></td><td>Edit in primary editor / Toggle Filter bar</td></tr>
+                <tr><td><kbd>C</kbd> / <kbd>B</kbd> / <kbd>V</kbd></td><td>Open Cull window / Toggle Bursts / Toggle Image Stacks</td></tr>
+                <tr><td><kbd>⌘A</kbd> / <kbd>⇧⌘A</kbd> / <kbd>⌘⌫</kbd></td><td>Select all / Clear selection / Move to Trash</td></tr>
+                <tr><td><kbd>0</kbd>–<kbd>5</kbd> / <kbd>⌃0</kbd>–<kbd>9</kbd></td><td>Star rating / Colour label (or Favorite folder tag)</td></tr>
+                <tr><td><kbd>⌥↑</kbd> <kbd>⌥↓</kbd> <kbd>⌥←→</kbd></td><td>Flag Pick / Reject / Clear flag</td></tr>
+                <tr><td><kbd>⌥1</kbd>–<kbd>9</kbd> / <kbd>⌘1</kbd>–<kbd>9</kbd></td><td>Quick Keyword Panel 1 / Panel 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th colspan="2">Cull Window &amp; Faces Window</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>C</kbd> / <kbd>Z</kbd> / <kbd>Space</kbd></td><td><em>Cull:</em> 1/2/4-photo compare / Zoom to AF point / Open burst</td></tr>
+                <tr><td><kbd>R</kbd> / <kbd>W</kbd></td><td><em>Cull:</em> Toggle Raw View / Toggle Clipped Raw Channels</td></tr>
+                <tr><td><kbd>F</kbd> / <kbd>⇧F</kbd> / <kbd>B</kbd></td><td><em>Cull:</em> Focus Peaking / Camera AF Point / Toggle Bursts</td></tr>
+                <tr><td><kbd>Shift</kbd> + Drag</td><td><em>Cull:</em> Pan one comparison pane independently</td></tr>
+                <tr><td><kbd>Esc</kbd> / <kbd>⌘⌫</kbd></td><td><em>Cull:</em> Close Cull / Move photo (or burst) to Trash</td></tr>
+                <tr><td><kbd>↩</kbd> / <kbd>⌫</kbd> / <kbd>F</kbd></td><td><em>Faces:</em> Confirm person / Reject or unassign / Forget face</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Settings Modal Tabs (14)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tab</th><th>Settings &amp; Controls</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. General</strong></td><td>Language (EN/FR), reset skipped warnings, <strong>TIFF → JXL</strong> options (Lossless vs. Visually Lossless, distance <code>0.05–1</code>, effort <code>1–9</code>, Trash TIFF toggle).</td></tr>
+              <tr><td><strong>2. Quick Keys</strong></td><td>Shortcut modifiers (stars, colour labels, keyword panels 1 &amp; 2) and colour class presets/names (slots 1–9).</td></tr>
+              <tr><td><strong>3. Contact Sheet</strong></td><td>Card insert action, default sort, auto-advance, appearance, burst stacking (incl. <strong>Same file type</strong>), image stacks, flag modifier, <strong>New edit colour label</strong>, <strong>"To export" collection</strong>, <strong>Files that come back</strong> (<code>returnFormats</code>).</td></tr>
+              <tr><td><strong>4. External Editors</strong></td><td>Configured apps (first is <kbd>⌘E</kbd>) and <strong>Open a Copy in</strong> filename suffix (<code>editCopySuffix</code>, default <code>-edit</code>).</td></tr>
+              <tr><td><strong>5. IPTC &amp; XMP</strong></td><td>Read XMP / DxO <code>.dop</code>, prefer most recent, read keywords, visible IPTC fields (14).</td></tr>
+              <tr><td><strong>6. Keywords</strong></td><td>Import/export <code>.txt</code> list, auto-add keywords on sheet open / on index.</td></tr>
+              <tr><td><strong>7. Caching</strong></td><td>Disk thumbnail &amp; Cull preview cache limit (512 MB–20 GB), stats, clear buttons.</td></tr>
+              <tr><td><strong>8. Database</strong></td><td>Database location, indexed roots, Large Previews (full/2560 px, keep 7–180 days or All), daily backups &amp; restore.</td></tr>
+              <tr><td><strong>9. AI Search</strong></td><td>Enable SigLIP indexing, download/remove model (1.5 GB), progress.</td></tr>
+              <tr><td><strong>10. Identify</strong></td><td>Enable BioCLIP 2 (1.7 GB), European country prior, Pl@ntNet key (Keychain) &amp; toggle, metadata templates &amp; modes.</td></tr>
+              <tr><td><strong>11. Faces</strong></td><td>Enable SFace (39 MB), people groups, keyword template, MWG face regions, skip-keywords.</td></tr>
+              <tr><td><strong>12. Plugins</strong></td><td>Enable/load/edit/remove menu plugins (6 shipped).</td></tr>
+              <tr><td><strong>13. Publishing</strong></td><td>Connect Discord, Google Photos, and Flickr accounts (API via Keychain or Manual folder mode).</td></tr>
+              <tr><td><strong>14. Tools</strong></td><td>Inspect bundled <code>exiftool</code>, <code>cjxl</code>, <code>LibRaw</code>, <code>jxl-oxide</code> versions &amp; sources; check for newer <code>exiftool</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 14 STORAGE & IPC -->
+      <section id="storage" data-section="storage">
+        <h2><span class="sec-num">14</span>Database Schema v5, Storage &amp; IPC Reference</h2>
+        <div class="callout callout-green">
+          <strong>Bundle Identifier &amp; Dev Isolation</strong>
+          Release identifier: <code>com.bookend.photo</code> (<code>~/Library/Application Support/com.bookend.photo/</code>, DB <code>~/Pictures/Bookend</code>, Manual publish <code>~/Pictures/Bookend Publish/</code>). Development (<code>tauri dev</code>): <code>com.bookend.photo.dev</code>, <code>~/Pictures/Bookend Dev</code>, <code>~/Pictures/Bookend Dev Publish/</code>.
+        </div>
+        <ul>
+          <li><strong>App Data Files:</strong> <code>bookend-ledger.sqlite</code>, <code>history.sqlite</code>, <code>presets.json</code>, <code>rename-presets.json</code>, <code>metadata-templates.json</code>, <code>favorites.json</code>, <code>folder-tags.json</code>, <code>export-presets.json</code>, <code>export-styles.json</code>, <code>publish-destinations.json</code>, <code>publish-accounts.json</code> (names/modes only — secrets in Keychain), <code>watermarks/*.png</code>, <code>library.json</code>, <code>cache_config.json</code>, <code>models/</code>, <code>plugins/</code>, <code>thumbnails/</code>, <code>previews/</code>.</li>
+          <li><strong>Database Folder:</strong> <code>bookend.sqlite</code> (<strong>Schema v5</strong>: adds <code>publish_items</code> table + <code>library/updates.rs</code> data migration engine for sub-second capture times), <code>thumbnails.sqlite</code>, <code>ai.sqlite</code>, <code>faces.sqlite</code>, <code>previews/</code>, <code>backups/</code> (max 6 retained).</li>
+        </ul>
+
+        <details>
+          <summary>Registered Rust IPC Commands (180+ commands by module)</summary>
+          <div class="details-body">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Module</th><th>Commands</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Tools, History &amp; Raw</strong></td><td><code>tools_list</code>, <code>tools_latest_exiftool</code>, <code>get_raw_clipping</code>, <code>history_list</code>, <code>history_record</code>, <code>history_clear</code></td></tr>
+                  <tr><td><strong>Ingest &amp; Apple Photos</strong></td><td><code>scan_source_folder</code>, <code>scan_ingest_files</code>, <code>run_ingest</code>, <code>ingest_stop</code>, <code>ingest_running</code>, <code>close_ingest_window</code>, <code>photos_sources</code>, <code>photos_export</code>, <code>photos_export_clear</code>, <code>load_ingest_presets</code>, <code>save_ingest_presets</code></td></tr>
+                  <tr><td><strong>Publishing</strong></td><td><code>publish_accounts</code>, <code>publish_discord_connect</code>, <code>publish_discord_channels</code>, <code>publish_google_connect</code>, <code>publish_flickr_connect</code>, <code>publish_check_account</code>, <code>publish_set_manual</code>, <code>publish_disconnect</code>, <code>publish_google_albums</code>, <code>publish_google_make_album</code>, <code>publish_flickr_albums</code>, <code>publish_photos_albums</code>, <code>publish_open_album</code>, <code>publish_destinations</code>, <code>save_publish_destination</code>, <code>remove_publish_destination</code>, <code>publish_queue_to</code>, <code>publish_now</code>, <code>publish_overdue</code>, <code>publish_catch_up</code>, <code>publish_open</code>, <code>publish_upcoming</code>, <code>publish_waiting_among</code>, <code>publish_mark_posted</code>, <code>publish_retry</code></td></tr>
+                  <tr><td><strong>Rename, Dates, Edits, JXL</strong></td><td><code>rename_photo</code>, <code>plan_batch_rename</code>, <code>batch_rename</code>, <code>load_rename_presets</code>, <code>save_rename_presets</code>, <code>photo_sidecars</code>, <code>change_capture_dates</code>, <code>restore_capture_dates</code>, <code>read_capture_dates</code>, <code>capture_times</code>, <code>copy_for_edit</code>, <code>set_returned_formats</code>, <code>dam_ctx_cancel_all_bitmap_watches</code>, <code>convert_to_jxl</code>, <code>rotate_photos</code>, <code>plan_transfer</code>, <code>transfer_photos</code></td></tr>
+                  <tr><td><strong>Library, AI, Species, Faces, Plugins, Export</strong></td><td>All library, collection, smart-rule, preview, backup, <code>library_update_status</code>, <code>photos_with_keywords</code>, AI search, Species (plus <code>plantnet_key_saved</code>, <code>set_plantnet_key</code>), Faces, Plugin, Export, Navigator, Thumbnail, and App Menu commands registered in <code>src-tauri/src/lib.rs</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 15 DEVELOPER -->
+      <section id="developer" data-section="developer">
+        <h2><span class="sec-num">15</span>Developer Guide &amp; Known Caveats</h2>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code>npm install
+npm run tauri dev                 # Vite on strict port 1420, isolated com.bookend.photo.dev data
+npx tsc                           # Frontend type-check (packaging halts on any error)
+cd src-tauri && cargo check       # Rust check (compiles LibRaw via cc once, then cached)
+CI=true npm run tauri build       # Production .app/.dmg (bundles exiftool, cjxl, LibRaw, plugins, species)</code></pre>
+        </div>
+        <div class="callout callout-warn">
+          <strong>Known Caveats (from codebase notes)</strong>
+          <ul style="margin:6px 0 0;">
+            <li><code>src/metadata/metadata_writer.rs</code> is a stray uncompiled copy; live Rust code is <code>src-tauri/src/metadata_writer.rs</code>.</li>
+            <li>Card-reformat purge returns <code>previous_card_id: None</code>, so stale card history isn't auto-purged yet.</li>
+            <li><code>openFoldersMode</code> is stored in Settings, though Navigator double-click always includes subfolders.</li>
+            <li>MWG face regions on rotated photos have not yet been verified against Lightroom.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>Bookend Photo Technical Reference · v2026.12.28 (English)</span>
+        <span><a href="bookend-documentation-fr.html">Version française</a> · <a href="how-to/index.html">Visual How-To Guides</a></span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  const themeBtn = document.getElementById("themeBtn");
+  const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+  const searchInput = document.getElementById("searchInput");
+  const searchStatus = document.getElementById("searchStatus");
+  const searchSummary = document.getElementById("searchSummary");
+  const searchClear = document.getElementById("searchClear");
+  const navLinks = Array.from(document.querySelectorAll("#tocNav a[href^='#']"));
+  const sections = Array.from(document.querySelectorAll("main section, header.hero"));
+
+  const savedTheme = localStorage.getItem("bookend-docs-theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const applyTheme = (mode) => {
+    root.setAttribute("data-theme", mode);
+    const icon = mode === "dark" ? "☀" : "☾";
+    themeBtn.textContent = icon;
+    if (mobileThemeBtn) mobileThemeBtn.textContent = icon;
+  };
+  applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+  const toggleTheme = () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem("bookend-docs-theme", next);
+    applyTheme(next);
+  };
+  themeBtn.addEventListener("click", toggleTheme);
+  if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
+  if (menuToggle) menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+  navLinks.forEach((l) => l.addEventListener("click", () => sidebar.classList.remove("open")));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || !entry.target.id) return;
+      navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+    });
+  }, { rootMargin: "-15% 0px -75% 0px" });
+  sections.forEach((s) => { if (s.id) observer.observe(s); });
+
+  const runSearch = () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      sections.forEach((s) => s.classList.remove("hidden-by-search"));
+      navLinks.forEach((a) => a.classList.remove("hidden-by-search"));
+      searchStatus.classList.remove("visible");
+      return;
+    }
+    const terms = q.split(/\s+/).filter(Boolean);
+    let shown = 0;
+    const visibleIds = new Set();
+    sections.forEach((sec) => {
+      const match = terms.every((t) => sec.textContent.toLowerCase().includes(t));
+      sec.classList.toggle("hidden-by-search", !match);
+      if (match) {
+        shown++;
+        if (sec.id) visibleIds.add(sec.id);
+        sec.querySelectorAll("details").forEach((d) => {
+          if (terms.every((t) => d.textContent.toLowerCase().includes(t))) d.open = true;
+        });
+      }
+    });
+    navLinks.forEach((a) => a.classList.toggle("hidden-by-search", !visibleIds.has((a.getAttribute("href") || "").slice(1))));
+    searchSummary.textContent = shown === 0 ? `No sections matched "${searchInput.value.trim()}"` : `Showing ${shown} matching section${shown === 1 ? "" : "s"}`;
+    searchStatus.classList.add("visible");
+  };
+  searchInput.addEventListener("input", runSearch);
+  searchClear.addEventListener("click", () => { searchInput.value = ""; runSearch(); searchInput.focus(); });
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+  });
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = btn.parentElement.querySelector("code");
+      if (!code) return;
+      try { await navigator.clipboard.writeText(code.textContent); btn.textContent = "Copied!"; setTimeout(() => (btn.textContent = "Copy"), 1400); } catch {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03. Trier, comparer (2/4 photos), Vue brute &amp; Écrêtage — Bookend Photo</title>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>03 · Trier &amp; Comparer</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 03 · Étape 2 du flux principal</div>
+        <h1>Trier, comparer 2 ou 4 photos, Vue brute &amp; Canaux bruts écrêtés</h1>
+        <p>
+          Appuyez sur <kbd>C</kbd> depuis la planche-contact pour ouvrir la fenêtre <strong>Tri</strong>. Comparez <strong>2 ou 4 photos</strong> au zoom synchronisé, basculez en <strong>Vue brute (<kbd>R</kbd>)</strong> sans traitement JPEG boîtier, vérifiez les hautes lumières du capteur avec <strong>Canaux bruts écrêtés (<kbd>W</kbd>)</strong> via LibRaw, activez le focus peaking (<kbd>F</kbd>) et pilotez vos rafales (<kbd>B</kbd>).
+        </p>
+      </header>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Tri</div>
+          </div>
+
+          <div class="be-toolbar" style="justify-content:space-between; position:relative;">
+            <span class="pin" style="top:24px; left:155px;">1</span>
+            <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+              <span class="be-btn">1</span>
+              <span class="be-btn be-btn-primary">2 (C)</span>
+              <span class="be-btn">4 (2×2)</span>
+              <span class="be-btn">☑ Rafales (B)</span>
+              <span class="be-btn" style="border-color:#34d399; color:#6ee7b7;">Peaking (F)</span>
+              <span class="be-btn" style="border-color:#f87171; color:#fca5a5;">Point AF (⇧F)</span>
+              <span class="be-btn" style="border-color:#60a5fa; color:#bfdbfe;">Brut (R)</span>
+              <span class="be-btn" style="border-color:#fbbf24; color:#fde68a;">Écrêtage (W)</span>
+            </div>
+            <span class="be-btn" style="color:#fda4af;">🗑 ⌘⌫</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 185px; gap:8px; padding:10px; background:#141213; min-height:290px; position:relative;">
+            <span class="pin" style="top:18px; left:18px;">2</span>
+            <span class="pin" style="top:18px; right:195px;">3</span>
+
+            <div style="border:2px solid #60a5fa; border-radius:7px; overflow:hidden; display:flex; flex-direction:column; background:#0d0c0d;">
+              <div style="position:relative; flex:1; overflow:hidden; min-height:220px;">
+                <img src="../images/robin-branch.jpg" style="width:100%; height:100%; object-fit:cover; transform:scale(1.65); object-position:50% 35%;" alt="Vue gauche">
+                <div style="position:absolute; top:34%; left:44%; width:38px; height:38px; border:2px solid #ef4444;"></div>
+                <span style="position:absolute; top:6px; right:6px; background:rgba(47,124,246,0.85); color:#fff; padding:1px 6px; border-radius:4px; font-size:10px; font-weight:700;">Brut</span>
+                <span style="position:absolute; bottom:6px; left:6px; background:rgba(0,0,0,0.72); padding:2px 6px; border-radius:4px; font-size:10px; color:#6ee7b7;">Œil net · Rien d’écrêté</span>
+              </div>
+              <div style="padding:6px 8px; display:flex; justify-content:space-between; background:rgba(255,255,255,0.05);">
+                <span><strong class="be-flag-pick">⚑</strong> ROBIN_0881.ARW</span><span class="be-stars">★★★★★</span>
+              </div>
+            </div>
+
+            <div style="border:1.5px solid rgba(255,255,255,0.16); border-radius:7px; overflow:hidden; display:flex; flex-direction:column; background:#0d0c0d;">
+              <div style="position:relative; flex:1; overflow:hidden; min-height:220px;">
+                <img src="../images/robin-branch.jpg" style="width:100%; height:100%; object-fit:cover; transform:scale(1.65); object-position:52% 35%; filter:blur(1.4px);" alt="Vue droite">
+                <span style="position:absolute; bottom:6px; left:6px; background:rgba(0,0,0,0.72); padding:2px 6px; border-radius:4px; font-size:10px; color:#fda4af;">Légèrement floue</span>
+              </div>
+              <div style="padding:6px 8px; display:flex; justify-content:space-between; background:rgba(255,255,255,0.04);">
+                <span style="color:#fda4af;">✕ ROBIN_0882.ARW</span><span class="be-muted">Sans note</span>
+              </div>
+            </div>
+
+            <div class="be-side-right" style="border:none; border-radius:7px;">
+              <div class="be-sec-lbl"><span>Canaux bruts écrêtés</span></div>
+              <div class="be-panel" style="padding:6px 8px; font-size:10.5px;">
+                <div style="color:#fca5a5;">R : 0,02 % · V : 0,00 %</div>
+                <div style="color:#93c5fd;">B : 0,00 % · 3 canaux : 0,00 %</div>
+              </div>
+              <div class="be-sec-lbl" style="margin-top:6px;"><span>Exposition</span></div>
+              <div class="be-panel" style="padding:6px 8px; font-size:10.5px;">
+                <div>600 mm · f/6,3 · 1/1600 s</div>
+                <div class="be-muted">ISO 800 · 1 sur 6 (rafale)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">1</span>Barre d’outils (1/2/4 photos, Rafales <kbd>B</kbd>, Peaking <kbd>F</kbd>, AF <kbd>⇧F</kbd>, Vue brute <kbd>R</kbd>, Écrêtage <kbd>W</kbd>) ·
+          <span class="pin-inline">2</span>Vue active développée en Brut ·
+          <span class="pin-inline">3</span>Pourcentages d’écrêtage capteur LibRaw.
+        </figcaption>
+      </figure>
+
+      <h2>Méthode de tri rapide au clavier</h2>
+      <ol class="method-steps">
+        <li class="method-step"><div class="step-num pin-match">1</div><div class="step-body"><h4>Comparez 1, 2 ou 4 photos avec <kbd>C</kbd></h4><p>Appuyez sur <kbd>C</kbd> dans la planche-contact pour lancer le Tri, puis sur <kbd>C</kbd> dans Tri pour alterner entre une photo et votre disposition multi-vues (côte à côte, superposées ou grille <strong>Quatre photos</strong>). Maintenez <kbd>Maj</kbd> en glissant une photo pour recalibrer un sujet en mouvement.</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">2</div><div class="step-body"><h4>Jugez la vraie netteté (<kbd>Z</kbd>, <kbd>F</kbd>, <kbd>⇧F</kbd>, <kbd>R</kbd>)</h4><p><kbd>Z</kbd> zoome directement sur le collimateur autofocus ; <kbd>F</kbd> active le <strong>Focus peaking</strong> (calibré pour ignorer le bruit des flous d’arrière-plan) et <kbd>⇧F</kbd> affiche le point de mise au point. Appuyez sur <kbd>R</kbd> pour la <strong>Vue brute</strong> développée par macOS sans l’accentuation ni le débruitage du JPEG boîtier.</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">3</div><div class="step-body"><h4>Vérifiez les hautes lumières réelles du capteur (<kbd>W</kbd>)</h4><p>Appuyez sur <kbd>W</kbd> pour afficher les <strong>Canaux bruts écrêtés</strong> mesurés directement sur les données du capteur par <strong>LibRaw</strong> : rouge, vert, bleu, mélanges ou blanc quand les 3 canaux sont saturés, avec les pourcentages exacts dans le panneau latéral.</p></div></li>
+        <li class="method-step"><div class="step-num">4</div><div class="step-body"><h4>Notez, ouvrez les rafales (<kbd>Espace</kbd>) et fermez (<kbd>Échap</kbd>)</h4><p>Utilisez <kbd>⌥↑</kbd>/<kbd>⌥↓</kbd> (Retenir/Rejeter), <kbd>1</kbd>–<kbd>5</kbd> (étoiles), <kbd>B</kbd> pour activer/ajuster les rafales et <kbd>⌘⌫</kbd> pour mettre à la corbeille. <kbd>Échap</kbd> ramène la planche-contact sur la dernière photo affichée.</p></div></li>
+      </ol>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="../guide.js"></script>
+</body>
+</html>

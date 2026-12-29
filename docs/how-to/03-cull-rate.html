@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03. How to Cull, Compare (2/4), Raw View &amp; Sensor Clipping — Bookend Photo</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>03 · Cull &amp; Compare</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 03 · Step 2 of the Core Loop</div>
+        <h1>How to Cull, Compare 2 or 4 Photos, Inspect Raw &amp; Sensor Clipping</h1>
+        <p>
+          Press <kbd>C</kbd> in the Contact Sheet (or double-click a photo) to open the <strong>Cull Window</strong>. Compare <strong>2 or 4 photos</strong> at synced 100–200% zoom, toggle <strong>Raw view (<kbd>R</kbd>)</strong> to bypass camera JPEG processing, inspect real sensor highlight clipping with <strong>LibRaw (<kbd>W</kbd>)</strong>, check focus peaking (<kbd>F</kbd>), and control bursts (<kbd>B</kbd>) right from the toolbar.
+        </p>
+      </header>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Cull</div>
+          </div>
+
+          <div class="be-toolbar" style="justify-content:space-between; position:relative;">
+            <span class="pin" style="top:24px; left:150px;">1</span>
+            <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+              <span class="be-btn">1</span>
+              <span class="be-btn be-btn-primary">2 (C)</span>
+              <span class="be-btn">4 (2×2)</span>
+              <span class="be-btn">☑ Bursts (B)</span>
+              <span class="be-btn" style="border-color:#34d399; color:#6ee7b7;">Peaking (F)</span>
+              <span class="be-btn" style="border-color:#f87171; color:#fca5a5;">AF (⇧F)</span>
+              <span class="be-btn" style="border-color:#60a5fa; color:#bfdbfe;">Raw (R)</span>
+              <span class="be-btn" style="border-color:#fbbf24; color:#fde68a;">Clip (W)</span>
+            </div>
+            <span class="be-btn" style="color:#fda4af;">🗑 ⌘⌫</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:72px 1fr 185px; min-height:360px;">
+            <div style="background:rgba(0,0,0,0.3); border-right:1px solid rgba(255,255,255,0.08); padding:6px; display:flex; flex-direction:column; gap:6px;">
+              <div style="border:2px solid #60a5fa; border-radius:4px; overflow:hidden; aspect-ratio:3/2;"><img src="images/robin-branch.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Frame 1"></div>
+              <div style="border:2px solid #fbbf24; border-radius:4px; overflow:hidden; aspect-ratio:3/2;"><img src="images/robin-branch.jpg" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.92);" alt="Frame 2"></div>
+              <div style="border:1px solid rgba(255,255,255,0.15); border-radius:4px; overflow:hidden; aspect-ratio:3/2; opacity:0.65;"><img src="images/alpine-sunset.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Frame 3"></div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px; background:#141213; position:relative;">
+              <span class="pin" style="top:18px; left:18px;">2</span>
+              <span class="pin" style="top:18px; left:52%;">3</span>
+
+              <div style="border:2px solid #60a5fa; border-radius:7px; overflow:hidden; display:flex; flex-direction:column; background:#0d0c0d;">
+                <div style="position:relative; flex:1; overflow:hidden; min-height:240px;">
+                  <img src="images/robin-branch.jpg" style="width:100%; height:100%; object-fit:cover; transform:scale(1.65); object-position:50% 35%;" alt="Left compare zoomed">
+                  <div style="position:absolute; top:34%; left:44%; width:38px; height:38px; border:2px solid #ef4444;"></div>
+                  <div style="position:absolute; top:31%; left:42%; width:54px; height:48px; border-radius:50%; box-shadow:inset 0 0 14px rgba(52,211,153,0.75);"></div>
+                  <span style="position:absolute; top:6px; right:6px; background:rgba(47,124,246,0.85); color:#fff; padding:1px 6px; border-radius:4px; font-size:10px; font-weight:700;">Raw</span>
+                  <span style="position:absolute; bottom:6px; left:6px; background:rgba(0,0,0,0.72); padding:2px 6px; border-radius:4px; font-size:10px; color:#6ee7b7;">Sharp eye · 0.0% clipped</span>
+                </div>
+                <div style="padding:6px 8px; display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.05);">
+                  <span><strong class="be-flag-pick">⚑</strong> ROBIN_0881.ARW</span>
+                  <span class="be-stars">★★★★★</span>
+                </div>
+              </div>
+
+              <div style="border:1.5px solid rgba(255,255,255,0.16); border-radius:7px; overflow:hidden; display:flex; flex-direction:column; background:#0d0c0d;">
+                <div style="position:relative; flex:1; overflow:hidden; min-height:240px;">
+                  <img src="images/robin-branch.jpg" style="width:100%; height:100%; object-fit:cover; transform:scale(1.65); object-position:52% 35%; filter:blur(1.4px);" alt="Right compare softer">
+                  <span style="position:absolute; bottom:6px; left:6px; background:rgba(0,0,0,0.72); padding:2px 6px; border-radius:4px; font-size:10px; color:#fda4af;">Slightly soft · Reject</span>
+                </div>
+                <div style="padding:6px 8px; display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.04);">
+                  <span style="color:#fda4af;">✕ ROBIN_0882.ARW</span>
+                  <span class="be-muted">Unrated</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="be-side-right" style="position:relative;">
+              <span class="pin" style="top:8px; right:8px;">4</span>
+              <div class="be-sec-lbl"><span>Histogram</span></div>
+              <svg viewBox="0 0 160 58" width="100%" style="background:rgba(0,0,0,0.4); border-radius:6px; border:1px solid rgba(255,255,255,0.08);">
+                <path d="M0 58 L10 50 L26 38 L45 18 L68 12 L92 26 L118 42 L142 48 L160 58 Z" fill="rgba(96,165,250,0.35)"/>
+                <path d="M0 58 L15 52 L38 32 L62 10 L84 20 L106 34 L135 50 L160 58 Z" fill="rgba(52,211,153,0.32)"/>
+                <path d="M0 58 L18 46 L44 24 L75 16 L104 30 L132 46 L160 58 Z" fill="rgba(248,113,113,0.3)"/>
+              </svg>
+              <div class="be-sec-lbl" style="margin-top:6px;"><span>Raw Clipping (LibRaw)</span></div>
+              <div class="be-panel" style="padding:6px 8px; font-size:10.5px;">
+                <div style="color:#fca5a5;">R: 0.02 % · G: 0.00 %</div>
+                <div style="color:#93c5fd;">B: 0.00 % · All 3: 0.00 %</div>
+              </div>
+              <div class="be-sec-lbl" style="margin-top:6px;"><span>Exposure</span></div>
+              <div class="be-panel" style="padding:6px 8px; font-size:10.5px;">
+                <div>600 mm · f/6.3 · 1/1600 s</div>
+                <div class="be-muted">ISO 800 · Frame 1 of 6</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">1</span>Toolbar: 1 / 2 / 4-photo layout, synced Bursts (<kbd>B</kbd>), Peaking (<kbd>F</kbd>), AF (<kbd>⇧F</kbd>), Raw View (<kbd>R</kbd>), Clipped Channels (<kbd>W</kbd>) ·
+          <span class="pin-inline">2</span>Active pane (developed Raw + AF box + peaking) ·
+          <span class="pin-inline">3</span>Synced comparison pane ·
+          <span class="pin-inline">4</span>Histogram &amp; exact LibRaw sensor clipping percentages.
+        </figcaption>
+      </figure>
+
+      <h2>Step-by-Step Culling Method</h2>
+      <ol class="method-steps">
+        <li class="method-step">
+          <div class="step-num pin-match">1</div>
+          <div class="step-body">
+            <h4>Open Cull with <kbd>C</kbd> and pick 1, 2, or 4 photos</h4>
+            <p>Select photos in the Contact Sheet (or nothing to cull the whole sheet) and press <kbd>C</kbd>. Press <kbd>C</kbd> inside Cull to toggle Single vs. Split/Quad comparison (choose side-by-side, stacked, or <strong>2×2 Four photos</strong> in the toolbar). Adjust bursts right from the top bar (<kbd>B</kbd>)—changes stay synced with the Contact Sheet.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">2</div>
+          <div class="step-body">
+            <h4>Inspect critical sharpness (<kbd>Z</kbd>, <kbd>F</kbd>, <kbd>⇧F</kbd>, <kbd>R</kbd>)</h4>
+            <p>Press <kbd>Z</kbd> to zoom straight to the camera's autofocus point (or click anywhere to zoom there). Toggle noise-aware <strong>Focus Peaking</strong> (<kbd>F</kbd>) and the camera AF box (<kbd>⇧F</kbd>). Want to judge true sharpness without in-camera JPEG sharpening or noise reduction? Press <kbd>R</kbd> for <strong>Raw View</strong> to develop RAW files directly via macOS.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">3</div>
+          <div class="step-body">
+            <h4>Check true RAW highlight headroom (<kbd>W</kbd>)</h4>
+            <p>Camera JPEGs often look blown out even when the RAW sensor data is recoverable. Press <kbd>W</kbd> to overlay <strong>Clipped Raw Channels</strong>—Bookend reads real sensor photosites with compiled-in <strong>LibRaw</strong> and paints clipped Red, Green, Blue, mixed, or all-white channels directly on the photo while displaying exact percentages in the side panel.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">4</div>
+          <div class="step-body">
+            <h4>Rate, align bursts &amp; trash rejects safely</h4>
+            <p>Hold <kbd>Shift</kbd> and drag any comparison pane to align moving subjects. Use <kbd>Space</kbd> to open/close bursts, <kbd>⌥↑</kbd>/<kbd>⌥↓</kbd> for Pick/Reject, <kbd>1</kbd>–<kbd>5</kbd> for stars, <kbd>⌘⌫</kbd> to trash (Bookend warns if a photo is waiting in a Publishing queue!). Press <kbd>Esc</kbd> to return to the Contact Sheet at the exact photo you finished on.</p>
+          </div>
+        </li>
+      </ol>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="guide.js"></script>
+</body>
+</html>

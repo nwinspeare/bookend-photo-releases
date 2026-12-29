@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07. How to Use Keywords, Synchronise Hierarchy, IPTC &amp; Smart Collections — Bookend Photo</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>07 · Keywords &amp; Smart Collections</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 07 · Power Organization</div>
+        <h1>How to Master Keywords, Hierarchy Sync, IPTC &amp; Smart Collections</h1>
+        <p>
+          Every tag is saved in standard XMP (sidecars for RAWs, embedded for bitmaps—safely preserving Lightroom <code>crs:Look</code> blocks). Build hierarchical keyword trees, align older photos with <strong>Synchronise Keyword Hierarchy</strong>, speed-tag via Quick Panels, and query your whole archive with Smart Collections.
+        </p>
+      </header>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Smart Collection &amp; Keyword Inspector</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 245px; min-height:340px;">
+            <div style="padding:14px; display:flex; flex-direction:column; gap:10px; position:relative;">
+              <span class="pin" style="top:12px; right:14px;">3</span>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:13.5px;">Edit Smart Collection</strong>
+                <span class="be-chip be-chip-green">Matches 34 photos</span>
+              </div>
+              <div class="be-panel">
+                <div style="display:grid; grid-template-columns:1fr 140px; gap:8px; margin-bottom:10px;">
+                  <div><div class="be-muted">Name</div><div class="be-input">5-Star European Wildlife (Edited)</div></div>
+                  <div><div class="be-muted">Match</div><div class="be-input">All of these rules ▾</div></div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <div style="display:grid; grid-template-columns:105px 95px 1fr; gap:5px;">
+                    <span class="be-input">Rating ▾</span><span class="be-input">is at least ▾</span><span class="be-input" style="color:#fbbf24;">★★★★</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:105px 95px 1fr; gap:5px;">
+                    <span class="be-input">Keywords ▾</span><span class="be-input">is ▾</span><span class="be-input">nature|Vertebrates</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:105px 95px 1fr; gap:5px;">
+                    <span class="be-input">Type ▾</span><span class="be-input">is ▾</span><span class="be-input">Bitmap (edited masters) ▾</span>
+                  </div>
+                </div>
+                <div style="margin-top:8px;"><span class="be-btn">+ Add rule</span></div>
+              </div>
+              <div class="be-muted" style="font-size:11px;">Accent-insensitive search across all indexed folders; EXIF Inspector also displays each bitmap's real ICC colour profile.</div>
+            </div>
+
+            <div class="be-side-right" style="padding:10px; position:relative;">
+              <span class="pin" style="top:10px; right:10px;">1</span>
+              <span class="pin" style="top:200px; right:10px;">2</span>
+              <div class="be-sec-lbl"><span>Keyword List</span></div>
+              <div class="be-panel" style="padding:7px 8px; font-size:11px;">
+                <div>▾ <strong>nature</strong></div>
+                <div style="padding-left:12px;">▾ Vertebrates</div>
+                <div style="padding-left:24px; color:#93c5fd;">▸ Aves</div>
+                <div style="margin-top:4px;">▾ <strong>Places</strong> › Switzerland</div>
+                <div style="margin-top:4px;">▾ <strong>People</strong> › Family</div>
+              </div>
+              <div class="be-sec-lbl" style="margin-top:6px;"><span>Quick Panel 1 (⌥1–9)</span></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:10.5px;">
+                <span class="be-btn" style="padding:3px 6px;">1 Alps</span>
+                <span class="be-btn" style="padding:3px 6px;">2 Wildlife</span>
+                <span class="be-btn" style="padding:3px 6px;">3 Portfolio</span>
+                <span class="be-btn" style="padding:3px 6px;">4 Print</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">1</span>Hierarchical Keyword List ·
+          <span class="pin-inline">2</span>9-slot Quick Keyword Panels ·
+          <span class="pin-inline">3</span>Smart Collection SQL rule builder.
+        </figcaption>
+      </figure>
+
+      <h2>Step-by-Step Methods</h2>
+      <ol class="method-steps">
+        <li class="method-step">
+          <div class="step-num pin-match">1</div>
+          <div class="step-body">
+            <h4>Reorganize keywords &amp; run "Synchronise Keyword Hierarchy…"</h4>
+            <p>Drag keywords in the right Inspector to rearrange your tree (dragging only changes the list). When you want all your indexed photos to adopt your updated hierarchy—turning plain <code>Robin</code> tags into <code>nature|Vertebrates|Aves|Robin</code> or updating moved branches—run <strong>Files › Synchronise Keyword Hierarchy…</strong>. Bookend updates every sidecar (<code>.xmp</code> and <code>.EXT.xmp</code>), verifies each file, skips offline photos safely, and leaves ambiguous duplicate names untouched.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">2</div>
+          <div class="step-body">
+            <h4>Speed-tag with Quick Panels &amp; Metadata Templates (<kbd>⌘I</kbd>)</h4>
+            <p>Press <kbd>⌥1</kbd>–<kbd>⌥9</kbd> (Panel 1) or <kbd>⌘1</kbd>–<kbd>⌘9</kbd> (Panel 2) in either DAM or Cull to toggle frequent keywords with a brief flash overlay. Use <strong>Image › Metadata Template…</strong> (<kbd>⌘I</kbd>) to apply Creator, Copyright, Location, and starter keywords across selected photos (only filled fields overwrite; keywords are always added).</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">3</div>
+          <div class="step-body">
+            <h4>Build Smart Collections &amp; Collection Sets</h4>
+            <p>Click <strong>+</strong> beside <strong>Smart Collections</strong> to combine rules on Rating, Flag, Colour Label, Keywords, Filename, Folder, Type (RAW/Bitmap), Extension, Availability (Online/Offline), Capture Date, Camera, Lens, Focal Length, Aperture, ISO, and IPTC fields.</p>
+          </div>
+        </li>
+      </ol>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06. How to Tidy, Rename Presets, Dates, Archive &amp; History — Bookend Photo</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>06 · Tidy &amp; History</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 06 · Step 6 of the Core Loop</div>
+        <h1>How to Tidy, Batch Rename with Presets, Fix Dates, Archive &amp; Check History</h1>
+        <p>
+          Keep your working SSD clean by moving finished shoots to your <strong>Archive</strong> drive with <kbd>Shift</kbd>-drag, standardize names with saved <strong>Batch Rename Presets</strong>, fix camera clocks safely, and review everything Bookend has ever done to your files in the <strong>History</strong> window (<kbd>⌘Y</kbd>).
+        </p>
+      </header>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — History (⌘Y) &amp; Batch Rename Presets</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 270px; min-height:300px;">
+            <!-- History Window -->
+            <div style="padding:12px 14px; display:flex; flex-direction:column; gap:9px; position:relative;">
+              <span class="pin" style="top:10px; right:12px;">4</span>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                <span class="be-chip be-chip-blue">All</span>
+                <span class="be-chip">Ingest</span>
+                <span class="be-chip">Export</span>
+                <span class="be-chip">Publish</span>
+                <span class="be-chip">JXL</span>
+                <span class="be-chip">Move</span>
+                <span class="be-input" style="margin-left:auto; padding:2px 7px; font-size:10.5px;">Search files…</span>
+              </div>
+              <div class="be-sec-lbl" style="margin-top:4px;"><span>Today — 29 December 2026</span></div>
+              <div class="be-panel" style="padding:8px 10px; display:flex; flex-direction:column; gap:6px; font-size:11.2px;">
+                <div><strong>11:42</strong> · Moved 14 photos to <code>02_Archive_2026/2026-12_Alps</code> <span style="color:#60a5fa;">▸ 14 files</span></div>
+                <div><strong>11:20</strong> · Exported 6 files with recipe <em>Social + Apple Photos</em> <span style="color:#60a5fa;">▸ 6 files</span></div>
+                <div><strong>10:55</strong> · Converted 3 TIFFs to JXL (Visually lossless, d=0.25) <span style="color:#60a5fa;">▸ 3 files</span></div>
+                <div><strong>10:40</strong> · 3 edits came back from DxO PhotoLab (merged within 10 min)</div>
+                <div><strong>09:15</strong> · Ingested 142 files from <code>SD_CARD</code> → <code>2026-12_Alps</code></div>
+              </div>
+              <div class="be-muted" style="font-size:10.5px;">Click any row to reveal all affected files with one-click <strong>Show in Finder</strong>.</div>
+            </div>
+
+            <!-- Right: Batch Rename Presets + Archive drop -->
+            <div class="be-side-right" style="padding:10px; gap:10px; position:relative;">
+              <span class="pin" style="top:10px; right:10px;">2</span>
+              <span class="pin" style="bottom:14px; right:10px;">1</span>
+              <div class="be-panel" style="padding:8px 9px;">
+                <div style="font-weight:700; margin-bottom:5px;">Batch Rename Presets</div>
+                <div class="be-input" style="margin-bottom:5px;">As in ingest / Portfolio_Seq ▾</div>
+                <div class="be-input" style="font-size:10.5px;">{year4}{month0}{day0}_Alps_{seqn}</div>
+                <div class="be-muted" style="font-size:10px; margin-top:5px;">Saved in <code>rename-presets.json</code> and reusable inside plugins!</div>
+              </div>
+              <div class="be-panel" style="padding:8px 9px; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.08);">
+                <div style="font-weight:700; color:#6ee7b7; margin-bottom:4px;">Shift-Drag to Archive</div>
+                <div class="be-muted" style="font-size:10.5px;">Verified byte-for-byte across drives; sidecars move along; collections stay intact.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          <span class="pin-inline">1</span>Verified <kbd>Shift</kbd>-drag archiving ·
+          <span class="pin-inline">2</span>Reusable Batch Rename presets ·
+          <span class="pin-inline">4</span><strong>Files › History (<kbd>⌘Y</kbd>)</strong> logs every major file action by day.
+        </figcaption>
+      </figure>
+
+      <h2>Step-by-Step Methods</h2>
+      <ol class="method-steps">
+        <li class="method-step">
+          <div class="step-num pin-match">1</div>
+          <div class="step-body">
+            <h4>Archive finished shoots with <kbd>Shift</kbd>-Drag</h4>
+            <p>Select your finished keepers (selecting closed Image Stacks grabs both RAW + edited bitmap) and <kbd>Shift</kbd>-drag them onto your Archive folder in Favorites or Navigator. Cross-drive moves copy to hidden temp files, verify <strong>byte-for-byte</strong>, preserve timestamps, and keep every photo inside its Collections. Trashing a photo also moves its sidecars to the Trash automatically (and warns if any photo is still waiting in a Publishing queue).</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">2</div>
+          <div class="step-body">
+            <h4>Use Batch Rename Presets (<code>Image › Batch Rename…</code>)</h4>
+            <p>Pick <em>As in ingest</em> or save your own named presets (Update / Delete right in the dialog). Photos sharing a stem (RAW + bitmap) share one <code>{seqn}</code>, sidecars travel along, and saved presets can also be called inside plugins via <code>rename results with preset "Name"</code>.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Shift &amp; Restore Capture Dates safely (<code>Image › Change Date &amp; Time…</code>)</h4>
+            <p>Shift by calendar years/seconds or between timezones (DST-aware per photo). Supported TIFF-based RAWs and RAFs are patched in place with original offsets &amp; SHA-256 stored in <code>bookend:OriginalDates</code> so <strong>Restore Original Date &amp; Time</strong> restores them bit-for-bit.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">4</div>
+          <div class="step-body">
+            <h4>Check what happened anytime in History (<code>Files › History</code>, <kbd>⌘Y</kbd>)</h4>
+            <p>Need to remember where an export went, which TIFFs were converted to JXL, or what was trashed yesterday? Open <strong>History</strong> (<kbd>⌘Y</kbd>), filter by category chip or search filenames/paths, expand any entry (consecutive returned edits within 10 minutes group cleanly into one row), and click <strong>Show in Finder</strong> on any file.</p>
+          </div>
+        </li>
+      </ol>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="guide.js"></script>
+</body>
+</html>

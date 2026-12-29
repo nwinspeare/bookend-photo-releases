@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09. How to Use Plugins (Stacking, Panoramas, Photoshop Layers) — Bookend Photo</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" id="menuToggle" type="button">☰ Guides</button>
+  <strong>09 · Plugins</strong>
+  <button class="menu-btn" id="mobileThemeBtn" type="button">◐</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Bookend Photo</div>
+          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+        </div>
+      </a>
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
+    </div>
+    <nav class="nav" id="guideNav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <header class="page-hero">
+        <div class="kicker">Guide 09 · Focus Stacking, Panoramas &amp; Automation</div>
+        <h1>How to Use the 6 Shipped Plugins &amp; Write Your Own</h1>
+        <p>
+          Send bursts or selections straight to focus stackers, panorama stitchers, or Photoshop Layers. Returned results automatically inherit the first photo's keywords, IPTC, and stars, receive your <strong>New Edit</strong> label, can be auto-renamed with a Batch Rename preset, and go straight into <strong>To export</strong>!
+        </p>
+      </header>
+
+      <h2 class="no-border">All 6 Shipped Plugins (Ready in Settings › Plugins › Load…)</h2>
+      <div class="grid-3">
+        <div class="card"><h4>Helicon Focus</h4><p>Focus stacking (RAW/DNG/TIF/JPG) via Lightroom integration mode; imports outputs automatically on quit.</p></div>
+        <div class="card"><h4>Macro Studio</h4><p>Focus stacking (RAW/DNG) via JSON job file; imports DNG results live via receipt as you save.</p></div>
+        <div class="card"><h4>Zerene Stacker</h4><p>Focus stacking via 16-bit TIFF copies; watches source folder live (enable <em>Save with source images</em> in Zerene).</p></div>
+        <div class="card"><h4>Photoshop Layers</h4><p>Loads 2+ bitmaps straight into one layered Photoshop document via Photoshop's <em>Load Files into Stack</em> script.</p></div>
+        <div class="card"><h4>Hugin Panorama</h4><p>Stitches edited TIFF/JPG/PNG brackets in Hugin and imports the final panorama once Hugin quits.</p></div>
+        <div class="card"><h4>Affinity Panorama</h4><p>Prepares 16-bit TIFFs, copies the folder path to your clipboard, opens Affinity, and catches exported panoramas/stacks for 2 hours.</p></div>
+      </div>
+
+      <figure class="shot-figure">
+        <div class="app-shot">
+          <div class="shot-titlebar">
+            <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="shot-title">Bookend Photo — Plugin Editor (helicon-focus.bookend-plugin)</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 270px; min-height:330px;">
+            <div style="padding:12px 14px; display:flex; flex-direction:column; gap:10px; position:relative;">
+              <span class="pin" style="top:12px; right:14px;">2</span>
+              <div style="font-family:ui-monospace,monospace; font-size:11.6px; line-height:1.65; background:rgba(0,0,0,0.32); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px; flex:1;">
+                <div><span style="color:#c084fc; font-weight:700;">plugin</span> <span style="color:#86efac;">"Helicon Focus"</span></div>
+                <div><span style="color:#c084fc; font-weight:700;">accepts</span> raw dng tif jpg</div>
+                <div><span style="color:#c084fc; font-weight:700;">needs</span> 2 photos or more</div>
+                <div><span style="color:#c084fc; font-weight:700;">app</span> <span style="color:#86efac;">"/Applications/HeliconFocus.app"</span></div>
+                <div style="height:6px;"></div>
+                <div><span style="color:#60a5fa; font-weight:700;">write list of photos to</span> <span style="color:#fbbf24;">{work}</span>/input.txt</div>
+                <div><span style="color:#60a5fa; font-weight:700;">open</span> <span style="color:#fbbf24;">{app}</span> <span style="color:#60a5fa; font-weight:700;">and wait</span></div>
+                <div style="padding-left:16px;"><span style="color:#60a5fa; font-weight:700;">with</span> --lightroom-integration-mode -i <span style="color:#fbbf24;">{work}</span>/input.txt -o <span style="color:#fbbf24;">{work}</span>/output.txt --preferred-output-path <span style="color:#fbbf24;">{folder}</span></div>
+                <div><span style="color:#60a5fa; font-weight:700;">rename results with preset</span> <span style="color:#86efac;">"Focus Stack"</span></div>
+                <div><span style="color:#60a5fa; font-weight:700;">import files named in</span> <span style="color:#fbbf24;">{work}</span>/output.txt</div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="be-chip be-chip-green">✓ No syntax errors · App found</span>
+                <span class="be-btn be-btn-primary">Save Plugin</span>
+              </div>
+            </div>
+
+            <div class="be-side-right" style="padding:10px; position:relative;">
+              <span class="pin" style="top:10px; right:10px;">3</span>
+              <div class="be-sec-lbl"><span>Commands (Click to insert)</span></div>
+              <div class="be-panel" style="padding:7px 8px; font-size:10.5px; display:flex; flex-direction:column; gap:5px;">
+                <div><code style="color:#93c5fd; background:none; border:none; padding:0;">send tiff 16</code><br><span class="be-muted">Prepares 16-bit TIFF copies first</span></div>
+                <div><code style="color:#93c5fd; background:none; border:none; padding:0;">rename results with preset "Name"</code><br><span class="be-muted">Auto-renames outputs with a Batch Rename preset!</span></div>
+                <div><code style="color:#93c5fd; background:none; border:none; padding:0;">import new files in {folder} as they come</code><br><span class="be-muted">Catches results live until Stop</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">
+          Built-in <strong>Plugin Editor</strong> with live validation, clickable reference, and the new <code>rename results with preset</code> step.
+        </figcaption>
+      </figure>
+
+      <h2>Step-by-Step Method</h2>
+      <ol class="method-steps">
+        <li class="method-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Enable the shipped plugins you actually use</h4>
+            <p>Open <strong>Settings › Plugins</strong>, click <strong>Load…</strong>, and pick any of the 6 shipped <code>.bookend-plugin</code> files. Removing a plugin from the list hides it from the photo menu without ever deleting its file.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">2</div>
+          <div class="step-body">
+            <h4>Run from right-click → Plugins ▸</h4>
+            <p>Select 2+ photos (or a closed burst), right-click → <strong>Plugins ▸</strong>. Bookend never runs through a shell (filenames with spaces are always safe), prepares any <code>send tiff 16</code> copies in <code>{work}/sent</code>, waits 3 seconds once a result stops changing, inherits metadata from the first photo, and adds the result to <strong>To export</strong>.</p>
+          </div>
+        </li>
+        <li class="method-step">
+          <div class="step-num pin-match">3</div>
+          <div class="step-body">
+            <h4>Auto-rename plugin outputs or write your own</h4>
+            <p>Add <code>rename results with preset "Panorama"</code> anywhere in a plugin to automatically rename every returned output using a saved <em>Image › Batch Rename…</em> preset (with <code>{seqn}</code> counting outputs). Click <strong>New…</strong> in Settings › Plugins to author custom scripts for any macOS app or CLI tool.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="callout callout-core">
+        <strong>You've completed all 9 Bookend Photo How-To Guides!</strong>
+        Explore the <a href="../bookend-documentation.html">Full Technical Reference</a> or switch to the <a href="fr/index.html">French version (Français)</a> anytime.
+      </div>
+
+      <nav class="pager" id="guidePager"></nav>
+    </div>
+  </main>
+</div>
+
+<script src="guide.js"></script>
+</body>
+</html>
