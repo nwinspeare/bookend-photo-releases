@@ -2,7 +2,27 @@
 
 *Français plus bas.*
 
-A Mac app for photographers: verified card ingest, then sorting, rating, labelling and keywording photos, export and publishing.
+## The idea
+
+Bookend Photo takes care of everything **before** and **after** the raw editor, and leaves the editing itself to the editor you prefer (DxO PhotoLab, Lightroom, Capture One…).
+
+**Before:** ingesting, culling, sorting, keywording.
+
+**The raw editor exists only to return a MASTER BITMAP.** When it comes back, Bookend notices it on its own: it gets the "new edit" colour label and goes into the "To export" collection, which empties itself once the photo is exported.
+
+**After:** the master bitmap is exported to drives and social media, archived, or re-edited in other photo apps. Extensive search (collections, smart collections and AI search) finds any photo in a large library.
+
+**Nothing is locked in.** Raw files are never modified, and metadata goes into standard XMP sidecars that Lightroom, DxO and others read. Your folders on disk stay the reference: there is no closed catalogue to import into.
+
+And also:
+
+- **Safe ingest:** every copy is checked byte for byte against the card before it counts.
+- **Everything stays on your Mac:** AI search, species identification and face recognition run locally; no photo is sent anywhere.
+- **Masters made from several photos:** plugins send photos to focus-stacking or panorama software and bring the result back as a master, like an edit.
+- **Compact archiving:** TIFF masters can be converted to JPEG XL with no loss, often at half the size or less.
+- **Keywording help:** species identification and face naming fill in keywords for you, and a History window records every file Bookend touched.
+
+## About this repository
 
 This repository only holds the test versions to download and the documentation. Bookend Photo is vibe-coded: written with AI coding tools, directed and tested by a photographer.
 
@@ -58,7 +78,27 @@ Please report anything that doesn't work or isn't clear!
 
 # Bookend Photo (français)
 
-Application Mac pour photographes : import vérifié des cartes, tri, notes, étiquettes et mots-clés des photos, export et publication.
+## Le principe
+
+Bookend Photo s'occupe de tout ce qui se passe **avant** et **après** le dérawtiseur, et laisse la retouche elle-même au logiciel de votre choix (DxO PhotoLab, Lightroom, Capture One…).
+
+**Avant :** l'import, le tri, la sélection, les mots-clés.
+
+**Le dérawtiseur n'existe que pour rendre un BITMAP MAÎTRE.** Quand il revient, Bookend le repère tout seul : il reçoit l'étiquette couleur des nouvelles retouches et entre dans la collection « À exporter », qui se vide d'elle-même une fois la photo exportée.
+
+**Après :** le bitmap maître est exporté vers des disques et les réseaux sociaux, archivé, ou retouché à nouveau dans d'autres applications photo. Une recherche poussée (collections, collections intelligentes et recherche par IA) retrouve n'importe quelle photo dans une grande photothèque.
+
+**Rien n'est enfermé.** Les fichiers RAW ne sont jamais modifiés, et les métadonnées vont dans des fichiers XMP standard, que Lightroom, DxO et d'autres lisent. Vos dossiers sur le disque restent la référence : pas de catalogue fermé dans lequel tout importer.
+
+Et aussi :
+
+- **Import sûr :** chaque copie est comparée octet par octet à la carte avant de compter.
+- **Tout reste sur votre Mac :** la recherche par IA, l'identification des espèces et la reconnaissance des visages tournent en local ; aucune photo n'est envoyée nulle part.
+- **Des bitmaps maîtres faits de plusieurs photos :** les plugins envoient les photos à un logiciel d'empilement de mise au point ou de panorama et ramènent le résultat comme un bitmap maître, comme une retouche.
+- **Archivage compact :** les TIFF maîtres peuvent être convertis en JPEG XL sans aucune perte, souvent deux fois plus petits ou moins.
+- **Aide aux mots-clés :** l'identification des espèces et le nommage des visages remplissent les mots-clés pour vous, et une fenêtre Historique garde la trace de chaque fichier que Bookend a touché.
+
+## À propos de ce dépôt
 
 Ce dépôt ne contient que les versions de test à télécharger et la documentation. Bookend Photo est « vibe-codée » : écrite avec des outils de programmation par IA, dirigée et testée par un photographe.
 
