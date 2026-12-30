@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+          <div class="brand-sub">How-To Guides · v2026.12.30</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
@@ -93,10 +93,10 @@
                 </div>
               </div>
               <div class="be-panel">
-                <div style="font-weight:700; margin-bottom:6px;">Colour &amp; Metadata (Exported Copy Only)</div>
+                <div style="font-weight:700; margin-bottom:6px;">Colour, Metadata &amp; Title, Caption and Keywords</div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                  <div><div class="be-muted">ICC profile</div><div class="be-input">sRGB IEC61966-2.1 ▾</div></div>
-                  <div><div class="be-muted">Metadata</div><div class="be-input">Everything · ☑ Remove GPS</div></div>
+                  <div><div class="be-muted">ICC profile · Metadata</div><div class="be-input">sRGB · Everything · ☑ Remove GPS</div></div>
+                  <div><div class="be-muted">☑ Title · ☑ Caption · ☑ Keywords</div><div class="be-input" style="font-family:ui-monospace,monospace; font-size:10.5px;">{title} · {description} {hashtags}</div></div>
                 </div>
               </div>
             </div>
@@ -108,18 +108,18 @@
           </div>
         </div>
         <figcaption class="shot-caption">
-          The Export window (<kbd>⌘X</kbd>) with resizable preset panel, Recipes, Borders &amp; Watermarks studio, and <strong>Save in › Publish to…</strong>.
+          The Export window (<kbd>⌘X</kbd> — opens even with no selection to manage presets) with resizable preset panel, Recipes, Borders &amp; Watermarks studio, <strong>Title, caption and keywords</strong> templates, and <strong>Save in › Publish to…</strong>.
         </figcaption>
       </figure>
 
-      <!-- Screenshot 2: Publishing Sidebar & Caption/Schedule -->
+      <!-- Screenshot 2: Publishing Sidebar, Publish Window & Amber Reminder Card -->
       <figure class="shot-figure">
         <div class="app-shot">
           <div class="shot-titlebar">
             <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-            <div class="shot-title">Publishing — Scheduled Delivery &amp; Instagram Captions</div>
+            <div class="shot-title">Publishing — Per-Photo Publish Window &amp; Amber Status-Bar Reminder</div>
           </div>
-          <div style="display:grid; grid-template-columns:220px 1fr; min-height:245px;">
+          <div style="display:grid; grid-template-columns:215px 1fr; min-height:275px;">
             <div class="be-side-left" style="padding:10px; position:relative;">
               <span class="pin" style="top:8px; right:8px;">4</span>
               <div class="be-sec-lbl"><span>Publishing</span><span style="color:#60a5fa;">+</span></div>
@@ -127,20 +127,34 @@
               <div class="be-tree-row"><span>💬</span> <span>Wildlife Discord</span> <span class="cnt">2</span></div>
               <div class="be-tree-row"><span>☁️</span> <span>Google Photos</span> <span class="cnt">6</span></div>
               <div class="be-tree-row"><span>📷</span> <span>Flickr Portfolio</span> <span class="cnt">1</span></div>
-              <div class="be-muted" style="margin-top:auto; font-size:10px;">Drag photos onto any service to queue them!</div>
+              <div class="be-muted" style="margin-top:auto; font-size:10px;">Drag photos onto a service → pick preset → edit words!</div>
             </div>
             <div style="padding:12px 14px; display:flex; flex-direction:column; gap:10px; position:relative;">
               <span class="pin" style="top:10px; right:12px;">5</span>
               <div class="be-panel">
-                <div style="font-weight:700; margin-bottom:6px;">Service: Instagram (Apple Photos Album) · Every 2 days</div>
-                <div class="be-muted" style="margin-bottom:4px;">Caption template (max 30 hashtags · 2,200 chars)</div>
-                <div class="be-input" style="font-family:ui-monospace,monospace; font-size:11px;">{title}<br>{description}<br>{hashtags} #swissalps</div>
-                <div class="be-muted" style="margin-top:6px; color:#86b98a;">
-                  Written into Apple Photos description so you can copy-paste straight into Instagram on your iPhone!
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+                  <strong>Publish to Flickr Portfolio (or Discord)</strong>
+                  <span class="be-input" style="font-size:10.5px; padding:2px 7px;">Album / Channel ▾ · ☑ Groups</span>
+                </div>
+                <div style="display:grid; grid-template-columns:52px 1fr; gap:8px; align-items:start;">
+                  <img src="images/alpine-sunset.jpg" alt="Photo preview" style="width:52px; height:52px; object-fit:cover; border-radius:5px; border:1px solid rgba(255,255,255,0.16);">
+                  <div style="display:flex; flex-direction:column; gap:4px;">
+                    <div class="be-input" style="font-size:11px;"><strong>Title:</strong> Last Light on the Ridge</div>
+                    <div class="be-input" style="font-size:11px;"><strong>Caption:</strong> Golden hour above the valley. #swissalps #landscape</div>
+                  </div>
+                </div>
+                <div class="be-muted" style="margin-top:5px; font-size:10.5px; color:#86b98a;">
+                  Pre-filled from your export preset's templates — edit freely for this publish (<kbd>⌘Enter</kbd> confirms).
                 </div>
               </div>
-              <div class="be-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                <span><strong>Status bar reminder:</strong> 1 photo ready for Instagram today</span>
+              <div class="be-panel" style="border-color:rgba(245,158,11,0.55); background:rgba(245,158,11,0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <img src="images/alpine-sunset.jpg" alt="Ready thumbnail" style="width:34px; height:34px; object-fit:cover; border-radius:4px;">
+                  <div>
+                    <div style="color:#fde68a; font-weight:700; font-size:11.5px;">● Ready to post (Instagram · Apple Photos)</div>
+                    <div class="be-muted" style="font-size:10.5px;">Golden hour above the valley. #swissalps…</div>
+                  </div>
+                </div>
                 <div style="display:flex; gap:5px;">
                   <span class="be-btn">Copy caption</span>
                   <span class="be-btn">Show in Finder</span>
@@ -151,8 +165,8 @@
           </div>
         </div>
         <figcaption class="shot-caption">
-          <span class="pin-inline">4</span>Add services under <strong>Publishing</strong> in the sidebar (API keys live safely in macOS Keychain, or use Manual folder mode) ·
-          <span class="pin-inline">5</span>Schedule every N days with automatic Instagram-compliant captions &amp; status-bar reminders.
+          <span class="pin-inline">4</span>Add services under <strong>Publishing</strong> in the sidebar (API keys &amp; Discord webhooks live safely in macOS Keychain, or use Manual folder mode) ·
+          <span class="pin-inline">5</span>The <strong>Publish Window</strong> lets you review &amp; edit each photo's words, Discord channel, or Flickr album/groups at every publish—and ready manual/Apple Photos items pop open as <strong>amber reminder cards</strong> in the status bar.
         </figcaption>
       </figure>
 
@@ -161,22 +175,22 @@
         <li class="method-step">
           <div class="step-num pin-match">1</div>
           <div class="step-body">
-            <h4>Export directly with Presets, Recipes &amp; Styles</h4>
-            <p>Select bitmaps in <strong>To export</strong> (or any sheet) and press <kbd>⌘X</kbd>. Create presets for Web/Social, Apple Photos, or Print (JPEG, TIFF, PNG, HEIC, JXL), design proportional frames &amp; text/logo watermarks in <strong>Edit…</strong>, and bundle favorite presets into a <strong>Recipe</strong> so you can trigger them in one click from right-click → <strong>Export ▸</strong>. Exported bitmaps automatically leave <strong>To export</strong>.</p>
+            <h4>Export directly with Presets, Recipes, Styles &amp; Word Templates</h4>
+            <p>Select bitmaps in <strong>To export</strong> (or any sheet) and press <kbd>⌘X</kbd>—or press <kbd>⌘X</kbd> with nothing selected just to create and tune presets. Under <strong>Title, caption and keywords</strong>, tick the fields you want and compose templates with <code>{title}</code>, <code>{description}</code>, <code>{keywords}</code>, and <code>{hashtags}</code> (max 30 unique <code>#tags</code>); unticked fields are neither written nor sent. Design proportional frames &amp; watermarks in <strong>Edit…</strong>, and bundle favorite presets into a <strong>Recipe</strong> for one-click right-click → <strong>Export ▸</strong>. Exported bitmaps automatically leave <strong>To export</strong>.</p>
           </div>
         </li>
         <li class="method-step">
           <div class="step-num pin-match">2</div>
           <div class="step-body">
-            <h4>Connect Publishing accounts (API or Manual — Keychain-protected)</h4>
-            <p>Open <strong>Settings › Publishing</strong> to connect <strong>Discord</strong> (your own bot), <strong>Google Photos</strong> (Desktop OAuth — creates yearly albums automatically), or <strong>Flickr</strong> (OAuth 1.0a). Prefer not to configure API keys? Switch any account to <strong>Manual mode</strong>: Bookend exports each photo on its scheduled day into <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code> and notifies you. Apple Photos needs no account at all. Every token is stored exclusively in your <strong>macOS Keychain</strong>.</p>
+            <h4>Connect Publishing accounts (API, Discord identity, or Manual — Keychain-protected)</h4>
+            <p>Open <strong>Settings › Publishing</strong> to connect <strong>Discord</strong> (your own bot—optionally enable <strong>Post under my name and picture</strong> so the bot creates webhooks with your name and avatar in every visible channel), <strong>Google Photos</strong> (Desktop OAuth — creates yearly albums automatically), or <strong>Flickr</strong> (OAuth 1.0a). Prefer not to configure API keys? Switch any account to <strong>Manual mode</strong>: Bookend exports each photo on its scheduled day into <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code>. Apple Photos needs no account at all (Bookend opens Photos and waits for its library before importing). Every token and webhook URL lives strictly in your <strong>macOS Keychain</strong>.</p>
           </div>
         </li>
         <li class="method-step">
           <div class="step-num pin-match">3</div>
           <div class="step-body">
-            <h4>Queue photos &amp; let Bookend pace your posting</h4>
-            <p>Click <strong>+</strong> beside <strong>Publishing</strong> in the sidebar to create a service (pick frequency: <em>Right away</em> or <em>Every N days</em>, export preset, and caption template). Drag bitmaps straight onto the service—or choose <em>Save in › Publish to…</em> in an Export preset. Each service shows its live queue sheet; right-click any queued photo for <strong>Publish Now</strong>. Missed a day while your Mac was asleep? Bookend asks once a day whether to space overdue photos from today, send all today, or wait.</p>
+            <h4>Queue photos, customize words in the Publish Window &amp; follow amber reminders</h4>
+            <p>Click <strong>+</strong> beside <strong>Publishing</strong> in the sidebar to create a service (pick destination, schedule: <em>Right away</em> or <em>Every N days</em>, and default <strong>Flickr groups</strong>). Drag bitmaps onto the service (Bookend asks which export preset to use—its standard 2048 px sRGB JPEG is listed first) or use an Export preset set to <em>Save in › Publish to…</em>. Every publish opens the <strong>Publish Window</strong> showing each photo's pre-filled Title, Caption, and Keywords to tweak (Discord and Google Photos show one combined Caption box; multiple photos in one immediate Discord post share one caption; <kbd>Enter</kbd> never submits—click <strong>Publish</strong> or press <kbd>⌘Enter</kbd>), plus Discord's channel or Flickr's album and groups at the top. Handed/manual photos (including Apple Photos albums carrying the caption for your iPhone/Instagram) glow <strong>amber</strong> in the status bar and pop open thumbnail cards with <strong>Copy caption</strong>, <strong>Show in Finder</strong>, and <strong>Mark posted</strong>. Right-click any queued photo for <strong>Publish Now</strong>; missed days prompt once daily.</p>
           </div>
         </li>
       </ol>

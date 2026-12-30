@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+          <div class="brand-sub">How-To Guides · v2026.12.30</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
@@ -54,8 +54,8 @@
               <div style="display:flex; align-items:center; gap:6px; position:relative;">
                 <span class="pin" style="top:-10px; left:-14px;">5</span>
                 <span class="be-muted">Presets</span>
-                <span class="be-input" style="min-width:140px;">Camera Card → SSD + Backup ▾</span>
-                <span class="be-btn">Update</span>
+                <span class="be-input" style="min-width:140px;">Camera Card → SSD + Secondary ▾</span>
+                <span class="be-btn">Update preset</span>
               </div>
             </div>
 
@@ -69,7 +69,7 @@
                     <div style="font-weight:600; font-size:13px;">/Volumes/SD_CARD/DCIM</div>
                     <div class="be-muted" style="margin-top:2px;">142 files · 7.84 GB · 0 previously imported</div>
                     <div style="margin-top:8px; display:flex; justify-content:center; flex-wrap:wrap; gap:6px;">
-                      <span class="be-btn">Choose folder…</span>
+                      <span class="be-btn">Choose…</span>
                       <span class="be-btn be-btn-primary">From Photos…</span>
                       <span class="be-btn">Clear</span>
                     </div>
@@ -99,7 +99,7 @@
                     <span class="be-btn">Choose…</span>
                   </div>
                   <div style="display:flex; align-items:center; gap:6px;">
-                    <span class="be-chip">Backup</span>
+                    <span class="be-chip">Secondary</span>
                     <span class="be-input" style="flex:1;">/Volumes/Backup_4TB/RAW_Mirror</span>
                     <span class="be-btn">Choose…</span>
                   </div>
@@ -127,8 +127,7 @@
               <span class="pin" style="top:-8px; right:110px;">6</span>
               <span>☑ Open the photos in new contact sheets</span>
               <div style="display:flex; gap:8px;">
-                <span class="be-btn">Save preset…</span>
-                <span class="be-btn be-btn-primary">Ingest 142 files</span>
+                <span class="be-btn be-btn-primary">Start Ingest</span>
               </div>
             </div>
           </div>
@@ -144,14 +143,14 @@
           <div class="step-num pin-match">1</div>
           <div class="step-body">
             <h4>Pick your source — Card, Folder, Selection, or Apple Photos</h4>
-            <p>Insert a memory card with a <code>DCIM</code> folder and Bookend opens Ingest automatically (configurable in <strong>Settings › Contact Sheet › On card insert</strong>). To bring original unedited photos in from your iPhone/iCloud library, click <strong>From Photos…</strong> and pick Apple Photos' current selection or any album—Bookend exports the originals to a temporary staging folder and cleans it up automatically afterward.</p>
+            <p>Insert a memory card with a <code>DCIM</code> folder and Bookend opens Ingest automatically (configurable in <strong>Settings › Contact Sheet › When a card is inserted</strong>). To bring original unedited photos in from your iPhone/iCloud library, click <strong>From Photos…</strong> and pick Apple Photos' current selection or any album—Bookend exports the originals to a temporary staging folder and cleans it up automatically afterward.</p>
           </div>
         </li>
         <li class="method-step">
           <div class="step-num pin-match">2</div>
           <div class="step-body">
-            <h4>Choose Primary (and optional Backup) destinations</h4>
-            <p>Pick your working folder as <strong>Primary</strong> and optionally a second drive as <strong>Backup</strong>. Both destinations are hashed while streaming and re-read for SHA-256 verification before a file enters the ingest ledger. Original file modification dates are preserved.</p>
+            <h4>Choose Primary (and optional Secondary) destinations</h4>
+            <p>Pick your working folder as <strong>Primary</strong> and optionally a second drive as <strong>Secondary</strong>. Both destinations are hashed while streaming and re-read for SHA-256 verification before a file enters the ingest ledger. Original file modification dates are preserved.</p>
           </div>
         </li>
         <li class="method-step">
@@ -165,7 +164,7 @@
           <div class="step-num pin-match">4</div>
           <div class="step-body">
             <h4>Attach a Metadata Template &amp; save an Ingest Preset</h4>
-            <p>Select a Metadata Template (made via <kbd>⌘I</kbd>) to stamp Creator, Copyright, and keywords onto every copy after verification. Click <strong>Save preset…</strong> (<span class="pin-inline">5</span>) to reuse this exact setup in one click.</p>
+            <p>Select a Metadata Template (made via <kbd>⌘I</kbd>) to stamp Creator, Copyright, and keywords onto every copy after verification. Choose <strong>Save new preset</strong> in the <strong>Presets</strong> menu (<span class="pin-inline">5</span>) to reuse this exact setup in one click; <strong>Update preset</strong> saves later changes to it.</p>
           </div>
         </li>
         <li class="method-step">

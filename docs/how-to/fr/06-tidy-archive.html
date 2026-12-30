@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.30</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
@@ -87,9 +87,9 @@
 
       <h2>Méthodes pas à pas</h2>
       <ol class="method-steps">
-        <li class="method-step"><div class="step-num">1</div><div class="step-body"><h4>Archivez vos séances par <kbd>Maj</kbd>-glisser</h4><p>Sélectionnez vos photos (ou piles RAW + bitmap fermées), maintenez <kbd>Maj</kbd> et glissez-les sur votre dossier d’Archive dans Favoris ou le Navigateur (sans <kbd>Maj</kbd>, Bookend copie). Entre deux disques, chaque copie est vérifiée <strong>octet par octet</strong> avant suppression de l’original, les sidecars suivent et vos Collections restent intactes. Mettre une photo à la corbeille y déplace aussi ses sidecars.</p></div></li>
+        <li class="method-step"><div class="step-num">1</div><div class="step-body"><h4>Archivez vos séances par <kbd>Maj</kbd>-glisser ou <kbd>⌘C</kbd>/<kbd>⇧⌘V</kbd></h4><p>Sélectionnez vos photos (ou piles RAW + bitmap fermées), maintenez <kbd>Maj</kbd> et glissez-les sur votre dossier d’Archive dans Favoris ou le Navigateur — ou faites <kbd>⌘C</kbd>, cliquez sur le dossier cible et appuyez sur <kbd>⇧⌘V</kbd> pour déplacer (<kbd>⌘V</kbd> pour copier). Entre deux disques, chaque copie est vérifiée <strong>octet par octet</strong> avant suppression de l’original, les sidecars suivent et vos Collections restent intactes. Mettre une photo à la corbeille y déplace aussi ses sidecars.</p></div></li>
         <li class="method-step"><div class="step-num pin-match">2</div><div class="step-body"><h4>Renommez avec vos préréglages (<code>Image › Renommer par lot…</code>)</h4><p>Choisissez « Comme à l’importation » ou créez vos propres préréglages. Un RAW et son bitmap de même nom reçoivent le même numéro <code>{seqn}</code>, et chaque préréglage peut aussi renommer automatiquement les sorties de vos plugins.</p></div></li>
-        <li class="method-step"><div class="step-num">3</div><div class="step-body"><h4>Corrigez et rétablissez les dates (<code>Image › Modifier la date et l’heure…</code>)</h4><p>Décalez par années/secondes ou d’un fuseau horaire à l’autre (heure d’été calculée par photo). Sur les RAW pris en charge, seuls les octets de date sont réécrits sur place et l’empreinte SHA-256 d’origine est sauvée dans <code>bookend:OriginalDates</code> : <strong>Rétablir la date et l’heure d’origine</strong> rend le fichier bit pour bit identique.</p></div></li>
+        <li class="method-step"><div class="step-num">3</div><div class="step-body"><h4>Corrigez et rétablissez les dates (<code>Image › Modifier la date et l’heure…</code>)</h4><p>Décalez par années/secondes ou d’un fuseau horaire à l’autre (heure d’été calculée par photo). Sur les RAW non-DNG pris en charge, seuls les octets de date sont réécrits sur place et l’empreinte SHA-256 d’origine est sauvée dans <code>bookend:OriginalDates</code> : <strong>Rétablir la date et l’heure d’origine</strong> rend le fichier bit pour bit identique ; les bitmaps et les DNG passent par <code>exiftool</code> avec leurs dates d’origine conservées dans le fichier.</p></div></li>
         <li class="method-step"><div class="step-num pin-match">4</div><div class="step-body"><h4>Vérifiez vos actions dans l’Historique (<code>Fichiers › Historique</code>, <kbd>⌘Y</kbd>)</h4><p>Filtrez par type (import, export, publication, JXL, déplacement, corbeille…), recherchez un nom ou chemin et cliquez sur une ligne pour révéler les fichiers dans le Finder.</p></div></li>
       </ol>
 

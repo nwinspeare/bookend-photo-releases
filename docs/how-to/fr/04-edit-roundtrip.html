@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.30</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
@@ -88,7 +88,7 @@
                   <div class="be-ctx-item"><span>Ouvrir une copie dans ▸</span></div>
                   <div class="be-ctx-item"><span>Plugins ▸</span></div>
                   <div class="be-ctx-sep"></div>
-                  <div class="be-ctx-item hi"><span>Convertir TIFF en JXL</span></div>
+                  <div class="be-ctx-item hi"><span>Convertir en JXL</span></div>
                   <div class="be-ctx-item"><span>Exporter ▸</span></div>
                   <div class="be-ctx-item"><span>Pivoter ▸</span></div>
                 </div>
@@ -100,7 +100,7 @@
           <span class="pin-inline">1</span>Envoyez via <strong>Modifier dans ▸</strong> (<kbd>⌘E</kbd>) ·
           <span class="pin-inline">2</span>Le bitmap de retour est détecté et étiqueté ·
           <span class="pin-inline">3</span>Rejoint <strong>À exporter</strong> ·
-          <span class="pin-inline">4</span><strong>Ouvrir une copie dans ▸</strong> ou <strong>Convertir TIFF en JXL</strong>.
+          <span class="pin-inline">4</span><strong>Ouvrir une copie dans ▸</strong> ou <strong>Convertir en JXL</strong>.
         </figcaption>
       </figure>
 
@@ -109,7 +109,7 @@
         <li class="method-step"><div class="step-num pin-match">1</div><div class="step-body"><h4>Envoyez un ou plusieurs RAW vers votre éditeur (<kbd>⌘E</kbd>)</h4><p>Sélectionnez vos photos et appuyez sur <kbd>⌘E</kbd> (ou clic droit → <strong>Modifier dans ▸</strong>). Bookend ouvre toute la sélection en une fois et surveille le dossier jusqu’à la fermeture de la planche ; les retouches héritent des étoiles et mots-clés de leur RAW.</p></div></li>
         <li class="method-step"><div class="step-num pin-match">2</div><div class="step-body"><h4>Détection automatique dans tous vos dossiers ouverts</h4><p>Dans <strong>Réglages › Planche-contact › Fichiers qui reviennent</strong>, cochez les formats à surveiller (tous les bitmaps par défaut ; le <code>DNG</code> peut être ajouté pour recevoir l’étiquette sans entrer dans <strong>À exporter</strong>). Tout nouveau fichier (&lt;10 min) créé à côté de son RAW est repéré automatiquement.</p></div></li>
         <li class="method-step"><div class="step-num pin-match">3</div><div class="step-body"><h4>Retouchez un bitmap sans risque avec « Ouvrir une copie dans ▸ »</h4><p>Clic droit sur un bitmap → <strong>Ouvrir une copie dans ▸</strong> : Bookend crée une copie vérifiée bit à bit (ex. <code>photo-edit.tif</code>, suffixe réglable dans <em>Réglages › Éditeurs externes</em>), l’étiquette, l’ajoute aussitôt à <strong>À exporter</strong> et l’ouvre.</p></div></li>
-        <li class="method-step"><div class="step-num pin-match">4</div><div class="step-body"><h4>Allégez vos TIFF 16 bits en JPEG XL (Réglages › Général)</h4><p>Clic droit → <strong>Convertir TIFF en JXL</strong>. Choisissez <strong>Sans perte</strong> (<code>-d 0</code>, vérifié pixel par pixel par <code>jxl-oxide</code>) ou <strong>Sans perte visible</strong> (distance <code>0,25</code> fine ou <code>0,5</code> plus petit — ~10× plus léger en 16 bits, vérifié PSNR ≥ 40 dB), réglez l’<strong>Effort</strong> (1–9, défaut 7) et décidez si le TIFF va à la corbeille ou reste à côté pour comparer.</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">4</div><div class="step-body"><h4>Allégez vos TIFF 16 bits en JPEG XL (Réglages › Général)</h4><p>Clic droit → <strong>Convertir en JXL</strong>. Choisissez <strong>Sans perte</strong> (<code>-d 0</code>, vérifié pixel par pixel par <code>jxl-oxide</code>) ou <strong>Sans perte visible</strong> (distance <code>0,25</code> fine ou <code>0,5</code> plus petit — ~10× plus léger en 16 bits, vérifié PSNR ≥ 40 dB), réglez l’<strong>Effort</strong> (1–9, défaut 7) et décidez si le TIFF va à la corbeille ou reste à côté pour comparer.</p></div></li>
       </ol>
 
       <nav class="pager" id="guidePager"></nav>

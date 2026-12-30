@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+          <div class="brand-sub">How-To Guides · v2026.12.30</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
@@ -99,8 +99,8 @@
         <li class="method-step">
           <div class="step-num pin-match">1</div>
           <div class="step-body">
-            <h4>Archive finished shoots with <kbd>Shift</kbd>-Drag</h4>
-            <p>Select your finished keepers (selecting closed Image Stacks grabs both RAW + edited bitmap) and <kbd>Shift</kbd>-drag them onto your Archive folder in Favorites or Navigator. Cross-drive moves copy to hidden temp files, verify <strong>byte-for-byte</strong>, preserve timestamps, and keep every photo inside its Collections. Trashing a photo also moves its sidecars to the Trash automatically (and warns if any photo is still waiting in a Publishing queue).</p>
+            <h4>Archive finished shoots with <kbd>Shift</kbd>-Drag or <kbd>⌘C</kbd>/<kbd>⇧⌘V</kbd></h4>
+            <p>Select your finished keepers (selecting closed Image Stacks grabs both RAW + edited bitmap) and <kbd>Shift</kbd>-drag them onto your Archive folder in Favorites or Navigator—or press <kbd>⌘C</kbd>, click the destination folder, and press <kbd>⇧⌘V</kbd> to move (<kbd>⌘V</kbd> to copy). Cross-drive moves copy to hidden temp files, verify <strong>byte-for-byte</strong>, preserve timestamps, and keep every photo inside its Collections. Trashing a photo also moves its sidecars to the Trash automatically (and warns if any photo is still waiting in a Publishing queue).</p>
           </div>
         </li>
         <li class="method-step">
@@ -114,7 +114,7 @@
           <div class="step-num">3</div>
           <div class="step-body">
             <h4>Shift &amp; Restore Capture Dates safely (<code>Image › Change Date &amp; Time…</code>)</h4>
-            <p>Shift by calendar years/seconds or between timezones (DST-aware per photo). Supported TIFF-based RAWs and RAFs are patched in place with original offsets &amp; SHA-256 stored in <code>bookend:OriginalDates</code> so <strong>Restore Original Date &amp; Time</strong> restores them bit-for-bit.</p>
+            <p>Shift by calendar years/seconds or between timezones (DST-aware per photo). Supported non-DNG TIFF-based RAWs and RAFs are patched in place with original offsets &amp; SHA-256 stored in <code>bookend:OriginalDates</code> so <strong>Restore Original Date &amp; Time</strong> restores them bit-for-bit; bitmaps and DNG files update cleanly via <code>exiftool</code> with their original dates kept inside the file.</p>
           </div>
         </li>
         <li class="method-step">

@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.30</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
@@ -43,7 +43,7 @@
         <div class="app-shot">
           <div class="shot-titlebar">
             <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-            <div class="shot-title">Bookend Photo — Importer (⌘G)</div>
+            <div class="shot-title">Bookend Photo — Ingest</div>
           </div>
           <div style="padding:14px; display:flex; flex-direction:column; gap:12px;">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
@@ -55,34 +55,34 @@
                   <div style="font-weight:600; font-size:13px;">/Volumes/SD_CARD/DCIM</div>
                   <div class="be-muted">142 fichiers · 7,84 Go · 0 déjà importé</div>
                   <div style="margin-top:8px; display:flex; justify-content:center; flex-wrap:wrap; gap:6px;">
-                    <span class="be-btn">Choisir un dossier…</span>
-                    <span class="be-btn be-btn-primary">Depuis Photos…</span>
+                    <span class="be-btn">Choose…</span>
+                    <span class="be-btn be-btn-primary">From Photos…</span>
                   </div>
                 </div>
               </div>
               <div class="be-panel" style="position:relative;">
                 <span class="pin" style="top:8px; right:8px;">2</span>
-                <div style="font-weight:600; margin-bottom:7px;">Destinations &amp; Modèle</div>
-                <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;"><span class="be-chip be-chip-blue">Principale</span><span class="be-input" style="flex:1;">~/Pictures/01_Travail</span></div>
-                <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;"><span class="be-chip">Sauvegarde</span><span class="be-input" style="flex:1;">/Volumes/Backup_4To/RAW</span></div>
+                <div style="font-weight:600; margin-bottom:7px;">Destination Folder Roots</div>
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;"><span class="be-chip be-chip-blue">Primary</span><span class="be-input" style="flex:1;">~/Pictures/01_Travail</span></div>
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;"><span class="be-chip">Secondary</span><span class="be-input" style="flex:1;">/Volumes/Backup_4To/RAW</span></div>
                 <div class="be-input">{year4}{month0}{day0}_{job}_{seqn}</div>
-                <div style="margin-top:5px; color:#86b98a; font-family:ui-monospace,monospace; font-size:11px;">Aperçu → 20261228_Alpes_0001.ARW</div>
+                <div style="margin-top:5px; color:#86b98a; font-family:ui-monospace,monospace; font-size:11px;">Example output: 20261228_Alpes_0001.ARW</div>
               </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1); position:relative;">
               <span class="pin" style="top:-8px; right:110px;">3</span>
-              <span>☑ Ouvrir les photos dans de nouvelles planches-contacts</span>
-              <span class="be-btn be-btn-primary">Importer 142 fichiers</span>
+              <span>☑ Open the photos in new contact sheets</span>
+              <span class="be-btn be-btn-primary">Start Ingest</span>
             </div>
           </div>
         </div>
-        <figcaption class="shot-caption">Fenêtre d’importation (<kbd>⌘G</kbd>) : cartes <code>DCIM</code>, dossiers, sélection (<kbd>⇧⌘G</kbd>) ou <strong>Depuis Photos…</strong>.</figcaption>
+        <figcaption class="shot-caption">Fenêtre d’importation (<kbd>⌘G</kbd>) : cartes <code>DCIM</code>, dossiers, sélection (<kbd>⇧⌘G</kbd>) ou <strong>From Photos…</strong>. Cette fenêtre est pour l’instant en anglais.</figcaption>
       </figure>
 
       <h2>Méthode pas à pas</h2>
       <ol class="method-steps">
-        <li class="method-step"><div class="step-num pin-match">1</div><div class="step-body"><h4>Choisissez la source (carte, dossier ou Apple Photos)</h4><p>Insérez une carte contenant un dossier <code>DCIM</code> : Bookend ouvre automatiquement la fenêtre d’importation (configurable dans <strong>Réglages › Planche-contact</strong>). Pour importer des originaux non retouchés depuis Apple Photos, cliquez sur <strong>Depuis Photos…</strong> et sélectionnez la sélection en cours ou un album.</p></div></li>
-        <li class="method-step"><div class="step-num pin-match">2</div><div class="step-body"><h4>Définissez vos destinations, jetons et modèle de métadonnées</h4><p>Choisissez une destination principale et, en option, un disque de sauvegarde. Les deux copies sont vérifiées par empreinte <strong>SHA-256</strong> avant d’être inscrites dans le registre (pour éviter tout doublon) et conservent la date d’origine du fichier. Attachez un modèle IPTC (<kbd>⌘I</kbd>) pour remplir auteur, copyright et mots-clés dès l’arrivée.</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">1</div><div class="step-body"><h4>Choisissez la source (carte, dossier ou Apple Photos)</h4><p>Insérez une carte contenant un dossier <code>DCIM</code> : Bookend ouvre automatiquement la fenêtre d’importation (réglable dans <strong>Réglages › Planche-contact › À l’insertion d’une carte</strong>). Pour importer des originaux non retouchés depuis Apple Photos, cliquez sur <strong>From Photos…</strong> et sélectionnez la sélection en cours ou un album.</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">2</div><div class="step-body"><h4>Définissez vos destinations, jetons et modèle de métadonnées</h4><p>Choisissez une destination principale et, en option, un second disque (<strong>Secondary</strong>). Les deux copies sont vérifiées par empreinte <strong>SHA-256</strong> avant d’être inscrites dans le registre (pour éviter tout doublon) et conservent la date d’origine du fichier. Attachez un modèle IPTC (<kbd>⌘I</kbd>) pour remplir auteur, copyright et mots-clés dès l’arrivée. Pour réutiliser ces réglages, choisissez <strong>Save new preset</strong> dans le menu <strong>Presets</strong>.</p></div></li>
         <li class="method-step"><div class="step-num pin-match">3</div><div class="step-body"><h4>Lancez — l’importation continue en arrière-plan</h4><p>La fenêtre se ferme dès le démarrage et vous pouvez continuer à parcourir vos photos. La barre d’état affiche la progression avec un bouton <strong>Arrêter</strong> qui s’interrompt proprement entre deux fichiers. À la fin, les dossiers reçus s’ouvrent en planches-contacts et l’opération est consignée dans l’<strong>Historique</strong> (<kbd>⌘Y</kbd>).</p></div></li>
       </ol>
 

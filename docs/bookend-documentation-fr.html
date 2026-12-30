@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bookend Photo — Documentation complète (v2026.12.28)</title>
+<title>Bookend Photo — Documentation complète (v2026.12.30)</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -227,7 +227,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">v2026.12.28 · Référence</div>
+          <div class="brand-sub">v2026.12.30 · Référence</div>
         </div>
       </a>
       <a class="lang-btn" href="bookend-documentation.html" title="Switch to English">EN</a>
@@ -272,7 +272,7 @@
 
       <header class="hero" id="overview">
         <div class="hero-badges">
-          <span class="badge badge-blue">Version 2026.12.28</span>
+          <span class="badge badge-blue">Version 2026.12.30</span>
           <span class="badge badge-purple">Tauri 2 · Rust + TypeScript</span>
           <span class="badge badge-green">Autonome · Aucune installation externe</span>
           <span class="badge badge-cyan">Interface Anglais &amp; Français</span>
@@ -283,17 +283,17 @@
         </p>
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-val">10</div><div class="stat-lbl">Fenêtres dédiées</div></div>
-          <div class="stat-card"><div class="stat-val">~76k lignes</div><div class="stat-lbl">85 Rust · 131 TS · CSS</div></div>
+          <div class="stat-card"><div class="stat-val">~78k lignes</div><div class="stat-lbl">87 Rust · 133 TS · CSS</div></div>
           <div class="stat-card"><div class="stat-val">14 onglets</div><div class="stat-lbl">Réglages complets</div></div>
           <div class="stat-card"><div class="stat-val">6 plugins</div><div class="stat-lbl">Inclus prêts à l’emploi</div></div>
-          <div class="stat-card"><div class="stat-val">180+</div><div class="stat-lbl">Commandes IPC Tauri</div></div>
+          <div class="stat-card"><div class="stat-val">220+</div><div class="stat-lbl">Commandes IPC Tauri</div></div>
         </div>
       </header>
 
       <section data-section="overview">
         <h2><span class="sec-num">01</span>Présentation &amp; Outils intégrés</h2>
         <p>
-          <strong>Bookend Photo</strong> laisse vos fichiers exactement dans vos dossiers sur disque et ne modifie jamais les fichiers RAW (les métadonnées vont dans les sidecars XMP ; seule la fonction explicite et réversible de modification de date patch le RAW en place avec vérification SHA-256). Lorsque vous retouchez un RAW dans un éditeur externe, le bitmap qui revient (TIFF, JXL…) est détecté automatiquement, étiqueté, placé dans <strong>À exporter</strong>, puis exporté ou publié depuis Bookend.
+          <strong>Bookend Photo</strong> laisse vos fichiers exactement dans vos dossiers sur disque et ne modifie jamais les fichiers RAW (les métadonnées vont dans les sidecars XMP ; les seules exceptions sont les <strong>DNG</strong>, dont les métadonnées résident dans le fichier via <code>exiftool</code> là où DxO PhotoLab et Lightroom les lisent, et la fonction explicite et réversible de modification de date qui patch les RAW supportés en place avec vérification SHA-256). Lorsque vous retouchez un RAW dans un éditeur externe, le bitmap qui revient (TIFF, JXL…) est détecté automatiquement, étiqueté, placé dans <strong>À exporter</strong>, puis exporté ou publié depuis Bookend.
         </p>
 
         <div class="grid-2">
@@ -310,7 +310,7 @@
           <div class="card">
             <h4>Plateforme, Sécurité &amp; Stack</h4>
             <ul>
-              <li><strong>Système :</strong> macOS (binaires Apple Silicon ; s’appuie sur <code>diskutil</code>, <code>osascript</code>, <code>open</code>, <code>sips</code>, Apple Vision, Metal, Trousseau macOS et <code>/Volumes</code>).</li>
+              <li><strong>Système &amp; signature :</strong> macOS 11+ sur Apple Silicon (s’appuie sur <code>diskutil</code>, <code>osascript</code>, <code>open</code>, <code>sips</code>, Apple Vision, Metal, Trousseau macOS et <code>/Volumes</code>). Le paquet complet (<code>.app</code> et <code>cjxl</code>) est signé ad hoc (<code>signingIdentity: "-"</code>), afin qu’une copie téléchargée sur un autre Mac s’ouvre via <em>Confidentialité et sécurité</em> au lieu d’être signalée comme endommagée.</li>
               <li><strong>Backend :</strong> Rust (Edition 2024) + Tauri 2 (<code>rusqlite</code>, <code>candle</code> + Metal, <code>tract-onnx</code>, <code>objc2-vision</code>, <code>moxcms</code>, <code>jxl-oxide</code>, <code>rayon</code>, <code>kamadak-exif</code>, <code>notify</code>).</li>
               <li><strong>Frontend :</strong> TypeScript pur + Vite 8 (aucun framework UI ; grilles virtualisées ultra-réactives).</li>
               <li><strong>Clés dans le Trousseau :</strong> tous les jetons et clés API (Discord, Google Photos, Flickr, Pl@ntNet) sont stockés exclusivement dans le Trousseau macOS (service <code>« Bookend Photo »</code>), jamais dans des fichiers JSON ni dans <code>localStorage</code>.</li>
@@ -329,11 +329,11 @@
               <tr><td><code>dam</code> · <code>#dam</code></td><td><code>renderDamMode</code></td><td>Fenêtre principale : Navigateur, Favoris, Collections, Collections intelligentes, Publication, planches-contacts à onglets, Inspecteur, Recherche IA, Réglages.</td></tr>
               <tr><td><code>ingest</code> · <code>#ingest</code></td><td><code>renderIngestMode</code></td><td>Importation vérifiée SHA-256 (cartes, dossiers, sélection ou <strong>Apple Photos</strong>). Se ferme au lancement et tourne en arrière-plan avec Arrêter.</td></tr>
               <tr><td><code>cull</code> · <code>#cull</code></td><td><code>renderCullWindow</code></td><td>Tri plein écran et comparaison <strong>1, 2 ou 4 photos</strong>, zoom, AF, focus peaking, <strong>Vue brute</strong> (<code>R</code>), <strong>Canaux bruts écrêtés</strong> (<code>W</code>), rafales (<code>B</code>). Masquée à la fermeture.</td></tr>
-              <tr><td><code>export</code> · <code>#export</code></td><td><code>renderExportWindow</code></td><td>Exportation de bitmaps avec préréglages, recettes, redimensionnement, netteté, bordures/filigranes, profils ICC, Apple Photos et <strong>Publier vers…</strong></td></tr>
+              <tr><td><code>export</code> · <code>#export</code></td><td><code>renderExportWindow</code></td><td>Exportation de bitmaps avec préréglages, recettes, redimensionnement, netteté, bordures/filigranes, profils ICC, modèles <em>Titre, légende et mots-clés</em>, Apple Photos et <strong>Publier vers…</strong>. S’ouvre avec <kbd>⌘X</kbd> même sans sélection pour gérer les préréglages.</td></tr>
               <tr><td><code>export-styles</code></td><td><code>renderStylesWindow</code></td><td>Éditeur visuel de bordures (filets + marges) et filigranes texte/logo avec aperçu en direct.</td></tr>
               <tr><td><code>metadata-template</code></td><td><code>renderTemplateWindow</code></td><td>Création et application de modèles IPTC + mots-clés réutilisables (<kbd>⌘I</kbd>).</td></tr>
               <tr><td><code>collection</code></td><td><code>renderCollectionWindow</code></td><td>Création/édition de collections, ensembles et règles de collections intelligentes.</td></tr>
-              <tr><td><code>faces</code> · <code>#faces</code></td><td><code>renderFacesWindow</code></td><td>Reconnaissance locale des visages, regroupements, filtres par mots-clés et « Ranger les mots-clés de personnes… ».</td></tr>
+              <tr><td><code>faces</code> · <code>#faces</code></td><td><code>renderFacesWindow</code></td><td>Reconnaissance locale des visages, regroupements, filtres par mots-clés et « Ranger les mots-clés des personnes… ».</td></tr>
               <tr><td><code>plugin-editor</code></td><td><code>renderPluginEditorWindow</code></td><td>Éditeur de plugins avec coloration syntaxique, validation en temps réel et aide cliquable bilingue.</td></tr>
               <tr><td><code>history</code> · <code>#history</code></td><td><code>renderHistoryWindow</code></td><td><strong>Fichiers › Historique (<kbd>⌘Y</kbd>)</strong> : journal chronologique par jour de toutes les actions sur vos fichiers avec recherche et Afficher dans le Finder.</td></tr>
             </tbody>
@@ -348,8 +348,8 @@
           <li><strong>Favoris, groupes virtuels &amp; exclusions :</strong> organisation virtuelle dans <code>favorites.json</code> sans rien déplacer sur disque, groupes virtuels, étiquettes de couleur sur les dossiers favoris, masquage/exclusion de sous-dossiers et « Remettre tous les dossiers comme sur le disque… ».</li>
           <li><strong>Filtres rayés &amp; filtre d’extension (<kbd>⌘L</kbd>) :</strong> filtrage par onglet (drapeau, étoiles, couleur, RAW/Bitmap, nom de fichier, <strong>extension</strong> comme <code>dng</code> ou <code>tif jpg</code>, et Recherche IA). Quand un filtre masque des photos, la barre affiche un fond teinté à rayures jaune pâle.</li>
           <li><strong>Barre d’état avec sidecars :</strong> affiche le nombre de photos et, sur une photo sélectionnée, son nom ainsi que ses fichiers annexes (<code>photo_sidecars</code>).</li>
-          <li><strong>Localiser dans les dossiers :</strong> depuis une collection, recherche ou file de publication, révèle le dossier réel de la photo dans Favoris/Navigateur et la sélectionne.</li>
-          <li><strong>Rafales (<kbd>B</kbd>) au centième de seconde &amp; même type de fichier :</strong> utilise la date EXIF précise (<code>SubSecTimeOriginal</code>) même dans les dossiers non indexés. L’option <strong>Même type de fichier pour les rafales</strong> (activée par défaut) empêche un DNG ou TIFF empilé de casser une rafale RAW.</li>
+          <li><strong>Situer dans les dossiers &amp; Copier/Coller des photos :</strong> depuis une collection, recherche ou file de publication, révèle le dossier réel de la photo dans Favoris/Navigateur et la sélectionne. Hors champ texte, <kbd>⌘C</kbd> copie les photos sélectionnées, <kbd>⌘V</kbd> colle des copies vérifiées et <kbd>⇧⌘V</kbd> les déplace (avec leurs sidecars) dans le dernier dossier cliqué ou celui de la planche active (ou les ajoute à la collection affichée). <kbd>⌘W</kbd> ferme la planche-contact active sans quitter l’application.</li>
+          <li><strong>Rafales (<kbd>B</kbd>) au centième de seconde &amp; même type de fichier :</strong> utilise la date EXIF précise (<code>SubSecTimeOriginal</code>) même dans les dossiers non indexés. L’option <strong>Même type de fichier dans une rafale</strong> (activée par défaut) empêche un DNG ou TIFF empilé de casser une rafale RAW.</li>
           <li><strong>Piles d’images « RAW + bitmap » (<kbd>V</kbd>) :</strong> affichage visuel regroupant un RAW et ses retouches (extensions configurées comme <code>_DxO, -Edit</code>) sous un cadre jaune pâle avec pastilles de format. <kbd>Maj</kbd>-clic étend la sélection sans ouvrir les piles ; <kbd>⌥</kbd>-clic ouvre une pile/rafale avec tous ses fichiers sélectionnés.</li>
           <li><strong>Éditeurs externes, « Ouvrir une copie dans » &amp; « Fichiers qui reviennent » :</strong>
             <ul>
@@ -394,7 +394,7 @@
           <div class="pipe-step"><b>4. Registre &amp; Planches</b>Conserve dates, applique modèle, ouvre les planches</div>
         </div>
         <ul>
-          <li><strong>Depuis Photos… (Apple Photos) :</strong> liste la sélection et les albums d’Apple Photos, exporte les originaux non modifiés dans un dossier tampon nettoyé automatiquement, puis les importe et les vérifie.</li>
+          <li><strong>From Photos… (Apple Photos ; la fenêtre d’importation est en anglais) :</strong> liste la sélection et les albums d’Apple Photos, exporte les originaux non modifiés dans un dossier tampon nettoyé automatiquement, puis les importe et les vérifie.</li>
           <li><strong>Jetons :</strong> <code>{year4}</code>, <code>{year2}</code>, <code>{month0}</code>, <code>{day0}</code>, <code>{hour24}</code>/<code>{hour}</code>, <code>{minute}</code>, <code>{second}</code>, <code>{filenamebase}</code>, <code>{filenamebase:N}</code>, <code>{model}</code>, <code>{job}</code>, <code>{seqn}</code>, <code>{iseq}</code>.</li>
         </ul>
       </section>
@@ -402,12 +402,12 @@
       <section id="metadata" data-section="metadata">
         <h2><span class="sec-num">06</span>Métadonnées, Sidecars, Mots-clés &amp; Opérations</h2>
         <ul>
-          <li><strong>Formats :</strong> 18 formats RAW (XMP sidecar uniquement ; DNG compte comme RAW) et 11 formats Bitmap (XMP intégré uniquement). Le panneau EXIF affiche aussi le nom du <strong>profil ICC</strong> de chaque bitmap.</li>
+          <li><strong>Formats &amp; métadonnées intégrées des DNG :</strong> 18 formats RAW (XMP sidecar uniquement pour les RAW non-DNG) et 11 formats Bitmap (XMP intégré uniquement). Le <strong>DNG</strong> reste traité comme un RAW pour les formats, rafales et piles d’images, mais ses étoiles, étiquette, drapeau, mots-clés, IPTC, zones de visage, rotation (<code>IFD0</code> + XMP <code>tiff:Orientation</code>) et dates sont lus et écrits <strong>dans le fichier</strong> via <code>exiftool</code> (comme un TIFF), là où DxO PhotoLab et Lightroom les lisent ; ses sidecars ne sont jamais lus, modifiés ni supprimés (le renommage et le déplacement les emportent tout de même). Les champs IPTC du panneau Infos s’agrandissent automatiquement jusqu’à 14 lignes, et le panneau EXIF affiche le nom du <strong>profil ICC</strong> de chaque bitmap.</li>
           <li><strong>Protection des looks Lightroom (<code>crs:Look</code>) :</strong> ignore les champs fictifs <code>dc:</code> intégrés dans les blocs <code>crs:Look</code> tout en préservant le bloc intact lors des sauvegardes.</li>
           <li><strong>Synchroniser la hiérarchie des mots-clés (<code>Fichiers › Synchroniser la hiérarchie des mots-clés…</code>) :</strong> aligne les photos indexées sur l’arborescence actuelle de votre liste de mots-clés sur chaque sidecar avec vérification.</li>
           <li><strong>Préréglages de renommage par lot :</strong> enregistrés dans <code>rename-presets.json</code> (plus « Comme à l’importation »), réutilisables directement dans les plugins.</li>
           <li><strong>TIFF en JPEG XL (<code>Réglages › Général</code>) :</strong> choix entre <strong>Sans perte</strong> (<code>-d 0</code>, vérification pixel par pixel via <code>jxl-oxide</code>) et <strong>Sans perte visible</strong> (distance <code>0,05–1</code>, préréglages <code>0,25</code> et <code>0,5</code>, ~10× plus léger en 16 bits, vérifié PSNR ≥ 40 dB dans le profil du TIFF), <strong>Effort</strong> <code>1–9</code> (défaut <code>7</code>) et option pour conserver ou mettre le TIFF à la corbeille.</li>
-          <li><strong>Rotation sans perte, Dates réversibles &amp; Corbeille :</strong> la mise à la corbeille déplace aussi les sidecars ; le décalage de date patch les RAW supportés en place avec restauration SHA-256 bit à bit ; le glisser-déposer copie (ou <kbd>Maj</kbd>-glisser déplace) avec vérification octet par octet.</li>
+          <li><strong>Rotation sans perte, Dates réversibles &amp; Corbeille :</strong> la rotation écrit dans l’EXIF des bitmaps, le sidecar des RAW et directement dans le fichier des DNG ; la mise à la corbeille déplace aussi les sidecars ; le décalage de date patch les RAW non-DNG supportés en place avec restauration SHA-256 bit à bit (les bitmaps et DNG passent par <code>exiftool</code> avec <code>XMP-bookend:OriginalDates</code> dans le fichier) ; le glisser-déposer (ou <kbd>⌘C</kbd>/<kbd>⌘V</kbd>) copie et <kbd>Maj</kbd>-glisser (ou <kbd>⇧⌘V</kbd>) déplace avec vérification octet par octet.</li>
         </ul>
       </section>
 
@@ -421,31 +421,35 @@
           <div class="pipe-step"><b>5. Filigrane</b>PNG Texte/Logo</div><span class="pipe-arrow">→</span>
           <div class="pipe-step"><b>6. Bordure</b>Filets+Marges</div><span class="pipe-arrow">→</span>
           <div class="pipe-step"><b>7. Encodage</b>JPG/TIF/PNG/HEIC/JXL</div><span class="pipe-arrow">→</span>
-          <div class="pipe-step"><b>8. Métadonnées</b>Tout/©/Rien + ajouts</div>
+          <div class="pipe-step"><b>8. Métadonnées</b>Tout/©/Rien + Mots</div>
         </div>
-        <p>Destinations : dossier choisi, dossier d’origine, <strong>Apple Photos</strong> (crée l’album si absent), ou <strong>Publier vers…</strong>. Panneau des préréglages redimensionnable, sections optionnelles (DPI et limite JPEG s’appliquent même à taille réelle), Recettes lançables en un clic depuis le menu photo.</p>
+        <ul>
+          <li><strong>Destinations :</strong> dossier choisi, dossier d’origine, <strong>Apple Photos</strong> (exporte dans les caches de l’app conservés 1 jour, ouvre Photos et attend sa photothèque avant d’importer, crée l’album si absent et vérifie le nombre de photos acceptées afin qu’un refus passe en échec avec <em>Réessayer</em>) ou <strong>Publier vers…</strong>.</li>
+          <li><strong>Titre, légende et mots-clés (<code>export/words.rs</code>) :</strong> chaque préréglage d’export dispose de trois champs cochables avec modèle (par défaut <code>{title}</code>, <code>{description}</code>, <code>{keywords}</code>) prenant en charge <code>{title}</code>, <code>{description}</code>, <code>{keywords}</code> et <code>{hashtags}</code> (30 <code>#tags</code> uniques au plus). Un champ décoché n’est ni écrit dans le fichier ni envoyé à la publication ; seuls les champs cochés qui diffèrent de la photo sont écrits dans les fichiers exportés. Les anciens champs « Ajouter à la description / aux mots-clés » migrent automatiquement.</li>
+          <li><strong>Préréglages &amp; Recettes :</strong> ouvrez Exporter à tout moment avec <kbd>⌘X</kbd> — même sans photo sélectionnée — pour créer ou modifier préréglages et Recettes. Panneau des préréglages redimensionnable, sections optionnelles (DPI et limite JPEG s’appliquent même à taille réelle), Recettes lançables en un clic depuis le menu photo.</li>
+        </ul>
       </section>
 
       <section id="publishing" data-section="publishing">
         <h2><span class="sec-num">08</span>Publication &amp; Planification</h2>
-        <p>Mettez vos bitmaps en file d’attente pour publication immédiate ou espacée tous les <em>N</em> jours depuis la section <strong>Publication</strong> de la barre latérale ou via un préréglage d’export « Publier vers… ».</p>
+        <p>Mettez vos bitmaps en file d’attente pour publication immédiate ou espacée tous les <em>N</em> jours en les glissant sur un service dans la section <strong>Publication</strong> de la barre latérale ou via un préréglage d’export « Publier vers… ». Les services ne portent plus de préréglage d’export ni de modèle de légende : les fichiers et les textes viennent du préréglage d’export et sont personnalisables à chaque publication dans la <strong>fenêtre de publication</strong>.</p>
         <div class="grid-2">
           <div class="card">
             <h4>Services pris en charge</h4>
             <ul>
-              <li><strong>Album Apple Photos :</strong> idéal pour Instagram (synchronisé sur iPhone avec la légende formatée écrite dans la description pour copier-coller).</li>
-              <li><strong>Discord :</strong> via votre bot personnel (jusqu’à 10 fichiers par message).</li>
-              <li><strong>Google Photos :</strong> OAuth Desktop (crée les albums annuels automatiquement).</li>
-              <li><strong>Flickr :</strong> OAuth 1.0a (envoi + ajout à l’album choisi).</li>
-              <li><strong>Mode manuel (sans clé API) :</strong> génère chaque photo le jour prévu dans <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code> avec notification macOS, Copier la légende, Afficher dans le Finder et Marquer publié.</li>
+              <li><strong>Album Apple Photos :</strong> sans compte ; écrit le titre, la légende et les mots-clés finaux dans le fichier exporté (<code>fixed_words</code>) puis importe dans un album synchronisé sur iPhone (ouvre Photos et attend sa photothèque d’abord) pour copier facilement la légende dans Instagram.</li>
+              <li><strong>Discord :</strong> via votre bot personnel (jusqu’à 10 fichiers par message, regroupés par salon). Activez <strong>Publier sous mon nom et ma photo</strong> dans <em>Réglages › Publication › Discord</em> : le bot crée un webhook avec votre nom et votre photo (256 px) dans chaque salon visible (requiert <em>Gérer les webhooks</em> ; URL stockées dans le Trousseau ; reconnues par le bot pour que plusieurs membres d’un même serveur gardent les leurs). Le menu des salons indique aussi pourquoi la liste n’a pas pu être chargée en cas d’erreur.</li>
+              <li><strong>Google Photos :</strong> OAuth Desktop (crée les albums annuels automatiquement ; utilise la légende comme description).</li>
+              <li><strong>Flickr :</strong> OAuth 1.0a ; envoie titre, légende en description, mots-clés en tags, album et <strong>groupes Flickr</strong> choisis (le refus d’un groupe n’annule pas la publication et est signalé en notification).</li>
+              <li><strong>Mode manuel (sans clé API) :</strong> génère chaque photo le jour prévu dans <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code> avec notification macOS et carte de rappel en barre d’état.</li>
             </ul>
           </div>
           <div class="card">
-            <h4>Légendes, Planification &amp; Trousseau</h4>
+            <h4>Fenêtre de publication, Boucle &amp; Rappels ambrés</h4>
             <ul>
-              <li><strong>Modèles de légende :</strong> <code>{title}</code>, <code>{description}</code>, <code>{hashtags}</code>, <code>{keywords}</code> — supprime les lignes vides, limite à 30 hashtags uniques et 2 200 caractères (limites Instagram).</li>
-              <li><strong>Boucle automatique :</strong> vérifie 20 s après le lancement puis toutes les 10 min (ou envoi immédiat via <strong>Publier maintenant</strong>). En cas de jours manqués, propose une fois par jour d’espacer dès aujourd’hui, tout envoyer ou reporter.</li>
-              <li><strong>Sécurité :</strong> clés dans le Trousseau macOS uniquement ; alerte systématique avant de mettre à la corbeille une photo encore en file de publication.</li>
+              <li><strong>Fenêtre de publication (<code>publishWords.ts</code>) :</strong> s’ouvre à <em>chaque</em> publication (export, recette ou glisser-déposer — un dépôt demande d’abord le préréglage d’export, avec le standard Bookend JPEG 2048 px sRGB en tête). Affiche le titre, la légende et les mots-clés cochés du préréglage déjà développés, modifiables pour cette publication (Discord et Google Photos reçoivent un unique champ Légende combinant les champs cochés ; <kbd>Entrée</kbd> ne publie jamais — seuls le bouton ou <kbd>⌘Entrée</kbd> publient). Les photos d’un même message Discord immédiat partagent un seul jeu de textes ; sinon, une carte par photo. En haut : choix du <strong>salon Discord</strong> ou de l’<strong>album et des groupes Flickr</strong>.</li>
+              <li><strong>Boucle automatique :</strong> vérifie 20 s après le lancement puis toutes les 10 min (ou envoi immédiat via <strong>Publier maintenant</strong>). Remettre une photo déjà en file conserve son jour ; en cas de jours manqués, propose une fois par jour d’espacer dès aujourd’hui, tout envoyer ou reporter.</li>
+              <li><strong>Rappels ambrés &amp; Trousseau :</strong> tant que des photos prêtes attendent d’être publiées à la main, la barre d’état passe à l’<strong>ambre</strong> et ouvre d’elle-même des cartes avec vignette et légende (<em>Copier la légende</em>, <em>Afficher dans le Finder</em>, lien du service, <em>Marquer publiée</em> qui supprime le fichier préparé, <em>Réessayer</em>). Clés et webhooks résident uniquement dans le Trousseau macOS ; alerte avant de jeter une photo en file.</li>
             </ul>
           </div>
         </div>
@@ -463,7 +467,7 @@
 
       <section id="faces" data-section="faces">
         <h2><span class="sec-num">11</span>Reconnaissance des visages</h2>
-        <p>100 % local : Apple Vision + <strong>SFace</strong> ONNX (39 Mo, vecteurs 128D + vignettes 160 px dans <code>faces.sqlite</code>). Quatre modes (<em>Trouver une personne</em>, <em>Photos sélectionnées</em>, <em>Groupes sans nom</em>, <em>Confirmés</em>), puces de filtre positives/rouges, écriture des mots-clés hiérarchiques et zones MWG (<code>mwg-rs:Regions</code>), file différée pour photos hors ligne et <strong>Ranger les mots-clés de personnes…</strong>.</p>
+        <p>100 % local : Apple Vision + <strong>SFace</strong> ONNX (39 Mo, vecteurs 128D + vignettes 160 px dans <code>faces.sqlite</code>). Quatre modes (<em>Chercher une personne</em>, <em>Photos choisies</em>, <em>Groupes sans nom</em>, <em>Confirmés</em>), puces de filtre positives/rouges, écriture des mots-clés hiérarchiques et zones MWG (<code>mwg-rs:Regions</code>), file différée pour photos hors ligne et <strong>Ranger les mots-clés des personnes…</strong>.</p>
       </section>
 
       <section id="plugins" data-section="plugins">
@@ -484,8 +488,9 @@
               <tbody>
                 <tr><td><kbd>⌘,</kbd> / <kbd>⌘Y</kbd></td><td>Réglages / Historique</td></tr>
                 <tr><td><kbd>⌘G</kbd> / <kbd>⇧⌘G</kbd></td><td>Importer… / Importer la sélection…</td></tr>
-                <tr><td><kbd>⌘I</kbd> / <kbd>⌘X</kbd></td><td>Modèle de métadonnées / Exporter bitmaps</td></tr>
-                <tr><td><kbd>⌘E</kbd> / <kbd>⌘L</kbd></td><td>Modifier dans l’éditeur principal / Filtres</td></tr>
+                <tr><td><kbd>⌘I</kbd> / <kbd>⌘X</kbd></td><td>Modèle de métadonnées / Exporter (toujours actif ; coupe le texte sélectionné dans un champ)</td></tr>
+                <tr><td><kbd>⌘C</kbd> / <kbd>⌘V</kbd> / <kbd>⇧⌘V</kbd></td><td>Copier photos / Coller des copies / Déplacer (avec sidecars)</td></tr>
+                <tr><td><kbd>⌘E</kbd> / <kbd>⌘L</kbd> / <kbd>⌘W</kbd></td><td>Modifier dans l’éditeur principal / Activer ou désactiver les filtres / Fermer la planche ou fenêtre</td></tr>
                 <tr><td><kbd>C</kbd> / <kbd>B</kbd> / <kbd>V</kbd></td><td>Ouvrir Tri / Rafales / Piles RAW + bitmap</td></tr>
                 <tr><td><kbd>0</kbd>–<kbd>5</kbd> / <kbd>⌃0</kbd>–<kbd>9</kbd></td><td>Étoiles / Étiquette couleur (ou dossier favori)</td></tr>
                 <tr><td><kbd>⌥↑</kbd> <kbd>⌥↓</kbd> <kbd>⌥←→</kbd></td><td>Retenir / Rejeter / Retirer le drapeau</td></tr>
@@ -516,7 +521,7 @@
           <strong>4. Éditeurs externes</strong> (applications, suffixe de <em>Ouvrir une copie dans</em>) ·
           <strong>5. IPTC/XMP</strong> · <strong>6. Mots-clés</strong> · <strong>7. Cache</strong> · <strong>8. Base de données</strong> ·
           <strong>9. Recherche IA</strong> · <strong>10. Identifier</strong> · <strong>11. Visages</strong> · <strong>12. Plugins</strong> ·
-          <strong>13. Publication</strong> (comptes Discord, Google Photos, Flickr) · <strong>14. Outils</strong> (versions embarquées d’<code>exiftool</code>, <code>cjxl</code>, <code>LibRaw</code>, <code>jxl-oxide</code>).
+          <strong>13. Publication</strong> (comptes Discord dont <em>Publier sous mon nom et ma photo</em>, Google Photos, Flickr) · <strong>14. Outils</strong> (versions embarquées d’<code>exiftool</code>, <code>cjxl</code>, <code>LibRaw</code>, <code>jxl-oxide</code>).
         </p>
       </section>
 
@@ -527,7 +532,7 @@
           Production : <code>com.bookend.photo</code> (<code>~/Library/Application Support/com.bookend.photo/</code>, base <code>~/Pictures/Bookend</code>, publication manuelle <code>~/Pictures/Bookend Publish/</code>). Développement (<code>tauri dev</code>) : <code>com.bookend.photo.dev</code> et <code>~/Pictures/Bookend Dev</code>.
         </div>
         <p>
-          La base principale <code>bookend.sqlite</code> est en <strong>schéma v5</strong> (ajout de <code>publish_items</code> + moteur de mise à jour des données <code>library/updates.rs</code> pour les dates au centième de seconde), accompagnée de <code>thumbnails.sqlite</code>, <code>ai.sqlite</code>, <code>faces.sqlite</code>, <code>previews/</code> et <code>backups/</code> (6 sauvegardes max). Dans Application Support : <code>bookend-ledger.sqlite</code>, <code>history.sqlite</code>, <code>rename-presets.json</code>, <code>publish-destinations.json</code>, <code>publish-accounts.json</code> (noms seuls ; clés dans le Trousseau). Plus de 180 commandes Tauri IPC enregistrées dans <code>src-tauri/src/lib.rs</code>.
+          La base principale <code>bookend.sqlite</code> est en <strong>schéma v5</strong> (ajout de <code>publish_items</code> + moteur de mise à jour des données <code>library/updates.rs</code> pour les dates au centième de seconde), accompagnée de <code>thumbnails.sqlite</code>, <code>ai.sqlite</code>, <code>faces.sqlite</code>, <code>previews/</code> et <code>backups/</code> (6 sauvegardes max). Dans Application Support : <code>bookend-ledger.sqlite</code>, <code>history.sqlite</code>, <code>rename-presets.json</code>, <code>publish-destinations.json</code>, <code>publish-accounts.json</code> (noms seuls ; clés et webhooks dans le Trousseau), <code>discord-avatar.png</code>. Plus de 220 commandes Tauri IPC enregistrées dans <code>src-tauri/src/lib.rs</code> (dont <code>export_words</code>, <code>publish_discord_identity</code> et <code>publish_flickr_groups</code>).
         </p>
       </section>
 
@@ -539,7 +544,8 @@
 npm run tauri dev                 # Vite port 1420 strict, données isolées com.bookend.photo.dev
 npx tsc                           # Vérification TypeScript
 cd src-tauri && cargo check       # Vérification Rust (compile LibRaw via cc)
-CI=true npm run tauri build       # Paquet .app/.dmg autonome (embarque exiftool, cjxl, LibRaw)</code></pre>
+CI=true npm run tauri build       # Paquet .app/.dmg autonome (embarque exiftool, cjxl, LibRaw ; signé ad hoc)
+npm run build:trial               # Version d’essai 60 jours (BOOKEND_EXPIRES = build + 59 j ; avertit les 7 derniers jours, jours restants dans À propos)</code></pre>
         </div>
         <div class="callout callout-warn">
           <strong>Points connus (notes du dépôt)</strong>
@@ -553,7 +559,7 @@ CI=true npm run tauri build       # Paquet .app/.dmg autonome (embarque exiftool
       </section>
 
       <footer class="doc-footer">
-        <span>Bookend Photo — Référence technique · v2026.12.28 (Français)</span>
+        <span>Bookend Photo — Référence technique · v2026.12.30 (Français)</span>
         <span><a href="bookend-documentation.html">English version</a> · <a href="how-to/fr/index.html">Guides pratiques illustrés</a></span>
       </footer>
     </div>

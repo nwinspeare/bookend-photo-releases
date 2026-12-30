@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bookend Photo — Comprehensive Documentation (v2026.12.28)</title>
+<title>Bookend Photo — Comprehensive Documentation (v2026.12.30)</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -315,7 +315,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">v2026.12.28 · Reference</div>
+          <div class="brand-sub">v2026.12.30 · Reference</div>
         </div>
       </a>
       <a class="lang-btn" href="bookend-documentation-fr.html" title="Passer en français">FR</a>
@@ -361,7 +361,7 @@
       <!-- HERO -->
       <header class="hero" id="overview">
         <div class="hero-badges">
-          <span class="badge badge-blue">Version 2026.12.28</span>
+          <span class="badge badge-blue">Version 2026.12.30</span>
           <span class="badge badge-purple">Tauri 2 · Rust + Vanilla TS</span>
           <span class="badge badge-green">Zero External Installs · Self-Contained</span>
           <span class="badge badge-cyan">English &amp; French UI</span>
@@ -372,10 +372,10 @@
         </p>
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-val">10</div><div class="stat-lbl">Dedicated App Windows</div></div>
-          <div class="stat-card"><div class="stat-val">~76k LOC</div><div class="stat-lbl">85 Rust · 131 TS · CSS</div></div>
+          <div class="stat-card"><div class="stat-val">~78k LOC</div><div class="stat-lbl">87 Rust · 133 TS · CSS</div></div>
           <div class="stat-card"><div class="stat-val">14 Tabs</div><div class="stat-lbl">Settings Configuration</div></div>
           <div class="stat-card"><div class="stat-val">6 Plugins</div><div class="stat-lbl">Shipped Ready to Load</div></div>
-          <div class="stat-card"><div class="stat-val">180+</div><div class="stat-lbl">Tauri IPC Commands</div></div>
+          <div class="stat-card"><div class="stat-val">220+</div><div class="stat-lbl">Tauri IPC Commands</div></div>
         </div>
       </header>
 
@@ -383,7 +383,7 @@
       <section data-section="overview">
         <h2><span class="sec-num">01</span>Overview &amp; Bundled Tools</h2>
         <p>
-          <strong>Bookend Photo</strong> keeps your files in plain folders on disk and treats RAW files as read-only originals (metadata lives in XMP sidecars; only explicit, SHA-256-verified Capture Date shifts patch RAWs in place). When you edit a RAW externally, the returned bitmap (TIFF, JXL, etc.) lands back beside the RAW, gets tagged and placed in <strong>To export</strong>, and is exported or published from Bookend.
+          <strong>Bookend Photo</strong> keeps your files in plain folders on disk and treats RAW files as read-only originals (metadata lives in XMP sidecars; the only exceptions are <strong>DNG</strong>, whose metadata lives inside the file via <code>exiftool</code> where DxO PhotoLab and Lightroom read it, and explicit SHA-256-verified Capture Date shifts on supported RAWs). When you edit a RAW externally, the returned bitmap (TIFF, JXL, etc.) lands back beside the RAW, gets tagged and placed in <strong>To export</strong>, and is exported or published from Bookend.
         </p>
 
         <div class="grid-2">
@@ -400,7 +400,7 @@
           <div class="card">
             <h4>Platform, Security &amp; Stack</h4>
             <ul>
-              <li><strong>Target OS:</strong> macOS (Apple Silicon bundled binaries; relies on <code>diskutil</code>, <code>osascript</code>, <code>open</code>, <code>sips</code>, Apple Vision, Metal GPU, macOS Keychain, and <code>/Volumes</code>).</li>
+              <li><strong>Target OS &amp; Signing:</strong> macOS 11+ on Apple Silicon (relies on <code>diskutil</code>, <code>osascript</code>, <code>open</code>, <code>sips</code>, Apple Vision, Metal GPU, macOS Keychain, and <code>/Volumes</code>). The whole bundle (<code>.app</code> and <code>cjxl</code>) is signed ad hoc (<code>signingIdentity: "-"</code>), so copies downloaded on another Mac can be opened from <em>Privacy &amp; Security</em> instead of reporting as damaged.</li>
               <li><strong>Backend:</strong> Rust (Edition 2024) on Tauri 2 (<code>rusqlite</code>, <code>candle</code> + Metal, <code>tract-onnx</code>, <code>objc2-vision</code>, <code>moxcms</code>, <code>jxl-oxide</code>, <code>rayon</code>, <code>kamadak-exif</code>, <code>notify</code>, <code>hmac</code>/<code>sha1</code>).</li>
               <li><strong>Frontend:</strong> Vanilla TypeScript + Vite 8 — zero UI framework; direct DOM + virtualized grids.</li>
               <li><strong>Secrets in Keychain:</strong> All API keys and tokens (Discord, Google Photos, Flickr, Pl@ntNet) live strictly in the macOS Keychain (service <code>"Bookend Photo"</code>), never in JSON files or <code>localStorage</code>.</li>
@@ -425,13 +425,13 @@
               <tr><td><code>dam</code> · <code>#dam</code></td><td><code>renderDamMode</code></td><td>1240×820 (900×600)</td><td>Main window opened at launch: Navigator, Favorites, Collections, Smart Collections, Publishing sidebar, contact-sheet tabs, Inspector, AI search, Settings modal.</td></tr>
               <tr><td><code>ingest</code> · <code>#ingest</code></td><td><code>renderIngestMode</code></td><td>1060×760 (780×520)</td><td>SHA-256 verified ingest from cards, folders, selections, or <strong>Apple Photos</strong>. Closes on Start and runs in the background with status-bar Stop.</td></tr>
               <tr><td><code>cull</code> · <code>#cull</code></td><td><code>renderCullWindow</code></td><td>1400×900 (900×560)</td><td>Full-size review &amp; 1/2/4-photo comparison, zoom, AF point, focus peaking, <strong>Raw view</strong> (<code>R</code>), <strong>Clipped raw channels</strong> (<code>W</code>), bursts (<code>B</code>). Hidden on close.</td></tr>
-              <tr><td><code>export</code> · <code>#export</code></td><td><code>renderExportWindow</code></td><td>1000×820 (820×520)</td><td>Bitmap export with presets, recipes, resizable preset list, resizing, sharpening, borders/watermarks, ICC profiles, Apple Photos, and <strong>Publish to…</strong></td></tr>
+              <tr><td><code>export</code> · <code>#export</code></td><td><code>renderExportWindow</code></td><td>1000×820 (820×520)</td><td>Bitmap export with presets, recipes, resizable preset list, resizing, sharpening, borders/watermarks, ICC profiles, <em>Title, caption and keywords</em> templates, Apple Photos, and <strong>Publish to…</strong>. Opens with <kbd>⌘X</kbd> even with no selection to manage presets.</td></tr>
               <tr><td><code>export-styles</code> · <code>#export-styles</code></td><td><code>renderStylesWindow</code></td><td>1180×760 (980×520)</td><td>Interactive editor for borders (multi-stroke + margins) and text/logo watermarks with live scaled preview.</td></tr>
               <tr><td><code>metadata-template</code></td><td><code>renderTemplateWindow</code></td><td>820×800 (640×480)</td><td>Create, update, and apply reusable IPTC + keyword templates.</td></tr>
-              <tr><td><code>collection</code> · <code>#collection</code></td><td><code>renderCollectionWindow</code></td><td>460×250 (760×480 smart)</td><td>Create/edit manual collections, smart collections (SQL rule builder), and collection sets.</td></tr>
+              <tr><td><code>collection</code> · <code>#collection</code></td><td><code>renderCollectionWindow</code></td><td>460×250, 760×480 with rules (380×230)</td><td>Create/edit manual collections, smart collections (SQL rule builder), and collection sets.</td></tr>
               <tr><td><code>faces</code> · <code>#faces</code></td><td><code>renderFacesWindow</code></td><td>1300×860 (900×560)</td><td>People management, face matching, unnamed clusters, keyword-chip filters, keyword-list sync, and Tidy people keywords.</td></tr>
               <tr><td><code>plugin-editor</code></td><td><code>renderPluginEditorWindow</code></td><td>1120×760 (780×480)</td><td>Syntax-highlighted editor with real-time validation and bilingual clickable command/variable reference.</td></tr>
-              <tr><td><code>history</code> · <code>#history</code></td><td><code>renderHistoryWindow</code></td><td>Files › History (<kbd>⌘Y</kbd>)</td><td>Chronological audit log of every file action Bookend performed, grouped by day with category chips, search, and Show in Finder per file.</td></tr>
+              <tr><td><code>history</code> · <code>#history</code></td><td><code>renderHistoryWindow</code></td><td>900×760 (600×400)</td><td>Chronological audit log of every file action Bookend performed, grouped by day with category chips, search, and Show in Finder per file.</td></tr>
             </tbody>
           </table>
         </div>
@@ -445,7 +445,7 @@
           <li><strong>Favorites, Virtual Groups &amp; Exclusions:</strong> Purely virtual organization in <code>favorites.json</code> with virtual Groups, folder colour tags (<code>folder-tags.json</code>), subfolder hiding/exclusions (<code>excluded</code> table), and "Put All Folders Back as on Disk…".</li>
           <li><strong>Contact Sheet Filters &amp; Extension Filter (<kbd>⌘L</kbd>):</strong> Per-tab filtering by pick flag, star rating, colour label, RAW/Bitmap, filename, <strong>extension</strong> (e.g. <code>dng</code> or <code>tif jpg</code> matching extension prefixes), and <strong>AI search</strong>. Active filters display a tinted <strong>pale-yellow striped bar</strong> (<code>is-filtering</code>) while leaving view options below unstriped.</li>
           <li><strong>Status Bar with Sidecars:</strong> Shows total photo count (plus offline count in collections) and, when a single photo is selected, its filename and attached sidecars (<code>photo_sidecars</code>).</li>
-          <li><strong>Locate in Folders:</strong> In any collection, search, or publish sheet, right-click a photo → <strong>Locate in Folders</strong> to expand Favorites (or Navigator), select the folder, open its sheet, and highlight the photo.</li>
+          <li><strong>Locate in Folders &amp; Copy/Paste Photos:</strong> In any collection, search, or publish sheet, right-click a photo → <strong>Locate in Folders</strong> to expand Favorites (or Navigator), select the folder, open its sheet, and highlight the photo. Outside text fields, <kbd>⌘C</kbd> copies selected photos, <kbd>⌘V</kbd> pastes verified copies, and <kbd>⇧⌘V</kbd> moves them (with sidecars) into the last clicked folder or active sheet's folder (or adds them to an active collection). <kbd>⌘W</kbd> closes the active contact sheet without quitting.</li>
           <li><strong>Bursts (<kbd>B</kbd>) — Sub-Second Capture Times &amp; Same File Type:</strong> Uses EXIF capture time to the hundredth/thousandth of a second (<code>SubSecTimeOriginal</code>) even in non-indexed folders (fast header read ~0.3 ms/photo), falling back to file mtime only when within 2s of EXIF capture time so later edits/exports never form false bursts. <strong>Same file type for bursts</strong> (<code>burstStacking.sameType</code>, on by default) keeps stacked DNGs/TIFFs from joining or splitting RAW bursts.</li>
           <li><strong>Image Stacks (<kbd>V</kbd>):</strong> Visual-only pairing of a RAW + bitmaps sharing its stem (stripping configured endings like <code>_DxO, -Edit</code>). Shows the newest bitmap with format pills and a pale-yellow ring. <kbd>Shift</kbd>-click extends ranges over closed stacks; <kbd>⌥</kbd>-click opens a closed stack/burst with all its files selected.</li>
           <li><strong>External Editors, "Open a Copy in" &amp; Automatic Returned Edits:</strong>
@@ -492,7 +492,7 @@
           <span class="pipe-arrow">→</span>
           <div class="pipe-step"><b>2. Background Run</b>Window closes; status bar shows progress + <strong>Stop</strong></div>
           <span class="pipe-arrow">→</span>
-          <div class="pipe-step"><b>3. Stream &amp; Verify</b>1 MB SHA-256 copy + read-back check (Primary &amp; Backup)</div>
+          <div class="pipe-step"><b>3. Stream &amp; Verify</b>1 MB SHA-256 copy + read-back check (Primary &amp; Secondary)</div>
           <span class="pipe-arrow">→</span>
           <div class="pipe-step"><b>4. Ledger &amp; Open</b>Preserves file dates, records SHA-256, applies template, opens sheets</div>
         </div>
@@ -507,8 +507,8 @@
       <section id="metadata" data-section="metadata">
         <h2><span class="sec-num">06</span>Metadata, Sidecars, Keywords &amp; File Operations</h2>
         <ul>
-          <li><strong>Formats:</strong> 18 RAW formats (<code>arw, cr2, cr3, nef, nrw, raf, dng, orf, rw2, pef, srw, sr2, srf, 3fr, fff, iiq, rwl, gpr</code> — XMP sidecar only; DNG counts as RAW) and 11 Bitmap formats (<code>jpg, jpeg, tif, tiff, png, webp, gif, jxl, heic, heif, avif</code> — embedded XMP only).</li>
-          <li><strong>14 IPTC Fields &amp; Colour Profile Display:</strong> <code>creator</code>, <code>jobTitle</code>, <code>email</code>, <code>website</code>, <code>title</code>, <code>headline</code>, <code>description</code>, <code>category</code>, <code>sublocation</code>, <code>city</code>, <code>state</code>, <code>country</code>, <code>copyright</code>, <code>usageTerms</code>. The EXIF box also displays each bitmap's real ICC colour profile name (<code>color_profile.rs</code>).</li>
+          <li><strong>Formats &amp; DNG Embedded Metadata:</strong> 18 RAW formats (<code>arw, cr2, cr3, nef, nrw, raf, dng, orf, rw2, pef, srw, sr2, srf, 3fr, fff, iiq, rwl, gpr</code>) and 11 Bitmap formats (<code>jpg, jpeg, tif, tiff, png, webp, gif, jxl, heic, heif, avif</code>). Non-DNG RAWs write strictly to XMP sidecars; bitmaps write embedded XMP only. <strong>DNG</strong> still counts as RAW for formats, bursts, and Image Stacks, but its stars, label, flag, keywords, IPTC, face regions, rotation (<code>IFD0</code> + XMP <code>tiff:Orientation</code>), and capture-date changes are read and written <strong>inside the file</strong> via <code>exiftool</code> (like a TIFF), where DxO PhotoLab and Lightroom read them; DNG sidecars are never read, changed, or deleted (though rename and move carry them along).</li>
+          <li><strong>14 IPTC Fields &amp; Colour Profile Display:</strong> <code>creator</code>, <code>jobTitle</code>, <code>email</code>, <code>website</code>, <code>title</code>, <code>headline</code>, <code>description</code>, <code>category</code>, <code>sublocation</code>, <code>city</code>, <code>state</code>, <code>country</code>, <code>copyright</code>, <code>usageTerms</code>. Info panel IPTC boxes auto-grow with their text up to 14 lines before scrolling. The EXIF box also displays each bitmap's real ICC colour profile name (<code>color_profile.rs</code>).</li>
           <li><strong>Lightroom <code>crs:Look</code> Protection:</strong> Ignores placeholder <code>dc:</code> fields inside <code>crs:Look</code> blocks (also copied into DxO TIFFs) while preserving the block intact on save.</li>
           <li><strong>Synchronise Keyword Hierarchy (<code>Files › Synchronise Keyword Hierarchy…</code>):</strong> Aligns indexed photos' keywords to your current Keyword List tree across every sidecar (<code>photo.xmp</code> and <code>photo.EXT.xmp</code>), verifying every file with <code>read_keyword_places</code> and preserving ambiguous/unlisted names.</li>
           <li><strong>Batch Rename Presets:</strong> Save, update, and delete named rename presets in <code>rename-presets.json</code> (plus "As in ingest"), also reusable directly inside plugins via <code>rename results with preset "Name"</code>.</li>
@@ -519,7 +519,7 @@
               <li><strong>Keep or Trash TIFF:</strong> Toggle <code>jxlTrashTiff</code> (on by default; off leaves both files side-by-side for comparison).</li>
             </ul>
           </li>
-          <li><strong>Lossless Rotation, Reversible Capture Dates &amp; Verified Copy/Move:</strong> Rotation updates orientation tags without re-encoding pixels (trashing a photo moves its sidecars too); Change Date &amp; Time patches supported RAWs in place with SHA-256-verified Restore; drag onto folders copies (or <kbd>Shift</kbd>-drag moves) byte-for-byte while preserving collections.</li>
+          <li><strong>Lossless Rotation, Reversible Capture Dates &amp; Verified Copy/Move:</strong> Rotation updates orientation tags without re-encoding pixels (EXIF on bitmaps, sidecar on RAWs, inside the file on DNG; trashing a photo moves its sidecars too); Change Date &amp; Time patches supported non-DNG RAWs in place with SHA-256-verified Restore (bitmaps and DNG go through <code>exiftool</code> with <code>XMP-bookend:OriginalDates</code> inside the file); drag onto folders (or <kbd>⌘C</kbd>/<kbd>⌘V</kbd>) copies and <kbd>Shift</kbd>-drag (or <kbd>⇧⌘V</kbd>) moves byte-for-byte while preserving collections.</li>
         </ul>
       </section>
 
@@ -534,11 +534,12 @@
           <div class="pipe-step"><b>5. Watermark</b>Text/Logo PNG</div><span class="pipe-arrow">→</span>
           <div class="pipe-step"><b>6. Border</b>Strokes+Margin</div><span class="pipe-arrow">→</span>
           <div class="pipe-step"><b>7. Encode</b>JPG/TIF/PNG/HEIC/JXL</div><span class="pipe-arrow">→</span>
-          <div class="pipe-step"><b>8. Metadata</b>All/©/None + extras</div>
+          <div class="pipe-step"><b>8. Metadata</b>All/©/None + Words</div>
         </div>
         <ul>
-          <li><strong>Destinations:</strong> Chosen folder (with token subfolders), Photo's source folder, <strong>Apple Photos</strong> (creates album if missing), or <strong>Publish to…</strong> (queues rendered exports into a configured Publishing service).</li>
-          <li><strong>Export Presets &amp; Recipes:</strong> Resizable preset sidebar (<code>sideResizer.ts</code>), inline creation card, optional toggleable Resize/Border/Watermark sections (DPI &amp; JPEG MB limit apply even at full size), export-only <em>Add to description</em> &amp; <em>Add to keywords</em>, and one-click Recipes in the photo menu.</li>
+          <li><strong>Destinations:</strong> Chosen folder (with token subfolders), Photo's source folder, <strong>Apple Photos</strong> (writes into the app's caches retained 1 day, opens Photos and waits for its library before importing, creates album if missing, and verifies accepted count so refused files fail cleanly with <em>Try again</em>), or <strong>Publish to…</strong> (queues rendered exports into a configured Publishing service).</li>
+          <li><strong>Title, Caption &amp; Keywords Templates (<code>export/words.rs</code>):</strong> Each export preset has a <strong>Title, caption and keywords</strong> section with three individually ticked fields and templates (defaults: <code>{title}</code>, <code>{description}</code>, <code>{keywords}</code>). Supported variables: <code>{title}</code>, <code>{description}</code>, <code>{keywords}</code> (last levels as words; full paths inside the Keywords field), and <code>{hashtags}</code> (last levels as <code>#tags</code>, deduplicated, max 30). Unticked fields are neither written to exported files nor sent when publishing; exported files only receive ticked fields that differ from the photo's own. Older presets' <em>Add to description</em> / <em>Add to keywords</em> migrate automatically.</li>
+          <li><strong>Export Presets &amp; Recipes:</strong> Open Export anytime with <kbd>⌘X</kbd>—even with no photo selected—to create or edit presets and Recipes. Includes resizable preset sidebar (<code>sideResizer.ts</code>), inline creation card, toggleable Resize/Border/Watermark sections (DPI &amp; JPEG MB limit apply even at full size), and one-click Recipes in the photo menu.</li>
         </ul>
       </section>
 
@@ -546,25 +547,25 @@
       <section id="publishing" data-section="publishing">
         <h2><span class="sec-num">08</span>Publishing &amp; Scheduling</h2>
         <p>
-          Queue edited bitmaps to publish immediately or on a spaced schedule (e.g. one photo every 2 days) directly from the sidebar's <strong>Publishing</strong> section or via an Export preset set to <em>Save in › Publish to…</em>.
+          Queue edited bitmaps to publish immediately or on a spaced schedule (e.g. one photo every 2 days) either by dragging photos onto a service in the sidebar's <strong>Publishing</strong> section or via an Export preset set to <em>Save in › Publish to…</em>. Services hold only the destination, schedule, and (for Flickr) groups—files and words come from the export preset and are reviewable per photo in the <strong>Publish Window</strong>.
         </p>
         <div class="grid-2">
           <div class="card">
             <h4>Supported Services &amp; Accounts</h4>
             <ul>
-              <li><strong>Apple Photos Album:</strong> Syncs straight to an iPhone/iPad album (ideal for Instagram, which has no personal posting API); writes the formatted caption into the photo's description for easy copy-paste.</li>
-              <li><strong>Discord Channel:</strong> Connects via your own Discord bot (posts up to 10 images per message with caption).</li>
-              <li><strong>Google Photos:</strong> Connects via Desktop OAuth client (auto-creates yearly albums).</li>
-              <li><strong>Flickr:</strong> Connects via OAuth 1.0a (uploads and adds to chosen album).</li>
-              <li><strong>Manual Mode (No API key needed):</strong> Renders each photo on its scheduled day into <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code> with a macOS notification, Copy Caption, Show in Finder, and Mark Posted (which cleans up the prepared file).</li>
+              <li><strong>Apple Photos Album:</strong> Needs no account; writes the final title/caption/keywords into the rendered file (<code>fixed_words</code>) and imports it into an iCloud-synced Photos album (opens Photos and waits for its library first) so the caption is ready on your iPhone to copy into Instagram.</li>
+              <li><strong>Discord Channel:</strong> Connects via your own Discord bot (posts up to 10 images per message, grouped by channel). Enable <strong>Post under my name and picture</strong> in <em>Settings › Publishing › Discord</em> so the bot creates webhooks with your name and 256 px avatar in every channel it can see (requires <em>Manage Webhooks</em>; stored in Keychain; identified per bot so multiple users on one server keep their own). Channel menus also explain why channels couldn't be listed if unavailable.</li>
+              <li><strong>Google Photos:</strong> Connects via Desktop OAuth client (auto-creates yearly albums; uses the edited caption as the photo description).</li>
+              <li><strong>Flickr:</strong> Connects via OAuth 1.0a; sends title, caption as description, keywords as tags, album, and chosen <strong>Flickr groups</strong> (a group refusal never undoes the post—Bookend notes it in the result and notification).</li>
+              <li><strong>Manual Mode (No API key needed):</strong> Renders each photo on its scheduled day into <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code> with a macOS notification and an automatic status-bar reminder card.</li>
             </ul>
           </div>
           <div class="card">
-            <h4>Captions, Queue Loop &amp; Safety</h4>
+            <h4>Publish Window, Queue Loop &amp; Visible Reminders</h4>
             <ul>
-              <li><strong>Caption Templates:</strong> Supports <code>{title}</code>, <code>{description}</code>, <code>{hashtags}</code>, and <code>{keywords}</code>. Drops empty lines and enforces Instagram limits (max 30 unique hashtags, 2,200 chars).</li>
-              <li><strong>Background Loop:</strong> Runs 20s after launch and every 10 minutes (or immediately via <strong>Publish Now</strong>). Offline photos wait patiently; missed days prompt once daily (space from today / all today / later).</li>
-              <li><strong>Keychain &amp; Trash Safety:</strong> Every token/secret is stored only in macOS Keychain (passed to <code>curl</code> on stdin). Trashing a photo still queued for publishing warns every time and names the services.</li>
+              <li><strong>Publish Window (<code>publishWords.ts</code>):</strong> Opens at <em>every</em> publish (Export, Recipe, or sidebar drop—drops first ask which export preset to use, listing Bookend's standard JPEG 2048 px sRGB first). Pre-fills each photo's ticked Title, Caption, and Keywords from the preset's templates, editable for that publish (Discord and Google Photos get a single combined Caption box built from the ticked fields; <kbd>Enter</kbd> never submits—only the button or <kbd>⌘Enter</kbd> publishes). Photos going into one Discord post share one set of words; separate posts get one card per photo. At the top, choose or override <strong>Discord's channel</strong> or <strong>Flickr's album &amp; groups</strong>.</li>
+              <li><strong>Background Loop:</strong> Runs 20s after launch and every 10 minutes (or immediately via <strong>Publish Now</strong>). Offline photos wait patiently; re-queuing a photo keeps its existing day; missed days prompt once daily (space from today / all today / later).</li>
+              <li><strong>Amber Reminder Cards &amp; Keychain Safety:</strong> While handed/manual photos wait to be posted, the DAM status bar glows <strong>amber</strong> and auto-opens thumbnail cards showing each photo's caption with <em>Copy caption</em>, <em>Show in Finder</em>, service link, <em>Mark posted</em> (deletes prepared manual files), and <em>Try again</em>. Every token/webhook URL lives only in macOS Keychain, and trashing a queued photo always warns.</li>
             </ul>
           </div>
         </div>
@@ -613,8 +614,9 @@
               <tbody>
                 <tr><td><kbd>⌘,</kbd> / <kbd>⌘Y</kbd></td><td>Open Settings / Open History window</td></tr>
                 <tr><td><kbd>⌘G</kbd> / <kbd>⇧⌘G</kbd></td><td>Ingest… / Ingest from Selection…</td></tr>
-                <tr><td><kbd>⌘I</kbd> / <kbd>⌘X</kbd></td><td>Metadata Template… / Export selected bitmaps</td></tr>
-                <tr><td><kbd>⌘E</kbd> / <kbd>⌘L</kbd></td><td>Edit in primary editor / Toggle Filter bar</td></tr>
+                <tr><td><kbd>⌘I</kbd> / <kbd>⌘X</kbd></td><td>Metadata Template… / Export (always enabled; cuts selected text in fields)</td></tr>
+                <tr><td><kbd>⌘C</kbd> / <kbd>⌘V</kbd> / <kbd>⇧⌘V</kbd></td><td>Copy photos / Paste copies / Move copied photos (with sidecars)</td></tr>
+                <tr><td><kbd>⌘E</kbd> / <kbd>⌘L</kbd> / <kbd>⌘W</kbd></td><td>Edit in primary editor / Switch the chosen filters on or off / Close active sheet or window</td></tr>
                 <tr><td><kbd>C</kbd> / <kbd>B</kbd> / <kbd>V</kbd></td><td>Open Cull window / Toggle Bursts / Toggle Image Stacks</td></tr>
                 <tr><td><kbd>⌘A</kbd> / <kbd>⇧⌘A</kbd> / <kbd>⌘⌫</kbd></td><td>Select all / Clear selection / Move to Trash</td></tr>
                 <tr><td><kbd>0</kbd>–<kbd>5</kbd> / <kbd>⌃0</kbd>–<kbd>9</kbd></td><td>Star rating / Colour label (or Favorite folder tag)</td></tr>
@@ -655,7 +657,7 @@
               <tr><td><strong>10. Identify</strong></td><td>Enable BioCLIP 2 (1.7 GB), European country prior, Pl@ntNet key (Keychain) &amp; toggle, metadata templates &amp; modes.</td></tr>
               <tr><td><strong>11. Faces</strong></td><td>Enable SFace (39 MB), people groups, keyword template, MWG face regions, skip-keywords.</td></tr>
               <tr><td><strong>12. Plugins</strong></td><td>Enable/load/edit/remove menu plugins (6 shipped).</td></tr>
-              <tr><td><strong>13. Publishing</strong></td><td>Connect Discord, Google Photos, and Flickr accounts (API via Keychain or Manual folder mode).</td></tr>
+              <tr><td><strong>13. Publishing</strong></td><td>Connect Discord (with optional <em>Post under my name and picture</em> webhooks), Google Photos, and Flickr accounts (API via Keychain or Manual folder mode).</td></tr>
               <tr><td><strong>14. Tools</strong></td><td>Inspect bundled <code>exiftool</code>, <code>cjxl</code>, <code>LibRaw</code>, <code>jxl-oxide</code> versions &amp; sources; check for newer <code>exiftool</code>.</td></tr>
             </tbody>
           </table>
@@ -670,12 +672,12 @@
           Release identifier: <code>com.bookend.photo</code> (<code>~/Library/Application Support/com.bookend.photo/</code>, DB <code>~/Pictures/Bookend</code>, Manual publish <code>~/Pictures/Bookend Publish/</code>). Development (<code>tauri dev</code>): <code>com.bookend.photo.dev</code>, <code>~/Pictures/Bookend Dev</code>, <code>~/Pictures/Bookend Dev Publish/</code>.
         </div>
         <ul>
-          <li><strong>App Data Files:</strong> <code>bookend-ledger.sqlite</code>, <code>history.sqlite</code>, <code>presets.json</code>, <code>rename-presets.json</code>, <code>metadata-templates.json</code>, <code>favorites.json</code>, <code>folder-tags.json</code>, <code>export-presets.json</code>, <code>export-styles.json</code>, <code>publish-destinations.json</code>, <code>publish-accounts.json</code> (names/modes only — secrets in Keychain), <code>watermarks/*.png</code>, <code>library.json</code>, <code>cache_config.json</code>, <code>models/</code>, <code>plugins/</code>, <code>thumbnails/</code>, <code>previews/</code>.</li>
+          <li><strong>App Data Files:</strong> <code>bookend-ledger.sqlite</code>, <code>history.sqlite</code>, <code>presets.json</code>, <code>rename-presets.json</code>, <code>metadata-templates.json</code>, <code>favorites.json</code>, <code>folder-tags.json</code>, <code>export-presets.json</code>, <code>export-styles.json</code>, <code>publish-destinations.json</code>, <code>publish-accounts.json</code> (names/modes only — secrets in Keychain), <code>discord-avatar.png</code>, <code>watermarks/*.png</code>, <code>library.json</code>, <code>cache_config.json</code>, <code>models/</code>, <code>plugins/</code>, <code>thumbnails/</code>, <code>previews/</code>.</li>
           <li><strong>Database Folder:</strong> <code>bookend.sqlite</code> (<strong>Schema v5</strong>: adds <code>publish_items</code> table + <code>library/updates.rs</code> data migration engine for sub-second capture times), <code>thumbnails.sqlite</code>, <code>ai.sqlite</code>, <code>faces.sqlite</code>, <code>previews/</code>, <code>backups/</code> (max 6 retained).</li>
         </ul>
 
         <details>
-          <summary>Registered Rust IPC Commands (180+ commands by module)</summary>
+          <summary>Registered Rust IPC Commands (220+ commands by module)</summary>
           <div class="details-body">
             <div class="table-wrap">
               <table>
@@ -683,7 +685,7 @@
                 <tbody>
                   <tr><td><strong>Tools, History &amp; Raw</strong></td><td><code>tools_list</code>, <code>tools_latest_exiftool</code>, <code>get_raw_clipping</code>, <code>history_list</code>, <code>history_record</code>, <code>history_clear</code></td></tr>
                   <tr><td><strong>Ingest &amp; Apple Photos</strong></td><td><code>scan_source_folder</code>, <code>scan_ingest_files</code>, <code>run_ingest</code>, <code>ingest_stop</code>, <code>ingest_running</code>, <code>close_ingest_window</code>, <code>photos_sources</code>, <code>photos_export</code>, <code>photos_export_clear</code>, <code>load_ingest_presets</code>, <code>save_ingest_presets</code></td></tr>
-                  <tr><td><strong>Publishing</strong></td><td><code>publish_accounts</code>, <code>publish_discord_connect</code>, <code>publish_discord_channels</code>, <code>publish_google_connect</code>, <code>publish_flickr_connect</code>, <code>publish_check_account</code>, <code>publish_set_manual</code>, <code>publish_disconnect</code>, <code>publish_google_albums</code>, <code>publish_google_make_album</code>, <code>publish_flickr_albums</code>, <code>publish_photos_albums</code>, <code>publish_open_album</code>, <code>publish_destinations</code>, <code>save_publish_destination</code>, <code>remove_publish_destination</code>, <code>publish_queue_to</code>, <code>publish_now</code>, <code>publish_overdue</code>, <code>publish_catch_up</code>, <code>publish_open</code>, <code>publish_upcoming</code>, <code>publish_waiting_among</code>, <code>publish_mark_posted</code>, <code>publish_retry</code></td></tr>
+                  <tr><td><strong>Publishing</strong></td><td><code>publish_accounts</code>, <code>publish_discord_connect</code>, <code>publish_discord_identity</code>, <code>publish_discord_channels</code>, <code>publish_google_connect</code>, <code>publish_flickr_connect</code>, <code>publish_check_account</code>, <code>publish_set_manual</code>, <code>publish_disconnect</code>, <code>publish_google_albums</code>, <code>publish_google_make_album</code>, <code>publish_flickr_albums</code>, <code>publish_flickr_groups</code>, <code>publish_photos_albums</code>, <code>publish_open_album</code>, <code>publish_destinations</code>, <code>save_publish_destination</code>, <code>remove_publish_destination</code>, <code>publish_queue_to</code>, <code>publish_now</code>, <code>publish_overdue</code>, <code>publish_catch_up</code>, <code>publish_open</code>, <code>publish_upcoming</code>, <code>publish_waiting_among</code>, <code>publish_mark_posted</code>, <code>publish_retry</code>, <code>export_words</code></td></tr>
                   <tr><td><strong>Rename, Dates, Edits, JXL</strong></td><td><code>rename_photo</code>, <code>plan_batch_rename</code>, <code>batch_rename</code>, <code>load_rename_presets</code>, <code>save_rename_presets</code>, <code>photo_sidecars</code>, <code>change_capture_dates</code>, <code>restore_capture_dates</code>, <code>read_capture_dates</code>, <code>capture_times</code>, <code>copy_for_edit</code>, <code>set_returned_formats</code>, <code>dam_ctx_cancel_all_bitmap_watches</code>, <code>convert_to_jxl</code>, <code>rotate_photos</code>, <code>plan_transfer</code>, <code>transfer_photos</code></td></tr>
                   <tr><td><strong>Library, AI, Species, Faces, Plugins, Export</strong></td><td>All library, collection, smart-rule, preview, backup, <code>library_update_status</code>, <code>photos_with_keywords</code>, AI search, Species (plus <code>plantnet_key_saved</code>, <code>set_plantnet_key</code>), Faces, Plugin, Export, Navigator, Thumbnail, and App Menu commands registered in <code>src-tauri/src/lib.rs</code>.</td></tr>
                 </tbody>
@@ -702,7 +704,8 @@
 npm run tauri dev                 # Vite on strict port 1420, isolated com.bookend.photo.dev data
 npx tsc                           # Frontend type-check (packaging halts on any error)
 cd src-tauri && cargo check       # Rust check (compiles LibRaw via cc once, then cached)
-CI=true npm run tauri build       # Production .app/.dmg (bundles exiftool, cjxl, LibRaw, plugins, species)</code></pre>
+CI=true npm run tauri build       # Production .app/.dmg (bundles exiftool, cjxl, LibRaw, plugins, species; ad-hoc signed)
+npm run build:trial               # 60-day test build (BOOKEND_EXPIRES = build + 59 days; warns last 7 days, days left in About)</code></pre>
         </div>
         <div class="callout callout-warn">
           <strong>Known Caveats (from codebase notes)</strong>
@@ -716,7 +719,7 @@ CI=true npm run tauri build       # Production .app/.dmg (bundles exiftool, cjxl
       </section>
 
       <footer class="doc-footer">
-        <span>Bookend Photo Technical Reference · v2026.12.28 (English)</span>
+        <span>Bookend Photo Technical Reference · v2026.12.30 (English)</span>
         <span><a href="bookend-documentation-fr.html">Version française</a> · <a href="how-to/index.html">Visual How-To Guides</a></span>
       </footer>
     </div>

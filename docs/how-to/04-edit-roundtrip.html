@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">How-To Guides · v2026.12.28</div>
+          <div class="brand-sub">How-To Guides · v2026.12.30</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
@@ -131,7 +131,7 @@
                   <div class="be-ctx-item"><span>Open a Copy in ▸</span></div>
                   <div class="be-ctx-item"><span>Plugins ▸</span></div>
                   <div class="be-ctx-sep"></div>
-                  <div class="be-ctx-item hi"><span>Convert TIFF to JXL</span></div>
+                  <div class="be-ctx-item hi"><span>Change to JXL</span></div>
                   <div class="be-ctx-item"><span>Export ▸</span></div>
                   <div class="be-ctx-item"><span>Rotate ▸</span></div>
                 </div>
@@ -143,7 +143,7 @@
           <span class="pin-inline">1</span>Send selection via <strong>Edit in ▸</strong> (<kbd>⌘E</kbd>) ·
           <span class="pin-inline">2</span>Returned bitmap is auto-detected &amp; tagged ·
           <span class="pin-inline">3</span>Waits in <strong>To export</strong> ·
-          <span class="pin-inline">4</span><strong>Open a Copy in ▸</strong> for non-destructive bitmap retouching, or <strong>Convert TIFF to JXL</strong>.
+          <span class="pin-inline">4</span><strong>Open a Copy in ▸</strong> for non-destructive bitmap retouching, or <strong>Change to JXL</strong>.
         </figcaption>
       </figure>
 
@@ -174,7 +174,7 @@
           <div class="step-num pin-match">4</div>
           <div class="step-body">
             <h4>Shrink bulky 16-bit TIFFs to JXL (Lossless or Visually Lossless)</h4>
-            <p>Right-click one or more TIFFs → <strong>Convert TIFF to JXL</strong>. Configure your preferred mode in <strong>Settings › General › TIFF to JPEG XL</strong>:</p>
+            <p>Right-click one or more TIFFs → <strong>Change to JXL</strong>. Configure your preferred mode in <strong>Settings › General › TIFF to JPEG XL</strong>:</p>
             <ul>
               <li><strong>Lossless (<code>-d 0</code>):</strong> Mathematically bit-for-bit identical; decoded and verified pixel-for-pixel via compiled-in <code>jxl-oxide</code>.</li>
               <li><strong>Visually Lossless (<code>-d 0.25</code> fine or <code>0.5</code> smaller, range <code>0.05–1</code>):</strong> Roughly <strong>10× smaller</strong> than lossless on noisy 16-bit TIFFs while imperceptible to the eye; verified for exact dimensions, channels, and PSNR ≥ 40 dB in the TIFF's own ICC profile.</li>

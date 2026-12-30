@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">Guides pratiques · v2026.12.28</div>
+          <div class="brand-sub">Guides pratiques · v2026.12.30</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Thème clair / sombre">◐</button>
@@ -43,9 +43,9 @@
         <div class="app-shot">
           <div class="shot-titlebar">
             <div class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-            <div class="shot-title">Bookend Photo — Exportation &amp; Publication</div>
+            <div class="shot-title">Bookend Photo — Fenêtre de publication &amp; Rappel ambré</div>
           </div>
-          <div style="display:grid; grid-template-columns:220px 1fr; min-height:265px;">
+          <div style="display:grid; grid-template-columns:215px 1fr; min-height:275px;">
             <div class="be-side-left" style="padding:10px; position:relative;">
               <span class="pin" style="top:8px; right:8px;">2</span>
               <div class="be-sec-lbl"><span>Publication</span><span style="color:#60a5fa;">+</span></div>
@@ -53,38 +53,52 @@
               <div class="be-tree-row"><span>💬</span> <span>Discord Faune</span> <span class="cnt">2</span></div>
               <div class="be-tree-row"><span>☁️</span> <span>Google Photos</span> <span class="cnt">6</span></div>
               <div class="be-tree-row"><span>📷</span> <span>Flickr Portfolio</span> <span class="cnt">1</span></div>
-              <div class="be-muted" style="margin-top:auto; font-size:10px;">Glissez vos bitmaps sur un service pour les programmer !</div>
+              <div class="be-muted" style="margin-top:auto; font-size:10px;">Glissez vos photos → choisissez le préréglage → ajustez les textes !</div>
             </div>
             <div style="padding:12px 14px; display:flex; flex-direction:column; gap:10px; position:relative;">
               <span class="pin" style="top:10px; right:12px;">3</span>
               <div class="be-panel">
-                <div style="font-weight:700; margin-bottom:6px;">Service : Instagram (Album Apple Photos) · Tous les 2 jours</div>
-                <div class="be-muted" style="margin-bottom:4px;">Modèle de légende (max 30 hashtags · 2 200 car.)</div>
-                <div class="be-input" style="font-family:ui-monospace,monospace; font-size:11px;">{title}<br>{description}<br>{hashtags} #alpes</div>
-                <div class="be-muted" style="margin-top:6px; color:#86b98a;">Écrit dans la description Apple Photos pour copier-coller facilement sur iPhone !</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+                  <strong>Publier sur Flickr Portfolio (ou Discord)</strong>
+                  <span class="be-input" style="font-size:10.5px; padding:2px 7px;">Album / Salon ▾ · ☑ Groupes</span>
+                </div>
+                <div style="display:grid; grid-template-columns:52px 1fr; gap:8px; align-items:start;">
+                  <img src="../images/alpine-sunset.jpg" alt="Aperçu photo" style="width:52px; height:52px; object-fit:cover; border-radius:5px; border:1px solid rgba(255,255,255,0.16);">
+                  <div style="display:flex; flex-direction:column; gap:4px;">
+                    <div class="be-input" style="font-size:11px;"><strong>Titre :</strong> Dernières lumières sur la crête</div>
+                    <div class="be-input" style="font-size:11px;"><strong>Légende :</strong> Heure dorée au-dessus de la vallée. #alpes #paysage</div>
+                  </div>
+                </div>
+                <div class="be-muted" style="margin-top:5px; font-size:10.5px; color:#86b98a;">Pré-rempli par les modèles du préréglage — modifiable pour cette publication (<kbd>⌘Entrée</kbd> valide).</div>
               </div>
-              <div class="be-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                <span><strong>Barre d’état :</strong> 1 photo prête pour Instagram aujourd’hui</span>
+              <div class="be-panel" style="border-color:rgba(245,158,11,0.55); background:rgba(245,158,11,0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <img src="../images/alpine-sunset.jpg" alt="Vignette prête" style="width:34px; height:34px; object-fit:cover; border-radius:4px;">
+                  <div>
+                    <div style="color:#fde68a; font-weight:700; font-size:11.5px;">● Prête à publier (Instagram · Apple Photos)</div>
+                    <div class="be-muted" style="font-size:10.5px;">Heure dorée au-dessus de la vallée. #alpes…</div>
+                  </div>
+                </div>
                 <div style="display:flex; gap:5px;">
                   <span class="be-btn">Copier la légende</span>
                   <span class="be-btn">Finder</span>
-                  <span class="be-btn be-btn-primary">Marquer publié</span>
+                  <span class="be-btn be-btn-primary">Marquer publiée</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
         <figcaption class="shot-caption">
-          <span class="pin-inline">2</span>Services de <strong>Publication</strong> dans la barre latérale (API sécurisée par le Trousseau ou dossier manuel) ·
-          <span class="pin-inline">3</span>Légendes Instagram, rythme espacé et rappels en barre d’état.
+          <span class="pin-inline">2</span>Services de <strong>Publication</strong> dans la barre latérale (API &amp; webhooks Discord protégés par le Trousseau, ou dossier manuel) ·
+          <span class="pin-inline">3</span>La <strong>fenêtre de publication</strong> permet d’ajuster les textes, le salon Discord ou l’album/groupes Flickr à chaque envoi — et les photos prêtes s’ouvrent en <strong>cartes de rappel ambrées</strong> dans la barre d’état.
         </figcaption>
       </figure>
 
       <h2>Méthode pas à pas</h2>
       <ol class="method-steps">
-        <li class="method-step"><div class="step-num">1</div><div class="step-body"><h4>Exportez avec Préréglages, Bordures, Filigranes &amp; Recettes (<kbd>⌘X</kbd>)</h4><p>Sélectionnez vos bitmaps dans <strong>À exporter</strong> et appuyez sur <kbd>⌘X</kbd>. Choisissez le format (JPEG, TIFF, PNG, HEIC, JXL), la limite en Mo ou la taille, la netteté Écran/Impression, le profil ICC, une bordure/filigrane (bouton <strong>Modifier…</strong>) et des ajouts de description/mots-clés réservés à l’export. Groupez vos préréglages en <strong>Recette</strong> pour les lancer en un clic depuis le menu contextuel. Les photos exportées quittent automatiquement <strong>À exporter</strong>.</p></div></li>
-        <li class="method-step"><div class="step-num pin-match">2</div><div class="step-body"><h4>Connectez vos comptes de Publication (API ou Manuel)</h4><p>Dans <strong>Réglages › Publication</strong>, configurez <strong>Discord</strong> (votre bot), <strong>Google Photos</strong> (OAuth Desktop, albums annuels automatiques) ou <strong>Flickr</strong> (OAuth 1.0a). Toutes les clés sont stockées uniquement dans le <strong>Trousseau macOS</strong>. Sans clé API, le <strong>mode manuel</strong> exporte chaque photo le jour J dans <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code>. Apple Photos ne nécessite aucun compte.</p></div></li>
-        <li class="method-step"><div class="step-num pin-match">3</div><div class="step-body"><h4>Programmez vos publications</h4><p>Cliquez sur <strong>+</strong> à côté de <strong>Publication</strong> dans la barre latérale (fréquence immédiate ou tous les <em>N</em> jours), puis glissez vos bitmaps dessus (ou choisissez <em>Enregistrer dans › Publier vers…</em> dans un préréglage d’export). Clic droit → <strong>Publier maintenant</strong> force l’envoi immédiat.</p></div></li>
+        <li class="method-step"><div class="step-num">1</div><div class="step-body"><h4>Exportez avec Préréglages, Styles, Recettes &amp; « Titre, légende et mots-clés » (<kbd>⌘X</kbd>)</h4><p>Sélectionnez vos bitmaps dans <strong>À exporter</strong> et appuyez sur <kbd>⌘X</kbd> — ou ouvrez Exporter sans sélection juste pour créer et régler vos préréglages. Dans <strong>Titre, légende et mots-clés</strong>, cochez les champs souhaités et composez vos modèles avec <code>{title}</code>, <code>{description}</code>, <code>{keywords}</code> et <code>{hashtags}</code> (30 <code>#tags</code> uniques au plus) ; un champ décoché n’est ni écrit ni envoyé. Créez vos bordures/filigranes via <strong>Modifier…</strong> et groupez vos préréglages en <strong>Recette</strong>. Les photos exportées quittent automatiquement <strong>À exporter</strong>.</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">2</div><div class="step-body"><h4>Connectez vos comptes de Publication (API, identité Discord ou Manuel)</h4><p>Dans <strong>Réglages › Publication</strong>, configurez <strong>Discord</strong> (votre bot — activez en option <strong>Publier sous mon nom et ma photo</strong> pour que le bot crée des webhooks à votre nom et avatar dans chaque salon visible), <strong>Google Photos</strong> (OAuth Desktop, albums annuels automatiques) ou <strong>Flickr</strong> (OAuth 1.0a). Toutes les clés et liens de webhook résident uniquement dans le <strong>Trousseau macOS</strong>. Sans clé API, le <strong>mode manuel</strong> exporte chaque photo le jour J dans <code>~/Pictures/Bookend Publish/&lt;service&gt;/</code>. Apple Photos ne nécessite aucun compte (Bookend ouvre Photos et attend sa photothèque avant d’importer).</p></div></li>
+        <li class="method-step"><div class="step-num pin-match">3</div><div class="step-body"><h4>Programmez vos publications et ajustez les textes dans la fenêtre de publication</h4><p>Cliquez sur <strong>+</strong> à côté de <strong>Publication</strong> dans la barre latérale (destination, fréquence immédiate ou tous les <em>N</em> jours, et <strong>groupes Flickr</strong> par défaut). Glissez vos bitmaps sur le service (Bookend demande le préréglage d’export — son standard JPEG 2048 px sRGB en tête) ou utilisez un préréglage réglé sur <em>Enregistrer dans › Publier vers…</em>. Chaque publication ouvre la <strong>fenêtre de publication</strong> avec le titre, la légende et les mots-clés pré-remplis par photo (un seul champ Légende pour Discord et Google Photos, partagé pour un message Discord immédiat ; <kbd>Entrée</kbd> ne publie jamais — cliquez sur <strong>Publier</strong> ou faites <kbd>⌘Entrée</kbd>) ainsi que le salon Discord ou l’album et les groupes Flickr en haut. Les photos préparées (y compris l’album Apple Photos portant la légende pour Instagram sur iPhone) s’affichent en <strong>ambre</strong> dans la barre d’état avec vignette, <strong>Copier la légende</strong>, <strong>Afficher dans le Finder</strong> et <strong>Marquer publiée</strong>. Clic droit → <strong>Publier maintenant</strong> force l’envoi immédiat.</p></div></li>
       </ol>
 
       <nav class="pager" id="guidePager"></nav>
