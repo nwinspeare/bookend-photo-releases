@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookend Photo — Download</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1f2430; --muted: #5b6475; --line: #e3e6ec;
+    --accent: #2563eb; --accent-text: #fff; --code: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171c; --card: #1e2128; --text: #e6e8ee; --muted: #a0a7b5; --line: #2e323c;
+      --accent: #4f8cff; --accent-text: #fff; --code: #272b34;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 30px; }
+  .lang button {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    border-radius: 6px; padding: 3px 10px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .lang button.on { color: var(--text); border-color: var(--accent); }
+  .version { color: var(--muted); margin: 6px 0 28px; }
+  .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+  @media (max-width: 560px) { .buttons { grid-template-columns: 1fr; } }
+  a.download {
+    display: block; text-decoration: none; background: var(--accent); color: var(--accent-text);
+    border-radius: 12px; padding: 18px 20px; font-weight: 650; font-size: 19px;
+  }
+  a.download span { display: block; font-weight: 400; font-size: 14px; opacity: 0.85; margin-top: 2px; }
+  a.download:hover { filter: brightness(1.08); }
+  .note { color: var(--muted); font-size: 14px; margin: 0 0 30px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin-bottom: 16px; }
+  h2 { font-size: 19px; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 14px 0 4px; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  code { background: var(--code); border-radius: 5px; padding: 1px 5px; font-size: 14px; }
+  pre { background: var(--code); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 14px; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 14px; margin-top: 26px; }
+  [data-lang] { display: none; }
+  body.en [data-lang="en"], body.fr [data-lang="fr"] { display: revert; }
+</style>
+</head>
+<body class="en">
+<main>
+  <header>
+    <h1>Bookend Photo</h1>
+    <div class="lang"><button type="button" data-set="en">English</button> <button type="button" data-set="fr">Français</button></div>
+  </header>
+  <p class="version">
+    <span data-lang="en">Test version <strong class="v">(latest)</strong><span class="until"></span></span>
+    <span data-lang="fr">Version de test <strong class="v">(la dernière)</strong><span class="until"></span></span>
+  </p>
+
+  <div class="buttons">
+    <a class="download" href="https://github.com/nwinspeare/bookend-photo-releases/releases/latest/download/Bookend-Photo-Mac.dmg">
+      <span data-lang="en" style="margin:0;font-size:inherit;opacity:1;font-weight:inherit">Download for Mac</span>
+      <span data-lang="fr" style="margin:0;font-size:inherit;opacity:1;font-weight:inherit">Télécharger pour Mac</span>
+      <span data-lang="en">Apple chip (M1 or later), macOS 11 or later</span>
+      <span data-lang="fr">Puce Apple (M1 ou plus récent), macOS 11 ou plus récent</span>
+    </a>
+    <a class="download" href="https://github.com/nwinspeare/bookend-photo-releases/releases/latest/download/Bookend-Photo-Windows.exe">
+      <span data-lang="en" style="margin:0;font-size:inherit;opacity:1;font-weight:inherit">Download for Windows</span>
+      <span data-lang="fr" style="margin:0;font-size:inherit;opacity:1;font-weight:inherit">Télécharger pour Windows</span>
+      <span data-lang="en">Windows 10 or 11, 64-bit · first test version</span>
+      <span data-lang="fr">Windows 10 ou 11, 64 bits · première version de test</span>
+    </a>
+  </div>
+  <p class="note">
+    <span data-lang="en">These links always give the newest version. Each test version works for 60 days; in its last 7 days the app warns you at launch: just download it again here. Your settings and photo database are kept.</span>
+    <span data-lang="fr">Ces liens donnent toujours la dernière version. Chaque version de test fonctionne 60 jours ; les 7 derniers jours, l'app prévient au lancement : il suffit de la télécharger à nouveau ici. Vos réglages et votre base de photos sont conservés.</span>
+  </p>
+
+  <section data-lang="en">
+    <h2>Install on a Mac</h2>
+    <ol>
+      <li>Open the downloaded <code>Bookend-Photo-Mac.dmg</code>.</li>
+      <li>Drag <strong>Bookend Photo</strong> into the <strong>Applications</strong> folder.</li>
+    </ol>
+    <h3>First launch</h3>
+    <p>The app is not signed by Apple (it's a test version), so macOS blocks it the first time. Open it from Applications and click <strong>Done</strong>, then open <strong>System Settings › Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> next to Bookend Photo and confirm with your password.</p>
+    <p>Quicker: before opening the <code>.dmg</code>, type in Terminal</p>
+    <pre>xattr -c ~/Downloads/Bookend-Photo-Mac.dmg</pre>
+    <p>or, once the app is in Applications:</p>
+    <pre>xattr -dr com.apple.quarantine "/Applications/Bookend Photo.app"</pre>
+  </section>
+  <section data-lang="fr">
+    <h2>Installer sur Mac</h2>
+    <ol>
+      <li>Ouvrez le fichier <code>Bookend-Photo-Mac.dmg</code> téléchargé.</li>
+      <li>Faites glisser <strong>Bookend Photo</strong> dans le dossier <strong>Applications</strong>.</li>
+    </ol>
+    <h3>Le premier lancement</h3>
+    <p>L'app n'est pas signée par Apple (c'est une version de test), donc macOS la bloque la première fois. Ouvrez-la depuis Applications et cliquez sur <strong>Terminé</strong>, puis ouvrez <strong>Réglages Système › Confidentialité et sécurité</strong>, cliquez sur <strong>Ouvrir quand même</strong> à côté de Bookend Photo et confirmez avec votre mot de passe.</p>
+    <p>Plus rapide : avant d'ouvrir le <code>.dmg</code>, tapez dans le Terminal</p>
+    <pre>xattr -c ~/Downloads/Bookend-Photo-Mac.dmg</pre>
+    <p>ou, une fois l'app dans Applications :</p>
+    <pre>xattr -dr com.apple.quarantine "/Applications/Bookend Photo.app"</pre>
+  </section>
+
+  <section data-lang="en">
+    <h2>Install on Windows</h2>
+    <ol>
+      <li>Open the downloaded <code>Bookend-Photo-Windows.exe</code>.</li>
+      <li>If Windows says "Windows protected your PC" (the installer is not signed, it's a test version): click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+      <li>Follow the installer. Bookend Photo is then in the Start menu.</li>
+    </ol>
+    <p>Shortcuts use <strong>Ctrl</strong> where the Mac uses ⌘, and <strong>Delete</strong> sends photos to the Recycle Bin. Apple Photos import and export are Mac only; AI search and species identification work, more slowly than on a Mac.</p>
+  </section>
+  <section data-lang="fr">
+    <h2>Installer sous Windows</h2>
+    <ol>
+      <li>Ouvrez le fichier <code>Bookend-Photo-Windows.exe</code> téléchargé.</li>
+      <li>Si Windows affiche « Windows a protégé votre ordinateur » (l'installateur n'est pas signé, c'est une version de test) : cliquez sur <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>.</li>
+      <li>Suivez l'installateur. Bookend Photo se trouve ensuite dans le menu Démarrer.</li>
+    </ol>
+    <p>Les raccourcis utilisent <strong>Ctrl</strong> là où le Mac utilise ⌘, et <strong>Suppr</strong> envoie les photos à la Corbeille. L'import et l'export Apple Photos n'existent que sur Mac ; la recherche par IA et l'identification des espèces fonctionnent, plus lentement que sur Mac.</p>
+  </section>
+
+  <footer>
+    <span data-lang="en"><a href="bookend-documentation.html">Documentation</a> · <a href="how-to/index.html">How-to guides</a></span>
+    <span data-lang="fr"><a href="bookend-documentation-fr.html">Documentation</a> · <a href="how-to/fr/index.html">Guides pratiques</a></span>
+  </footer>
+</main>
+<script>
+  // Language: the visitor's, or the one chosen here.
+  const chosen = localStorage.getItem("bookend.download.lang");
+  const setLang = (lang) => {
+    document.body.className = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.set === lang));
+  };
+  const visitor = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
+  setLang(chosen === "en" || chosen === "fr" ? chosen : visitor);
+  document.querySelectorAll(".lang button").forEach((b) =>
+    b.addEventListener("click", () => {
+      localStorage.setItem("bookend.download.lang", b.dataset.set);
+      setLang(b.dataset.set);
+    }),
+  );
+
+  // The newest version, and its last day: the build date (in the tag) plus 59 days.
+  fetch("https://api.github.com/repos/nwinspeare/bookend-photo-releases/releases/latest")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((release) => {
+      const tag = release && release.tag_name;
+      const m = tag && /^v?(\d{4})\.(\d{1,2})\.(\d{1,2})([a-z]*)$/.exec(tag);
+      if (!m) return;
+      document.querySelectorAll(".v").forEach((el) => (el.textContent = `${m[1]}.${m[2]}.${m[3]}${m[4]}`));
+      const end = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + 59);
+      const day = (lang) => end.toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+      document.querySelectorAll('[data-lang="en"] > .until').forEach((el) => (el.textContent = ` · works until ${day("en-GB")}`));
+      document.querySelectorAll('[data-lang="fr"] > .until').forEach((el) => (el.textContent = ` · valable jusqu'au ${day("fr-FR")} inclus`));
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

@@ -26,7 +26,7 @@ And also:
 
 This repository only holds the test versions to download and the documentation. Bookend Photo is vibe-coded: written with AI coding tools, directed and tested by a photographer.
 
-**➜ [Download the latest version](https://github.com/nwinspeare/bookend-photo-releases/releases/latest)** (`.dmg` file for Mac, `.exe` for Windows)
+**➜ [Download the latest version](https://nwinspeare.github.io/bookend-photo-releases/download.html)** (Mac and Windows)
 
 **➜ [Read the documentation](https://nwinspeare.github.io/bookend-photo-releases/)** (English and French)
 
@@ -36,7 +36,7 @@ On a Mac you need an Apple chip (M1 or later) and macOS 11 or later; Intel Macs 
 
 ## Install
 
-1. Open the downloaded `Bookend-Photo-….dmg` file.
+1. Open the downloaded `Bookend-Photo-Mac.dmg` file.
 2. Drag **Bookend Photo** into the **Applications** folder.
 
 ## First launch
@@ -51,10 +51,10 @@ The app is not signed by Apple (it's a test version), so macOS blocks it the fir
 
 **With Terminal (quicker)**
 
-Before opening the `.dmg` file, type in Terminal (change the name if the version differs):
+Before opening the `.dmg` file, type in Terminal:
 
 ```
-xattr -c ~/Downloads/Bookend-Photo-2027.1.2g.dmg
+xattr -c ~/Downloads/Bookend-Photo-Mac.dmg
 ```
 
 Then install as above: the app opens straight away, without a warning.
@@ -67,7 +67,7 @@ xattr -dr com.apple.quarantine "/Applications/Bookend Photo.app"
 
 ## Windows (first test version)
 
-1. Download `Bookend-Photo-….exe` and open it.
+1. Download `Bookend-Photo-Windows.exe` and open it.
 2. Windows may say "Windows protected your PC", as the installer is not signed (it's a test version): click **More info**, then **Run anyway**.
 3. Follow the installer. Bookend Photo is then in the Start menu.
 
@@ -110,7 +110,7 @@ Et aussi :
 
 Ce dépôt ne contient que les versions de test à télécharger et la documentation. Bookend Photo est « vibe-codée » : écrite avec des outils de programmation par IA, dirigée et testée par un photographe.
 
-**➜ [Télécharger la dernière version](https://github.com/nwinspeare/bookend-photo-releases/releases/latest)** (fichier `.dmg` pour Mac, `.exe` pour Windows)
+**➜ [Télécharger la dernière version](https://nwinspeare.github.io/bookend-photo-releases/download.html)** (Mac et Windows)
 
 **➜ [Lire la documentation](https://nwinspeare.github.io/bookend-photo-releases/bookend-documentation-fr.html)** (en français et en anglais)
 
@@ -120,7 +120,7 @@ Sur Mac, il faut une puce Apple (M1 ou plus récent) et macOS 11 ou plus récent
 
 ## Installer
 
-1. Ouvrez le fichier `Bookend-Photo-….dmg` téléchargé.
+1. Ouvrez le fichier `Bookend-Photo-Mac.dmg` téléchargé.
 2. Faites glisser **Bookend Photo** dans le dossier **Applications**.
 
 ## Le premier lancement
@@ -135,10 +135,10 @@ L'app n'est pas signée par Apple (c'est une version de test), donc macOS la blo
 
 **Avec le Terminal (plus rapide)**
 
-Avant d'ouvrir le fichier `.dmg`, tapez dans le Terminal (en remplaçant le nom si la version est différente) :
+Avant d'ouvrir le fichier `.dmg`, tapez dans le Terminal :
 
 ```
-xattr -c ~/Downloads/Bookend-Photo-2027.1.2g.dmg
+xattr -c ~/Downloads/Bookend-Photo-Mac.dmg
 ```
 
 Puis installez comme ci-dessus : l'app s'ouvrira directement, sans avertissement.
@@ -151,7 +151,7 @@ xattr -dr com.apple.quarantine "/Applications/Bookend Photo.app"
 
 ## Windows (première version de test)
 
-1. Téléchargez `Bookend-Photo-….exe` et ouvrez-le.
+1. Téléchargez `Bookend-Photo-Windows.exe` et ouvrez-le.
 2. Windows peut afficher « Windows a protégé votre ordinateur », car l'installateur n'est pas signé (c'est une version de test) : cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
 3. Suivez l'installateur. Bookend Photo se trouve ensuite dans le menu Démarrer.
 
