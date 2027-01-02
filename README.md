@@ -26,13 +26,13 @@ And also:
 
 This repository only holds the test versions to download and the documentation. Bookend Photo is vibe-coded: written with AI coding tools, directed and tested by a photographer.
 
-**➜ [Download the latest version](https://github.com/nwinspeare/bookend-photo-releases/releases/latest)** (`.dmg` file)
+**➜ [Download the latest version](https://github.com/nwinspeare/bookend-photo-releases/releases/latest)** (`.dmg` file for Mac, `.exe` for Windows)
 
 **➜ [Read the documentation](https://nwinspeare.github.io/bookend-photo-releases/)** (English and French)
 
 Each test version works for 60 days after it is released. In the last 7 days the app warns you at launch; just download the new version here.
 
-You need a Mac with an Apple chip (M1 or later) and macOS 11 or later. Intel Macs are not supported.
+On a Mac you need an Apple chip (M1 or later) and macOS 11 or later; Intel Macs are not supported. On Windows you need Windows 10 or 11, 64-bit.
 
 ## Install
 
@@ -54,7 +54,7 @@ The app is not signed by Apple (it's a test version), so macOS blocks it the fir
 Before opening the `.dmg` file, type in Terminal (change the name if the version differs):
 
 ```
-xattr -c ~/Downloads/Bookend-Photo-2027.1.2e.dmg
+xattr -c ~/Downloads/Bookend-Photo-2027.1.2g.dmg
 ```
 
 Then install as above: the app opens straight away, without a warning.
@@ -64,6 +64,14 @@ If you have already copied the app to Applications, type instead:
 ```
 xattr -dr com.apple.quarantine "/Applications/Bookend Photo.app"
 ```
+
+## Windows (first test version)
+
+1. Download `Bookend-Photo-….exe` and open it.
+2. Windows may say "Windows protected your PC", as the installer is not signed (it's a test version): click **More info**, then **Run anyway**.
+3. Follow the installer. Bookend Photo is then in the Start menu.
+
+On Windows, shortcuts use **Ctrl** where the Mac uses **⌘**, and **Delete** sends photos to the Recycle Bin. Import from and export to Apple Photos are Mac only. AI search and species identification work, more slowly than on a Mac. Keys and passwords are kept in the Windows Credential Manager.
 
 ## Good to know
 
@@ -102,13 +110,13 @@ Et aussi :
 
 Ce dépôt ne contient que les versions de test à télécharger et la documentation. Bookend Photo est « vibe-codée » : écrite avec des outils de programmation par IA, dirigée et testée par un photographe.
 
-**➜ [Télécharger la dernière version](https://github.com/nwinspeare/bookend-photo-releases/releases/latest)** (fichier `.dmg`)
+**➜ [Télécharger la dernière version](https://github.com/nwinspeare/bookend-photo-releases/releases/latest)** (fichier `.dmg` pour Mac, `.exe` pour Windows)
 
 **➜ [Lire la documentation](https://nwinspeare.github.io/bookend-photo-releases/bookend-documentation-fr.html)** (en français et en anglais)
 
 Chaque version de test fonctionne 60 jours à partir de sa sortie ; les 7 derniers jours, l'app prévient au lancement. Il suffit alors de télécharger la nouvelle version ici.
 
-Il faut un Mac avec une puce Apple (M1 ou plus récent) et macOS 11 ou plus récent. Les Mac Intel ne sont pas pris en charge.
+Sur Mac, il faut une puce Apple (M1 ou plus récent) et macOS 11 ou plus récent ; les Mac Intel ne sont pas pris en charge. Sous Windows, il faut Windows 10 ou 11 en 64 bits.
 
 ## Installer
 
@@ -130,7 +138,7 @@ L'app n'est pas signée par Apple (c'est une version de test), donc macOS la blo
 Avant d'ouvrir le fichier `.dmg`, tapez dans le Terminal (en remplaçant le nom si la version est différente) :
 
 ```
-xattr -c ~/Downloads/Bookend-Photo-2027.1.2e.dmg
+xattr -c ~/Downloads/Bookend-Photo-2027.1.2g.dmg
 ```
 
 Puis installez comme ci-dessus : l'app s'ouvrira directement, sans avertissement.
@@ -140,6 +148,14 @@ Si vous avez déjà copié l'app dans Applications, tapez plutôt :
 ```
 xattr -dr com.apple.quarantine "/Applications/Bookend Photo.app"
 ```
+
+## Windows (première version de test)
+
+1. Téléchargez `Bookend-Photo-….exe` et ouvrez-le.
+2. Windows peut afficher « Windows a protégé votre ordinateur », car l'installateur n'est pas signé (c'est une version de test) : cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
+3. Suivez l'installateur. Bookend Photo se trouve ensuite dans le menu Démarrer.
+
+Sous Windows, les raccourcis utilisent **Ctrl** là où le Mac utilise **⌘**, et **Suppr** envoie les photos à la Corbeille. L'import depuis Apple Photos et l'export vers Photos n'existent que sur Mac. La recherche par IA et l'identification des espèces fonctionnent, plus lentement que sur Mac. Les clés et mots de passe sont gardés dans le Gestionnaire d'identification de Windows.
 
 ## Bon à savoir
 
