@@ -384,6 +384,8 @@ tr:last-child td { border-bottom: none; }
   background: rgba(52, 211, 153, 0.22); color: #34d399;
   font-size: 9px; font-weight: 800; margin-left: 4px;
 }
+.be-dot-sep { color: #9ca3af; font-weight: 700; margin: 0 -2px; }
+.be-badge-menu { padding: 2px 6px; font-size: 10.5px; }
 
 /* DAM 3-pane screenshot layout */
 .be-dam {

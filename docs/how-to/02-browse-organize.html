@@ -21,7 +21,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">How-To Guides · v2026.12.30</div>
+          <div class="brand-sub">How-To Guides · v2027.1.2</div>
         </div>
       </a>
       <button type="button" id="themeBtn" class="theme-btn" title="Toggle theme">◐</button>
@@ -52,9 +52,9 @@
               <div>
                 <div class="be-sec-lbl"><span>Favorites</span><span>⋯</span></div>
                 <div class="be-tree-row">📂 <span style="opacity:0.75;">Travel (Virtual Group)</span></div>
-                <div class="be-tree-row indent active">📁 <span class="be-dot dot-blue"></span> <span>2026-12 Alps</span><span class="be-p-badge">P</span></div>
+                <div class="be-tree-row indent active">📁 <span class="be-dot dot-blue"></span> <span>2026-12 Alps</span><span class="be-p-badge"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 11.5l3-3.5 2.2 2.5 1.8-1.8 2 2.8z" fill="currentColor"/></svg></span></div>
                 <div class="be-tree-row indent">📁 <span class="be-dot dot-green"></span> <span>2026-10 Scotland</span></div>
-                <div class="be-tree-row">📁 <span class="be-dot dot-amber"></span> <span>Archive_SSD</span><span class="be-p-badge">P</span></div>
+                <div class="be-tree-row">📁 <span class="be-dot dot-amber"></span> <span>Archive_SSD</span><span class="be-p-badge"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 11.5l3-3.5 2.2 2.5 1.8-1.8 2 2.8z" fill="currentColor"/></svg></span></div>
               </div>
               <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:8px;">
                 <div class="be-sec-lbl"><span>Navigator (Live Refresh)</span></div>
@@ -73,7 +73,9 @@
                 <span class="be-chip be-chip-blue">⚑ Pick</span>
                 <span class="be-chip">★★★+</span>
                 <span class="be-input" style="padding:2px 6px; font-size:10.5px;">Name…</span>
+                <span class="be-dot-sep">.</span>
                 <span class="be-input" style="padding:2px 6px; font-size:10.5px; border-color:#fbbf24; color:#fde68a;">tif jxl</span>
+                <span class="be-input be-badge-menu">🏷 ▾</span>
                 <span class="be-input be-index" style="padding:2px 6px; font-size:10.5px; border-color:rgba(134,185,138,0.45);">AI search…</span>
                 <span style="margin-left:auto; color:#fde68a; font-weight:600;">12 / 48 · Clear</span>
               </div>
@@ -134,7 +136,7 @@
           </div>
         </div>
         <figcaption class="shot-caption">
-          <span class="pin-inline">1</span>Favorites &amp; Virtual Groups (green <code>P</code> = large previews ready) ·
+          <span class="pin-inline">1</span>Favorites &amp; Virtual Groups (small green photo icon = large previews ready) ·
           <span class="pin-inline">2</span>Cull (<kbd>C</kbd>), Bursts (<kbd>B</kbd>) &amp; Image Stacks (<kbd>V</kbd>) ·
           <span class="pin-inline">3</span>Striped active Filter Bar (<kbd>⌘L</kbd>) with dedicated <strong>extension filter</strong> ·
           <span class="pin-inline">4</span>Burst ·
@@ -156,16 +158,17 @@
           <h4>Image Stacks ("RAW + bitmap") — Press <kbd>V</kbd></h4>
           <p>Visual-only pairing of a RAW and edited bitmaps sharing its stem (e.g. <code>ALPS_0412.ARW</code> + <code>ALPS_0412_DxO.jxl</code>, stripping configured endings like <code>_DxO, -Edit</code>).</p>
           <ul>
-            <li><strong>Selection:</strong> Selecting a closed stack selects every file inside; <kbd>Shift</kbd>-click extends ranges over closed stacks without opening them; <kbd>⌥</kbd>-click opens with all files selected.</li>
+            <li><strong>Selection:</strong> Selecting a closed stack selects every file inside; <kbd>Shift</kbd>-click selects the cards from the first click to the second, as shown on screen, taking a closed stack or burst whole without opening it; <kbd>⌥</kbd>-click opens with all files selected.</li>
           </ul>
         </div>
       </div>
 
       <h2>Handy Everyday Tips</h2>
       <ul>
-        <li><strong>Filter by extension:</strong> Type <code>dng</code> or <code>tif jxl</code> in the extension box beside the filename filter to isolate specific file types. Whenever any filter hides photos, the filter row shows pale-yellow diagonal stripes so you never forget it's active.</li>
+        <li><strong>Filter by extension:</strong> Type <code>dng</code> or <code>tif jxl</code> in the extension box, after the dot beside the filename filter (<em>name . ext</em>), to isolate specific file types. Whenever any filter hides photos, the filter row shows pale-yellow diagonal stripes so you never forget it's active.</li>
         <li><strong>Inspect sidecars in the status bar:</strong> Select any single photo and glance at the bottom status bar to see which sidecars (<code>.xmp</code>, <code>.dop</code>, etc.) travel alongside it.</li>
         <li><strong>Locate in Folders:</strong> Viewing a photo inside a Collection, Smart Collection, AI search, or Publishing queue? Right-click it → <strong>Locate in Folders</strong> to jump straight to its real disk folder in the sidebar and highlight the photo.</li>
+        <li><strong>Find photos by publishing badge:</strong> The tag menu <strong>▾</strong> after the extension box lists the badges of the sheet's photos (Instagram, Discord, Flickr…, plus <em>No badge</em>); tick several to see photos with any of them. To search every indexed photo, make a smart collection with the rule <strong>Publishing badge</strong>: any badge, a service, a site once posted, waiting or failed.</li>
         <li><strong>Copy, paste &amp; move photos (<kbd>⌘C</kbd>, <kbd>⌘V</kbd>, <kbd>⇧⌘V</kbd>):</strong> Outside text fields, press <kbd>⌘C</kbd> to copy selected photos, then <kbd>⌘V</kbd> to paste verified copies or <kbd>⇧⌘V</kbd> to move them (with sidecars) into the last clicked folder or active sheet—or add them to the active collection. Press <kbd>⌘W</kbd> anytime to close just the active contact sheet.</li>
         <li><strong>Live Finder refresh:</strong> Open folders in the Navigator automatically refresh on focus and every 16 seconds so folders added or removed in Finder show up right away.</li>
       </ul>

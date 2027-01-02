@@ -54,7 +54,7 @@ The app is not signed by Apple (it's a test version), so macOS blocks it the fir
 Before opening the `.dmg` file, type in Terminal (change the name if the version differs):
 
 ```
-xattr -c ~/Downloads/Bookend-Photo-2026.12.30.dmg
+xattr -c ~/Downloads/Bookend-Photo-2027.1.2e.dmg
 ```
 
 Then install as above: the app opens straight away, without a warning.
@@ -130,7 +130,7 @@ L'app n'est pas signée par Apple (c'est une version de test), donc macOS la blo
 Avant d'ouvrir le fichier `.dmg`, tapez dans le Terminal (en remplaçant le nom si la version est différente) :
 
 ```
-xattr -c ~/Downloads/Bookend-Photo-2026.12.30.dmg
+xattr -c ~/Downloads/Bookend-Photo-2027.1.2e.dmg
 ```
 
 Puis installez comme ci-dessus : l'app s'ouvrira directement, sans avertissement.

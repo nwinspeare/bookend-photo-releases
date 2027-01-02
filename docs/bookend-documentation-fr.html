@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bookend Photo — Documentation complète (v2026.12.30)</title>
+<title>Bookend Photo — Documentation complète (v2027.1.2)</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -227,7 +227,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">v2026.12.30 · Référence</div>
+          <div class="brand-sub">v2027.1.2 · Référence</div>
         </div>
       </a>
       <a class="lang-btn" href="bookend-documentation.html" title="Switch to English">EN</a>
@@ -272,14 +272,14 @@
 
       <header class="hero" id="overview">
         <div class="hero-badges">
-          <span class="badge badge-blue">Version 2026.12.30</span>
+          <span class="badge badge-blue">Version 2027.1.2</span>
           <span class="badge badge-purple">Tauri 2 · Rust + TypeScript</span>
           <span class="badge badge-green">Autonome · Aucune installation externe</span>
           <span class="badge badge-cyan">Interface Anglais &amp; Français</span>
         </div>
         <h1>Bookend Photo</h1>
         <p>
-          Application macOS locale et rapide pour photographes : importation vérifiée SHA-256 en arrière-plan (cartes, dossiers ou Apple Photos), gestionnaire de photos basé sur vos dossiers (DAM) avec rafales au centième de seconde et piles RAW + bitmap, fenêtre Tri 1/2/4 photos avec Vue brute et détection d’écrêtage LibRaw, exportation 16 bits gérée en couleurs, publication planifiée (Apple Photos, Discord, Google Photos, Flickr), Historique complet, recherche IA locale, identification de 62 871 espèces européennes, reconnaissance des visages et langage de plugins déclaratif.
+          Application macOS locale et rapide pour photographes : importation vérifiée SHA-256 en arrière-plan (cartes, dossiers ou Apple Photos), gestionnaire de photos basé sur vos dossiers (DAM) avec rafales au centième de seconde et piles RAW + bitmap, fenêtre Tri 1/2/4 photos avec Vue brute et détection d’écrêtage LibRaw, exportation 16 bits gérée en couleurs, publication planifiée (Apple Photos, Discord, Google Photos, Flickr), Historique complet, recherche IA locale, identification de 63 328 espèces européennes (myxomycètes compris), reconnaissance des visages et langage de plugins déclaratif.
         </p>
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-val">10</div><div class="stat-lbl">Fenêtres dédiées</div></div>
@@ -346,16 +346,16 @@
         <ul>
           <li><strong>Navigateur &amp; rafraîchissement continu :</strong> disques externes en tête, puis disque de démarrage (volumes système masqués exclus). Les disques se mettent à jour toutes les 4 s ; les dossiers ouverts toutes les 16 s, au focus et après indexation.</li>
           <li><strong>Favoris, groupes virtuels &amp; exclusions :</strong> organisation virtuelle dans <code>favorites.json</code> sans rien déplacer sur disque, groupes virtuels, étiquettes de couleur sur les dossiers favoris, masquage/exclusion de sous-dossiers et « Remettre tous les dossiers comme sur le disque… ».</li>
-          <li><strong>Filtres rayés &amp; filtre d’extension (<kbd>⌘L</kbd>) :</strong> filtrage par onglet (drapeau, étoiles, couleur, RAW/Bitmap, nom de fichier, <strong>extension</strong> comme <code>dng</code> ou <code>tif jpg</code>, et Recherche IA). Quand un filtre masque des photos, la barre affiche un fond teinté à rayures jaune pâle.</li>
+          <li><strong>Filtres rayés &amp; filtre d’extension (<kbd>⌘L</kbd>) :</strong> filtrage par onglet (drapeau, étoiles, couleur, RAW/Bitmap, nom de fichier, <strong>extension</strong> comme <code>dng</code> ou <code>tif jpg</code>, <strong>badges de publication</strong> par un menu étiquette, et Recherche IA ; un point relie le nom et l’extension, <em>nom . ext</em>). Quand un filtre masque des photos, la barre affiche un fond teinté à rayures jaune pâle.</li>
           <li><strong>Barre d’état avec sidecars :</strong> affiche le nombre de photos et, sur une photo sélectionnée, son nom ainsi que ses fichiers annexes (<code>photo_sidecars</code>).</li>
           <li><strong>Situer dans les dossiers &amp; Copier/Coller des photos :</strong> depuis une collection, recherche ou file de publication, révèle le dossier réel de la photo dans Favoris/Navigateur et la sélectionne. Hors champ texte, <kbd>⌘C</kbd> copie les photos sélectionnées, <kbd>⌘V</kbd> colle des copies vérifiées et <kbd>⇧⌘V</kbd> les déplace (avec leurs sidecars) dans le dernier dossier cliqué ou celui de la planche active (ou les ajoute à la collection affichée). <kbd>⌘W</kbd> ferme la planche-contact active sans quitter l’application.</li>
           <li><strong>Rafales (<kbd>B</kbd>) au centième de seconde &amp; même type de fichier :</strong> utilise la date EXIF précise (<code>SubSecTimeOriginal</code>) même dans les dossiers non indexés. L’option <strong>Même type de fichier dans une rafale</strong> (activée par défaut) empêche un DNG ou TIFF empilé de casser une rafale RAW.</li>
-          <li><strong>Piles d’images « RAW + bitmap » (<kbd>V</kbd>) :</strong> affichage visuel regroupant un RAW et ses retouches (extensions configurées comme <code>_DxO, -Edit</code>) sous un cadre jaune pâle avec pastilles de format. <kbd>Maj</kbd>-clic étend la sélection sans ouvrir les piles ; <kbd>⌥</kbd>-clic ouvre une pile/rafale avec tous ses fichiers sélectionnés.</li>
+          <li><strong>Piles d’images « RAW + bitmap » (<kbd>V</kbd>) :</strong> affichage visuel regroupant un RAW et ses retouches (extensions configurées comme <code>_DxO, -Edit</code>) sous un cadre jaune pâle avec pastilles de format. <kbd>Maj</kbd>-clic sélectionne les cartes entre les deux clics telles qu’elles s’affichent, une pile ou rafale fermée en entier ; <kbd>⌥</kbd>-clic ouvre une pile/rafale avec tous ses fichiers sélectionnés.</li>
           <li><strong>Éditeurs externes, « Ouvrir une copie dans » &amp; « Fichiers qui reviennent » :</strong>
             <ul>
               <li><strong>Modifier dans ▸ (<kbd>⌘E</kbd>) :</strong> envoie toute la sélection en un appel (en écartant les bitmaps dont le RAW part aussi) et surveille les retours jusqu’à la fermeture de l’onglet.</li>
               <li><strong>Ouvrir une copie dans ▸ (bitmaps) :</strong> crée une copie vérifiée bit à bit à côté de l’original (suffixe <code>-edit</code> configurable dans <em>Réglages › Éditeurs externes</em>), lui donne aussitôt l’étiquette nouvelle retouche et l’ajoute à <strong>À exporter</strong>, puis l’ouvre.</li>
-              <li><strong>Fichiers qui reviennent (<code>returned_edits.rs</code>) :</strong> même si vous avez ouvert un RAW hors de Bookend, tout nouveau fichier (&lt;10 min) d’un format coché dans <strong>Réglages › Planche-contact › Fichiers qui reviennent</strong> (tous les bitmaps par défaut, DNG en option) qui apparaît à côté de son RAW dans un dossier ouvert reçoit l’étiquette et (hors RAW/DNG) rejoint <strong>À exporter</strong>.</li>
+              <li><strong>Fichiers qui reviennent (<code>returned_edits.rs</code>) :</strong> même si vous avez ouvert un RAW hors de Bookend, tout nouveau fichier (&lt;10 min) d’un format coché dans <strong>Réglages › Planche-contact › Fichiers qui reviennent</strong> (tous les bitmaps par défaut, DNG en option) qui apparaît à côté de son RAW dans un dossier ouvert reçoit l’étiquette et (hors RAW/DNG) rejoint <strong>À exporter</strong>. Une photo envoyée par <strong>Modifier dans ▸</strong> n’est jamais prise pour sa propre retouche, même quand l’éditeur écrit dedans (DxO PhotoLab dans un DNG). Tout bitmap peut aussi être glissé sur <strong>À exporter</strong> dans la barre latérale.</li>
             </ul>
           </li>
         </ul>
@@ -395,6 +395,7 @@
         </div>
         <ul>
           <li><strong>From Photos… (Apple Photos ; la fenêtre d’importation est en anglais) :</strong> liste la sélection et les albums d’Apple Photos, exporte les originaux non modifiés dans un dossier tampon nettoyé automatiquement, puis les importe et les vérifie.</li>
+          <li><strong>Fichiers déjà importés :</strong> une fois la source lue, le résumé vérifie quels fichiers ont déjà été importés et indique combien seront ignorés et combien sont nouveaux (<em>164 already imported, skipped · 45 new</em>). Les fichiers d’une carte sont reconnus aussitôt par leur emplacement, leur taille et leur date (<code>card_files</code>) ; les autres sont lus une fois (SHA-256), puis leur emplacement est retenu : une carte importée par une version plus ancienne n’est relue entièrement qu’une fois. Avec <em>Skip previously imported</em>, la progression ne compte que les fichiers copiés.</li>
           <li><strong>Jetons :</strong> <code>{year4}</code>, <code>{year2}</code>, <code>{month0}</code>, <code>{day0}</code>, <code>{hour24}</code>/<code>{hour}</code>, <code>{minute}</code>, <code>{second}</code>, <code>{filenamebase}</code>, <code>{filenamebase:N}</code>, <code>{model}</code>, <code>{job}</code>, <code>{seqn}</code>, <code>{iseq}</code>.</li>
         </ul>
       </section>
@@ -404,7 +405,8 @@
         <ul>
           <li><strong>Formats &amp; métadonnées intégrées des DNG :</strong> 18 formats RAW (XMP sidecar uniquement pour les RAW non-DNG) et 11 formats Bitmap (XMP intégré uniquement). Le <strong>DNG</strong> reste traité comme un RAW pour les formats, rafales et piles d’images, mais ses étoiles, étiquette, drapeau, mots-clés, IPTC, zones de visage, rotation (<code>IFD0</code> + XMP <code>tiff:Orientation</code>) et dates sont lus et écrits <strong>dans le fichier</strong> via <code>exiftool</code> (comme un TIFF), là où DxO PhotoLab et Lightroom les lisent ; ses sidecars ne sont jamais lus, modifiés ni supprimés (le renommage et le déplacement les emportent tout de même). Les champs IPTC du panneau Infos s’agrandissent automatiquement jusqu’à 14 lignes, et le panneau EXIF affiche le nom du <strong>profil ICC</strong> de chaque bitmap.</li>
           <li><strong>Protection des looks Lightroom (<code>crs:Look</code>) :</strong> ignore les champs fictifs <code>dc:</code> intégrés dans les blocs <code>crs:Look</code> tout en préservant le bloc intact lors des sauvegardes.</li>
-          <li><strong>Synchroniser la hiérarchie des mots-clés (<code>Fichiers › Synchroniser la hiérarchie des mots-clés…</code>) :</strong> aligne les photos indexées sur l’arborescence actuelle de votre liste de mots-clés sur chaque sidecar avec vérification.</li>
+          <li><strong>Synchroniser la hiérarchie des mots-clés (<code>Outils › Synchroniser la hiérarchie des mots-clés…</code>) :</strong> aligne les photos indexées sur l’arborescence actuelle de votre liste de mots-clés sur chaque sidecar avec vérification.</li>
+          <li><strong>Retirer les mots-clés inutilisés…</strong> (dernier article du menu de la liste, nécessite un index) : liste, cochés, les mots-clés de la liste qu’aucune photo indexée ne porte, et ne retire que ceux-là de la liste ; les niveaux au-dessus d’un mot-clé gardé restent.</li>
           <li><strong>Préréglages de renommage par lot :</strong> enregistrés dans <code>rename-presets.json</code> (plus « Comme à l’importation »), réutilisables directement dans les plugins.</li>
           <li><strong>TIFF en JPEG XL (<code>Réglages › Général</code>) :</strong> choix entre <strong>Sans perte</strong> (<code>-d 0</code>, vérification pixel par pixel via <code>jxl-oxide</code>) et <strong>Sans perte visible</strong> (distance <code>0,05–1</code>, préréglages <code>0,25</code> et <code>0,5</code>, ~10× plus léger en 16 bits, vérifié PSNR ≥ 40 dB dans le profil du TIFF), <strong>Effort</strong> <code>1–9</code> (défaut <code>7</code>) et option pour conserver ou mettre le TIFF à la corbeille.</li>
           <li><strong>Rotation sans perte, Dates réversibles &amp; Corbeille :</strong> la rotation écrit dans l’EXIF des bitmaps, le sidecar des RAW et directement dans le fichier des DNG ; la mise à la corbeille déplace aussi les sidecars ; le décalage de date patch les RAW non-DNG supportés en place avec restauration SHA-256 bit à bit (les bitmaps et DNG passent par <code>exiftool</code> avec <code>XMP-bookend:OriginalDates</code> dans le fichier) ; le glisser-déposer (ou <kbd>⌘C</kbd>/<kbd>⌘V</kbd>) copie et <kbd>Maj</kbd>-glisser (ou <kbd>⇧⌘V</kbd>) déplace avec vérification octet par octet.</li>
@@ -432,7 +434,7 @@
 
       <section id="publishing" data-section="publishing">
         <h2><span class="sec-num">08</span>Publication &amp; Planification</h2>
-        <p>Mettez vos bitmaps en file d’attente pour publication immédiate ou espacée tous les <em>N</em> jours en les glissant sur un service dans la section <strong>Publication</strong> de la barre latérale ou via un préréglage d’export « Publier vers… ». Les services ne portent plus de préréglage d’export ni de modèle de légende : les fichiers et les textes viennent du préréglage d’export et sont personnalisables à chaque publication dans la <strong>fenêtre de publication</strong>.</p>
+        <p>Mettez vos bitmaps en file d’attente pour publication immédiate, espacée tous les <em>N</em> jours, ou à une date choisie à chaque publication, en les glissant sur un service dans la section <strong>Publication</strong> de la barre latérale ou via un préréglage d’export « Publier vers… ». Les services ne portent plus de préréglage d’export ni de modèle de légende : les fichiers et les textes viennent du préréglage d’export et sont personnalisables à chaque publication dans la <strong>fenêtre de publication</strong>. Avec <em>date choisie à chaque publication</em>, cette fenêtre demande le jour et les photos d’un même jour partent ensemble (un seul message Discord). Apple Photos demande un album ordinaire : Photos refuse tout ajout à un album intelligent.</p>
         <div class="grid-2">
           <div class="card">
             <h4>Services pris en charge</h4>
@@ -447,8 +449,12 @@
           <div class="card">
             <h4>Fenêtre de publication, Boucle &amp; Rappels ambrés</h4>
             <ul>
-              <li><strong>Fenêtre de publication (<code>publishWords.ts</code>) :</strong> s’ouvre à <em>chaque</em> publication (export, recette ou glisser-déposer — un dépôt demande d’abord le préréglage d’export, avec le standard Bookend JPEG 2048 px sRGB en tête). Affiche le titre, la légende et les mots-clés cochés du préréglage déjà développés, modifiables pour cette publication (Discord et Google Photos reçoivent un unique champ Légende combinant les champs cochés ; <kbd>Entrée</kbd> ne publie jamais — seuls le bouton ou <kbd>⌘Entrée</kbd> publient). Les photos d’un même message Discord immédiat partagent un seul jeu de textes ; sinon, une carte par photo. En haut : choix du <strong>salon Discord</strong> ou de l’<strong>album et des groupes Flickr</strong>.</li>
+              <li><strong>Fenêtre de publication (<code>publishWords.ts</code>) :</strong> s’ouvre à <em>chaque</em> publication (export, recette ou glisser-déposer — un dépôt demande d’abord le préréglage d’export, avec le standard Bookend JPEG 2048 px sRGB en tête). Affiche le titre, la légende et les mots-clés cochés du préréglage déjà développés, modifiables pour cette publication (Discord et Google Photos reçoivent un unique champ Légende combinant les champs cochés ; <kbd>Entrée</kbd> ne publie jamais — seuls le bouton ou <kbd>⌘Entrée</kbd> publient). Les photos d’un même message Discord immédiat partagent un seul jeu de textes ; sinon, une carte par photo. En haut : choix du <strong>salon Discord</strong> ; la carte de chaque photo a son propre <strong>album</strong> (Apple Photos, Flickr) et ses <strong>groupes Flickr</strong>, pris dans les mêmes listes que la configuration du service, dont les choix ne sont que des valeurs par défaut.</li>
               <li><strong>Boucle automatique :</strong> vérifie 20 s après le lancement puis toutes les 10 min (ou envoi immédiat via <strong>Publier maintenant</strong>). Remettre une photo déjà en file conserve son jour ; en cas de jours manqués, propose une fois par jour d’espacer dès aujourd’hui, tout envoyer ou reporter.</li>
+              <li><strong>Badges dans toutes les planches :</strong> une fine bande au-dessus de chaque photo porte son drapeau et une petite icône par service où elle est allée : grisée avec son jour (ou <em>maintenant</em>) en attente, cerclée de rouge avec <strong>!</strong> en échec, en couleur une fois arrivée ; un site où vous publiez vous-même (Instagram après un album Apple Photos, ou un service manuel) a son propre badge une fois marquée publiée. Une photo publiée reste dans la collection de son service.</li>
+              <li><strong>Fenêtre des badges &amp; jours choisis à la main :</strong> un clic sur la bande ouvre les badges de la photo, chacun avec une <strong>✕</strong> (après une question : le badge d’un site revient à « à publier », celui d’un service sort la photo de sa collection et de sa file ; rien n’est supprimé du site), <em>Changer le jour…</em> et <em>Publier maintenant</em> en attente, et les badges à ajouter (une publication faite hors de Bookend ; rien n’est envoyé). Le calendrier propose un jour (les autres suivent à l’espacement du service), <em>Maintenant</em> ou <em>Prochain jour libre</em> ; un jour choisi à la main est toujours gardé, et trop près d’une autre photo son badge passe à l’ambre.</li>
+              <li><strong>Retrouver les photos par badge :</strong> le menu étiquette de la barre de filtres liste les badges des photos de la planche (OU, et <em>Aucun badge</em>) ; la règle de collection intelligente <strong>Badge de publication</strong> cherche dans toutes les photos indexées (n’importe quel badge, un service, un site une fois publiée, en attente, en échec).</li>
+              <li><strong>Photos à publier vous-même :</strong> une photo tout juste remise (album Apple Photos ou dossier manuel) ouvre une fenêtre avec sa vignette, son service, l’endroit où elle se trouve et sa légende ; Bookend passe au premier plan et son icône rebondit dans le Dock jusqu’à ce que vous la regardiez. Les fichiers refusés par Photos pendant le redémarrage de sa photothèque sont réessayés après 10 s.</li>
               <li><strong>Rappels ambrés &amp; Trousseau :</strong> tant que des photos prêtes attendent d’être publiées à la main, la barre d’état passe à l’<strong>ambre</strong> et ouvre d’elle-même des cartes avec vignette et légende (<em>Copier la légende</em>, <em>Afficher dans le Finder</em>, lien du service, <em>Marquer publiée</em> qui supprime le fichier préparé, <em>Réessayer</em>). Clés et webhooks résident uniquement dans le Trousseau macOS ; alerte avant de jeter une photo en file.</li>
             </ul>
           </div>
@@ -462,7 +468,7 @@
 
       <section id="species" data-section="species">
         <h2><span class="sec-num">10</span>Identifier les espèces</h2>
-        <p>Modèle local <strong>BioCLIP 2</strong> (ViT-L/14, 1,7 Go sur Metal) comparé à <strong>62 871 espèces européennes</strong> (10 groupes taxonomiques, 40 masques pays GBIF avec pénalité logit <code>-3</code> hors pays). Clé <strong>Pl@ntNet</strong> optionnelle stockée dans le Trousseau macOS pour affiner les plantes. Modèles configurables avec <code>{species.fr/en}</code>, <code>{family}</code>, <code>{branch}</code>, <code>{common}</code> et <code>{suggestions}</code>.</p>
+        <p>Modèle local <strong>BioCLIP 2</strong> (ViT-L/14, 1,7 Go sur Metal) comparé à <strong>63 328 espèces européennes</strong> (11 groupes, myxomycètes compris, 40 masques pays GBIF avec pénalité logit <code>-3</code> hors pays). Clé <strong>Pl@ntNet</strong> optionnelle stockée dans le Trousseau macOS pour affiner les plantes. Modèles configurables avec <code>{species.fr/en}</code>, <code>{family}</code>, <code>{branch}</code>, <code>{common}</code> et <code>{suggestions}</code>. Le bouton <strong>iNaturalist…</strong> de chaque ligne enregistre un JPEG de 2048 px avec date et GPS (un RAW donne son aperçu) dans Téléchargements ou le dossier de Réglages › Identifier, puis ouvre la page d’envoi d’iNaturalist ; Bookend n’envoie rien lui-même.</p>
       </section>
 
       <section id="faces" data-section="faces">
@@ -544,7 +550,7 @@
 npm run tauri dev                 # Vite port 1420 strict, données isolées com.bookend.photo.dev
 npx tsc                           # Vérification TypeScript
 cd src-tauri && cargo check       # Vérification Rust (compile LibRaw via cc)
-CI=true npm run tauri build       # Paquet .app/.dmg autonome (embarque exiftool, cjxl, LibRaw ; signé ad hoc)
+npm run release                   # Paquet .app/.dmg, numéroté par la date de construction (2027.1.2 ; b, c… le même jour, affiché dans À propos)
 npm run build:trial               # Version d’essai 60 jours (BOOKEND_EXPIRES = build + 59 j ; avertit les 7 derniers jours, jours restants dans À propos)</code></pre>
         </div>
         <div class="callout callout-warn">
@@ -559,7 +565,7 @@ npm run build:trial               # Version d’essai 60 jours (BOOKEND_EXPIRES 
       </section>
 
       <footer class="doc-footer">
-        <span>Bookend Photo — Référence technique · v2026.12.30 (Français)</span>
+        <span>Bookend Photo — Référence technique · v2027.1.2 (Français)</span>
         <span><a href="bookend-documentation.html">English version</a> · <a href="how-to/fr/index.html">Guides pratiques illustrés</a></span>
       </footer>
     </div>

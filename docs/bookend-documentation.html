@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bookend Photo — Comprehensive Documentation (v2026.12.30)</title>
+<title>Bookend Photo — Comprehensive Documentation (v2027.1.2)</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -315,7 +315,7 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title">Bookend Photo</div>
-          <div class="brand-sub">v2026.12.30 · Reference</div>
+          <div class="brand-sub">v2027.1.2 · Reference</div>
         </div>
       </a>
       <a class="lang-btn" href="bookend-documentation-fr.html" title="Passer en français">FR</a>
@@ -361,7 +361,7 @@
       <!-- HERO -->
       <header class="hero" id="overview">
         <div class="hero-badges">
-          <span class="badge badge-blue">Version 2026.12.30</span>
+          <span class="badge badge-blue">Version 2027.1.2</span>
           <span class="badge badge-purple">Tauri 2 · Rust + Vanilla TS</span>
           <span class="badge badge-green">Zero External Installs · Self-Contained</span>
           <span class="badge badge-cyan">English &amp; French UI</span>
@@ -443,19 +443,19 @@
         <ul>
           <li><strong>Navigator &amp; Live Refresh:</strong> External drives first (by name), then startup disk (excluding <code>MNT_DONTBROWSE</code>). Drives refresh every 4s and on focus; open folder trees refresh every 16s, on focus, and after indexing so Finder additions/deletions appear automatically.</li>
           <li><strong>Favorites, Virtual Groups &amp; Exclusions:</strong> Purely virtual organization in <code>favorites.json</code> with virtual Groups, folder colour tags (<code>folder-tags.json</code>), subfolder hiding/exclusions (<code>excluded</code> table), and "Put All Folders Back as on Disk…".</li>
-          <li><strong>Contact Sheet Filters &amp; Extension Filter (<kbd>⌘L</kbd>):</strong> Per-tab filtering by pick flag, star rating, colour label, RAW/Bitmap, filename, <strong>extension</strong> (e.g. <code>dng</code> or <code>tif jpg</code> matching extension prefixes), and <strong>AI search</strong>. Active filters display a tinted <strong>pale-yellow striped bar</strong> (<code>is-filtering</code>) while leaving view options below unstriped.</li>
+          <li><strong>Contact Sheet Filters &amp; Extension Filter (<kbd>⌘L</kbd>):</strong> Per-tab filtering by pick flag, star rating, colour label, RAW/Bitmap, filename, <strong>extension</strong> (e.g. <code>dng</code> or <code>tif jpg</code> matching extension prefixes), <strong>publishing badges</strong> (a tag menu), and <strong>AI search</strong>. A dot joins the filename and extension fields (<em>name . ext</em>). Active filters display a tinted <strong>pale-yellow striped bar</strong> (<code>is-filtering</code>) while leaving view options below unstriped.</li>
           <li><strong>Status Bar with Sidecars:</strong> Shows total photo count (plus offline count in collections) and, when a single photo is selected, its filename and attached sidecars (<code>photo_sidecars</code>).</li>
           <li><strong>Locate in Folders &amp; Copy/Paste Photos:</strong> In any collection, search, or publish sheet, right-click a photo → <strong>Locate in Folders</strong> to expand Favorites (or Navigator), select the folder, open its sheet, and highlight the photo. Outside text fields, <kbd>⌘C</kbd> copies selected photos, <kbd>⌘V</kbd> pastes verified copies, and <kbd>⇧⌘V</kbd> moves them (with sidecars) into the last clicked folder or active sheet's folder (or adds them to an active collection). <kbd>⌘W</kbd> closes the active contact sheet without quitting.</li>
           <li><strong>Bursts (<kbd>B</kbd>) — Sub-Second Capture Times &amp; Same File Type:</strong> Uses EXIF capture time to the hundredth/thousandth of a second (<code>SubSecTimeOriginal</code>) even in non-indexed folders (fast header read ~0.3 ms/photo), falling back to file mtime only when within 2s of EXIF capture time so later edits/exports never form false bursts. <strong>Same file type for bursts</strong> (<code>burstStacking.sameType</code>, on by default) keeps stacked DNGs/TIFFs from joining or splitting RAW bursts.</li>
-          <li><strong>Image Stacks (<kbd>V</kbd>):</strong> Visual-only pairing of a RAW + bitmaps sharing its stem (stripping configured endings like <code>_DxO, -Edit</code>). Shows the newest bitmap with format pills and a pale-yellow ring. <kbd>Shift</kbd>-click extends ranges over closed stacks; <kbd>⌥</kbd>-click opens a closed stack/burst with all its files selected.</li>
+          <li><strong>Image Stacks (<kbd>V</kbd>):</strong> Visual-only pairing of a RAW + bitmaps sharing its stem (stripping configured endings like <code>_DxO, -Edit</code>). Shows the newest bitmap with format pills and a pale-yellow ring. <kbd>Shift</kbd>-click selects the cards between the two clicks as shown on screen, a closed stack or burst whole; <kbd>⌥</kbd>-click opens a closed stack/burst with all its files selected.</li>
           <li><strong>External Editors, "Open a Copy in" &amp; Automatic Returned Edits:</strong>
             <ul>
               <li><strong>Edit in ▸ (<kbd>⌘E</kbd> for first editor):</strong> Sends the entire selection in one <code>open -a</code> (leaving out bitmaps whose RAW is also selected) and watches for returned edits until the sheet closes.</li>
               <li><strong>Open a Copy in ▸ (bitmaps):</strong> Copies each bitmap beside itself using <code>editCopySuffix</code> (Settings › External Editors, default <code>-edit</code>, verified byte-for-byte), immediately applies the New Edit label &amp; adds to <strong>To export</strong>, then opens the copy.</li>
-              <li><strong>Files that come back (<code>returned_edits.rs</code>):</strong> Even if a RAW was opened outside Bookend, any newly created file (&lt;10 min old) matching your ticked formats in <strong>Settings › Contact Sheet › Files that come back</strong> (all bitmaps by default; <code>dng</code> optional) appearing beside its RAW in an open sheet automatically receives the New Edit label and (for non-RAW bitmaps) joins <strong>To export</strong>.</li>
+              <li><strong>Files that come back (<code>returned_edits.rs</code>):</strong> Even if a RAW was opened outside Bookend, any newly created file (&lt;10 min old) matching your ticked formats in <strong>Settings › Contact Sheet › Files that come back</strong> (all bitmaps by default; <code>dng</code> optional) appearing beside its RAW in an open sheet automatically receives the New Edit label and (for non-RAW bitmaps) joins <strong>To export</strong>. A photo sent with <strong>Edit in ▸</strong> is never taken for its own edit, even when the editor writes into it (DxO PhotoLab into a DNG).</li>
             </ul>
           </li>
-          <li><strong>"To export" Collection &amp; Smart Collections:</strong> Settings for <code>toExportCollection</code> and <code>newEditColorSlot</code> now live in <strong>Settings › Contact Sheet</strong>. Returned non-RAW bitmaps and plugin results enter <strong>To export</strong> automatically and leave once exported. Smart Collections query indexed folders via a dedicated read-only SQLite connection with <code>bk_lower</code> / <code>bk_fold</code> accent-insensitive matching.</li>
+          <li><strong>"To export" Collection &amp; Smart Collections:</strong> Settings for <code>toExportCollection</code> and <code>newEditColorSlot</code> now live in <strong>Settings › Contact Sheet</strong>. Returned non-RAW bitmaps and plugin results enter <strong>To export</strong> automatically and leave once exported; any bitmap can also be dragged onto it in the sidebar. Smart Collections query indexed folders via a dedicated read-only SQLite connection with <code>bk_lower</code> / <code>bk_fold</code> accent-insensitive matching.</li>
         </ul>
       </section>
 
@@ -499,6 +499,7 @@
         <ul>
           <li><strong>Ingest from Apple Photos (<code>From Photos…</code>):</strong> Lists your current Apple Photos selection and albums (<code>Folder › Album</code>) via AppleScript, exports originals (unedited) into a temporary staging folder, ingests &amp; verifies them cleanly, and cleans up the staging folder automatically.</li>
           <li><strong>Background Execution with Safe Stop:</strong> One ingest runs at a time in the background while you keep browsing; clicking <strong>Stop</strong> halts cleanly between files so everything already copied stays verified and recorded in <code>bookend-ledger.sqlite</code>.</li>
+          <li><strong>Files Imported Before:</strong> Once the source is scanned, the summary checks which files were imported before and says how many will be skipped and how many are new (<em>164 already imported, skipped · 45 new</em>). A card's files are known at once by place, size and date (<code>card_files</code>); others are read for their SHA-256 once, and a file recognised that way gets its place noted, so a card imported by an older build is read in full only once. With <em>Skip previously imported</em>, the run's progress counts only the files it copies.</li>
           <li><strong>Tokens:</strong> <code>{year4}</code>, <code>{year2}</code>, <code>{month0}</code>, <code>{day0}</code>, <code>{hour24}</code>/<code>{hour}</code>, <code>{minute}</code>, <code>{second}</code>, <code>{filenamebase}</code>, <code>{filenamebase:N}</code>, <code>{model}</code>, <code>{job}</code>, <code>{seqn}</code>, <code>{iseq}</code>.</li>
         </ul>
       </section>
@@ -510,7 +511,8 @@
           <li><strong>Formats &amp; DNG Embedded Metadata:</strong> 18 RAW formats (<code>arw, cr2, cr3, nef, nrw, raf, dng, orf, rw2, pef, srw, sr2, srf, 3fr, fff, iiq, rwl, gpr</code>) and 11 Bitmap formats (<code>jpg, jpeg, tif, tiff, png, webp, gif, jxl, heic, heif, avif</code>). Non-DNG RAWs write strictly to XMP sidecars; bitmaps write embedded XMP only. <strong>DNG</strong> still counts as RAW for formats, bursts, and Image Stacks, but its stars, label, flag, keywords, IPTC, face regions, rotation (<code>IFD0</code> + XMP <code>tiff:Orientation</code>), and capture-date changes are read and written <strong>inside the file</strong> via <code>exiftool</code> (like a TIFF), where DxO PhotoLab and Lightroom read them; DNG sidecars are never read, changed, or deleted (though rename and move carry them along).</li>
           <li><strong>14 IPTC Fields &amp; Colour Profile Display:</strong> <code>creator</code>, <code>jobTitle</code>, <code>email</code>, <code>website</code>, <code>title</code>, <code>headline</code>, <code>description</code>, <code>category</code>, <code>sublocation</code>, <code>city</code>, <code>state</code>, <code>country</code>, <code>copyright</code>, <code>usageTerms</code>. Info panel IPTC boxes auto-grow with their text up to 14 lines before scrolling. The EXIF box also displays each bitmap's real ICC colour profile name (<code>color_profile.rs</code>).</li>
           <li><strong>Lightroom <code>crs:Look</code> Protection:</strong> Ignores placeholder <code>dc:</code> fields inside <code>crs:Look</code> blocks (also copied into DxO TIFFs) while preserving the block intact on save.</li>
-          <li><strong>Synchronise Keyword Hierarchy (<code>Files › Synchronise Keyword Hierarchy…</code>):</strong> Aligns indexed photos' keywords to your current Keyword List tree across every sidecar (<code>photo.xmp</code> and <code>photo.EXT.xmp</code>), verifying every file with <code>read_keyword_places</code> and preserving ambiguous/unlisted names.</li>
+          <li><strong>Synchronise Keyword Hierarchy (<code>Tools › Synchronise Keyword Hierarchy…</code>):</strong> Aligns indexed photos' keywords to your current Keyword List tree across every sidecar (<code>photo.xmp</code> and <code>photo.EXT.xmp</code>), verifying every file with <code>read_keyword_places</code> and preserving ambiguous/unlisted names.</li>
+          <li><strong>Remove Unused Keywords…</strong> (last item of the Keyword List menu, needs an index): lists, ticked, the list's keywords that no indexed photo holds, and removes only those from the list; levels above a kept keyword stay.</li>
           <li><strong>Batch Rename Presets:</strong> Save, update, and delete named rename presets in <code>rename-presets.json</code> (plus "As in ingest"), also reusable directly inside plugins via <code>rename results with preset "Name"</code>.</li>
           <li><strong>Flexible TIFF → JXL Conversion (<code>Settings › General</code>):</strong>
             <ul>
@@ -547,7 +549,7 @@
       <section id="publishing" data-section="publishing">
         <h2><span class="sec-num">08</span>Publishing &amp; Scheduling</h2>
         <p>
-          Queue edited bitmaps to publish immediately or on a spaced schedule (e.g. one photo every 2 days) either by dragging photos onto a service in the sidebar's <strong>Publishing</strong> section or via an Export preset set to <em>Save in › Publish to…</em>. Services hold only the destination, schedule, and (for Flickr) groups—files and words come from the export preset and are reviewable per photo in the <strong>Publish Window</strong>.
+          Queue edited bitmaps to publish immediately, on a spaced schedule (e.g. one photo every 2 days), or on a day chosen at each publish either by dragging photos onto a service in the sidebar's <strong>Publishing</strong> section or via an Export preset set to <em>Save in › Publish to…</em>. Services hold only the destination, schedule, and (for Flickr) groups—files and words come from the export preset and are reviewable per photo in the <strong>Publish Window</strong>. With <em>date chosen at each publish</em>, the Publish Window asks the day and the photos of one day go together (one Discord message). Apple Photos needs an ordinary album: Photos refuses additions to a smart album.
         </p>
         <div class="grid-2">
           <div class="card">
@@ -563,8 +565,12 @@
           <div class="card">
             <h4>Publish Window, Queue Loop &amp; Visible Reminders</h4>
             <ul>
-              <li><strong>Publish Window (<code>publishWords.ts</code>):</strong> Opens at <em>every</em> publish (Export, Recipe, or sidebar drop—drops first ask which export preset to use, listing Bookend's standard JPEG 2048 px sRGB first). Pre-fills each photo's ticked Title, Caption, and Keywords from the preset's templates, editable for that publish (Discord and Google Photos get a single combined Caption box built from the ticked fields; <kbd>Enter</kbd> never submits—only the button or <kbd>⌘Enter</kbd> publishes). Photos going into one Discord post share one set of words; separate posts get one card per photo. At the top, choose or override <strong>Discord's channel</strong> or <strong>Flickr's album &amp; groups</strong>.</li>
+              <li><strong>Publish Window (<code>publishWords.ts</code>):</strong> Opens at <em>every</em> publish (Export, Recipe, or sidebar drop—drops first ask which export preset to use, listing Bookend's standard JPEG 2048 px sRGB first). Pre-fills each photo's ticked Title, Caption, and Keywords from the preset's templates, editable for that publish (Discord and Google Photos get a single combined Caption box built from the ticked fields; <kbd>Enter</kbd> never submits—only the button or <kbd>⌘Enter</kbd> publishes). Photos going into one Discord post share one set of words; separate posts get one card per photo. At the top, choose <strong>Discord's channel</strong>; each photo's card has its own <strong>album</strong> (Apple Photos, Flickr) and <strong>Flickr groups</strong>, from the same lists as the service's setup, whose choices are only defaults.</li>
               <li><strong>Background Loop:</strong> Runs 20s after launch and every 10 minutes (or immediately via <strong>Publish Now</strong>). Offline photos wait patiently; re-queuing a photo keeps its existing day; missed days prompt once daily (space from today / all today / later).</li>
+              <li><strong>Badges in Every Contact Sheet:</strong> A thin strip above each photo holds its flag and one small icon per service it went to: greyed with its day (or <em>now</em>) while waiting, ringed red with <strong>!</strong> when failed, in colour once there; a site you post to yourself (Instagram after an Apple Photos album, or a manual service) gets its own badge once marked posted. A published photo stays in its service's collection.</li>
+              <li><strong>Badge Window &amp; Days Chosen by Hand:</strong> Clicking the strip opens the photo's badges, each with a <strong>✕</strong> (asked first: a site's badge goes back to waiting to be posted, a service's badge takes the photo out of its collection and queue; nothing is deleted from the site), <em>Change day…</em> and <em>Publish Now</em> while waiting, and the badges that can be added (a post made outside Bookend; nothing is sent). The calendar offers a day (the others follow at the service's spacing), <em>Now</em>, or <em>Next free day</em>; a day chosen by hand is always kept, and one too close to another photo turns its badge amber.</li>
+              <li><strong>Finding Photos by Badge:</strong> The filter bar's tag menu lists the badges of the sheet's photos (OR, and <em>No badge</em>); the smart collection rule <strong>Publishing badge</strong> searches every indexed photo (any badge, a service, a site once posted, waiting, failed).</li>
+              <li><strong>Photos to Post Yourself:</strong> A photo newly handed over (Apple Photos album or manual folder) opens a window with its thumbnail, service, where it is and its caption; Bookend comes to the front and its Dock icon bounces until looked at. Files Photos refuses while its library restarts are tried again after 10 s.</li>
               <li><strong>Amber Reminder Cards &amp; Keychain Safety:</strong> While handed/manual photos wait to be posted, the DAM status bar glows <strong>amber</strong> and auto-opens thumbnail cards showing each photo's caption with <em>Copy caption</em>, <em>Show in Finder</em>, service link, <em>Mark posted</em> (deletes prepared manual files), and <em>Try again</em>. Every token/webhook URL lives only in macOS Keychain, and trashing a queued photo always warns.</li>
             </ul>
           </div>
@@ -580,7 +586,7 @@
       <!-- 10 IDENTIFY SPECIES -->
       <section id="species" data-section="species">
         <h2><span class="sec-num">10</span>Identify Species</h2>
-        <p>On-demand wildlife, fungus, and plant identification using local <strong>BioCLIP 2</strong> (ViT-L/14, 1.7 GB on Metal) against <strong>62,871 bundled European species</strong> across 10 groups and 40 GBIF country presence masks (<code>-3</code> logit penalty for unrecorded countries). Optional <strong>Pl@ntNet</strong> key (stored strictly in macOS Keychain) refines plant identifications (1280 px, metadata stripped). Supports templates with <code>{kingdom}</code>–<code>{species}</code>, <code>.en</code>/<code>.fr</code>/<code>.la</code> chains like <code>{species.fr/en}</code>, <code>{common}</code>, <code>{branch}</code>, <code>{group}</code>, and <code>{suggestions}</code>.</p>
+        <p>On-demand wildlife, fungus, and plant identification using local <strong>BioCLIP 2</strong> (ViT-L/14, 1.7 GB on Metal) against <strong>63,328 bundled European species</strong> across 11 groups (slime moulds included: BioCLIP's vectors for them are made by <code>scripts/bioclip_text_vectors.py</code>) and 40 GBIF country presence masks (<code>-3</code> logit penalty for unrecorded countries). Optional <strong>Pl@ntNet</strong> key (stored strictly in macOS Keychain) refines plant identifications (1280 px, metadata stripped). Supports templates with <code>{kingdom}</code>–<code>{species}</code>, <code>.en</code>/<code>.fr</code>/<code>.la</code> chains like <code>{species.fr/en}</code>, <code>{common}</code>, <code>{branch}</code>, <code>{group}</code>, and <code>{suggestions}</code>. Each row's <strong>iNaturalist…</strong> saves a 2048 px JPEG with date and GPS (a RAW gives its preview) in Downloads or the folder of Settings › Identify, then opens iNaturalist's upload page; Bookend sends nothing itself.</p>
       </section>
 
       <!-- 11 FACES -->
@@ -704,7 +710,7 @@
 npm run tauri dev                 # Vite on strict port 1420, isolated com.bookend.photo.dev data
 npx tsc                           # Frontend type-check (packaging halts on any error)
 cd src-tauri && cargo check       # Rust check (compiles LibRaw via cc once, then cached)
-CI=true npm run tauri build       # Production .app/.dmg (bundles exiftool, cjxl, LibRaw, plugins, species; ad-hoc signed)
+npm run release                   # Production .app/.dmg, versioned by build date (2027.1.2; b, c… the same day, shown in About)
 npm run build:trial               # 60-day test build (BOOKEND_EXPIRES = build + 59 days; warns last 7 days, days left in About)</code></pre>
         </div>
         <div class="callout callout-warn">
@@ -719,7 +725,7 @@ npm run build:trial               # 60-day test build (BOOKEND_EXPIRES = build +
       </section>
 
       <footer class="doc-footer">
-        <span>Bookend Photo Technical Reference · v2026.12.30 (English)</span>
+        <span>Bookend Photo Technical Reference · v2027.1.2 (English)</span>
         <span><a href="bookend-documentation-fr.html">Version française</a> · <a href="how-to/index.html">Visual How-To Guides</a></span>
       </footer>
     </div>
